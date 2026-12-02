@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ValueUpgrade" format=3]
+
+[ext_resource type="Script" path="res://keyboard/keycaps/upgrades/value_upgrade.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Shine"
+description = "%s to this key"
+color = Color(0.231, 0.51, 0.965, 1)
+amount = 3
+rarity = 1

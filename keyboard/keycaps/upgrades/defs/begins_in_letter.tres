@@ -7,4 +7,5 @@ script = ExtResource("1_uivi5")
 display_name = "Begins With"
 description = "%s if word begins with this letter"
 color = Color(0.21960784, 0.8352941, 0.9882353, 1)
+multiplier = 1.5
 metadata/_custom_type_script = "uid://bkumqmst3501v"

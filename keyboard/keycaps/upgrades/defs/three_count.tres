@@ -7,4 +7,6 @@ script = ExtResource("1_isbq8")
 display_name = "Three Count"
 description = "%s if this letter appears exactly 3 times"
 color = Color(0.8117647, 0.4117647, 1, 1)
+multiplier = 3.0
+rarity = 1
 metadata/_custom_type_script = "uid://dvmne2cjimc6p"

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b8eyttvfsmty1" path="res://keyboard/keycaps/keycap.gd" id="1_brbpy"]
 [ext_resource type="Texture2D" uid="uid://5xw8taro6auh" path="res://assets/keycap1.png" id="2_yguhf"]
 [ext_resource type="PackedScene" uid="uid://c8ybr80tmtjyr" path="res://keyboard/keycaps/keycap_tooltip.tscn" id="3_pejyj"]
+[ext_resource type="AudioStream" uid="uid://ch00lsgylgjqv" path="res://sounds/type.wav" id="4_7e62j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_snxjy"]
 size = Vector2(15, 15)
@@ -81,6 +82,11 @@ offset_top = -46.0
 offset_right = 175.0
 offset_bottom = 82.0
 scale = Vector2(0.25, 0.25)
+
+[node name="SFX" type="AudioStreamPlayer2D" parent="." unique_id=1341568583]
+stream = ExtResource("4_7e62j")
+volume_db = 10.0
+max_polyphony = 100
 
 [connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
 [connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

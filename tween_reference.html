@@ -1,0 +1,77 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Godot Tween Transitions & Easings</title>
+<style>
+body{background:#1b1d23;color:#ddd;font:14px system-ui,sans-serif;margin:20px}
+h1{font-size:20px;margin:0 0 4px}p{margin:0 0 16px;color:#999}
+table{border-collapse:collapse}td,th{padding:4px 6px;text-align:center}
+th{color:#8fc8ff;font-weight:600}td.name{text-align:right;color:#ffcf6b;font-family:monospace;padding-right:12px}
+canvas{background:#24272f;border-radius:6px;display:block}
+</style></head><body>
+<h1>Godot Tween: set_trans() × set_ease()</h1>
+<p>Top: value curve (dashed lines = 0 and 1). Bottom: a ball tweened from start to end. Default is TRANS_LINEAR + EASE_IN_OUT.</p>
+<table id="t"></table>
+<script>
+const PI=Math.PI, B=1.70158;
+// "in" versions on 0..1 (Penner equations, as in Godot's easing_equations.h)
+const out_of = f => t => 1 - f(1 - t);
+const IN = {
+  LINEAR: t => t,
+  SINE:  t => 1 - Math.cos(t * PI / 2),
+  QUINT: t => t ** 5,
+  QUART: t => t ** 4,
+  QUAD:  t => t * t,
+  EXPO:  t => t == 0 ? 0 : 2 ** (10 * (t - 1)),
+  ELASTIC: t => { if (t == 0 || t == 1) return t; t -= 1; const p = .3, s = p / 4;
+    return -(2 ** (10 * t) * Math.sin((t - s) * 2 * PI / p)); },
+  CUBIC: t => t ** 3,
+  CIRC:  t => -(Math.sqrt(1 - t * t) - 1),
+  BOUNCE: t => 1 - bounceOut(1 - t),
+  BACK:  t => t * t * ((B + 1) * t - B),
+  SPRING: t => 1 - springOut(1 - t),
+};
+function bounceOut(t){
+  if (t < 1/2.75) return 7.5625*t*t;
+  if (t < 2/2.75) return 7.5625*(t-=1.5/2.75)*t+.75;
+  if (t < 2.5/2.75) return 7.5625*(t-=2.25/2.75)*t+.9375;
+  return 7.5625*(t-=2.625/2.75)*t+.984375;
+}
+function springOut(t){ const s = 1 - t;
+  return (Math.sin(t * PI * (.2 + 2.5 * t ** 3)) * s ** 2.2 + t) * (1 + 1.2 * s); }
+const EASES = {
+  IN: f => f,
+  OUT: f => out_of(f),
+  IN_OUT: f => t => t < .5 ? f(2*t)/2 : out_of(f)(2*t-1)/2 + .5,
+  OUT_IN: f => t => t < .5 ? out_of(f)(2*t)/2 : f(2*t-1)/2 + .5,
+};
+const W=170,H=120,PAD=22,GH=72, lo=-.35, hi=1.35;
+const cells=[], tbl=document.getElementById('t');
+tbl.innerHTML='<tr><th></th>'+Object.keys(EASES).map(e=>`<th>EASE_${e}</th>`).join('')+'</tr>';
+for (const tr in IN){
+  const row=tbl.insertRow(); row.insertCell().outerHTML=`<td class="name">TRANS_${tr}</td>`;
+  for (const e in EASES){
+    const c=document.createElement('canvas'); c.width=W; c.height=H;
+    row.insertCell().appendChild(c); cells.push({ctx:c.getContext('2d'), f:EASES[e](IN[tr])});
+  }
+}
+const X = v => PAD + (W - 2*PAD) * v;                     // value -> x
+const Y = v => 6 + GH * (hi - v) / (hi - lo);             // value -> y on graph
+function draw(now){
+  const cyc = 2600, k = (now % cyc) / cyc;
+  const t = Math.min(1, Math.max(0, (k - .1) / .7));      // pause at both ends
+  for (const {ctx,f} of cells){
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle='#3a3f4b'; ctx.setLineDash([3,3]);
+    for (const v of [0,1]){ ctx.beginPath(); ctx.moveTo(PAD,Y(v)); ctx.lineTo(W-PAD,Y(v)); ctx.stroke(); }
+    ctx.setLineDash([]); ctx.strokeStyle='#8fc8ff'; ctx.lineWidth=2; ctx.beginPath();
+    for (let i=0;i<=100;i++){ const x=i/100; ctx[i?'lineTo':'moveTo'](X(x), Y(f(x))); }
+    ctx.stroke();
+    ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(X(t), Y(f(t)), 3, 0, 2*PI); ctx.fill();
+    const ly = H - 18;                                     // ball track
+    ctx.strokeStyle='#555'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(X(0),ly); ctx.lineTo(X(1),ly); ctx.stroke();
+    ctx.fillStyle='#777'; for (const v of [0,1]) ctx.fillRect(X(v)-1, ly-6, 2, 12);
+    ctx.fillStyle='#ffcf6b'; ctx.beginPath(); ctx.arc(X(f(t)), ly, 7, 0, 2*PI); ctx.fill();
+  }
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script></body></html>

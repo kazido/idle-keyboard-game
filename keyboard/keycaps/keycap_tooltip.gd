@@ -16,6 +16,7 @@ func update_tooltip(keycap: Keycap):
 		%Description.text = upgrade.get_description()
 	else:
 		%Upgrade.text = "[color=#999]No Upgrade"
+		%Description.text = ""
 		
 		
 ## Show the tooltip for the keycap based on the mouse position	

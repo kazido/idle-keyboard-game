@@ -8,5 +8,5 @@ display_name = "Bookends"
 description = "%s if this letter is both first and last"
 color = Color(1, 0.7019608, 0, 1)
 multiplier = 8.0
-weight = 5.0
+rarity = 2
 metadata/_custom_type_script = "uid://c663wjg6hoo6a"

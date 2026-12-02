@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Mirror" format=3 uid="uid://rjtqcduwq10d"]
+
+[ext_resource type="Script" uid="uid://du3emf2l80yhu" path="res://keyboard/keycaps/upgrades/mirror.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Mirror"
+description = "%s if the word is a palindrome"
+color = Color(0.85, 0.85, 0.95, 1)
+multiplier = 10.0
+rarity = 3

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ShortStack" format=3 uid="uid://b1c8wcuctp00m"]
+
+[ext_resource type="Script" uid="uid://dfacu88ose546" path="res://keyboard/keycaps/upgrades/short_stack.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Short Stack"
+description = "%s if the word is exactly 3 letters"
+color = Color(1, 0.45, 0.6, 1)
+multiplier = 4.0
+rarity = 1

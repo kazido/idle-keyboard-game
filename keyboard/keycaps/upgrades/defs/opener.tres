@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Opener" format=3 uid="uid://fd0qijmr11a4"]
+
+[ext_resource type="Script" uid="uid://boyekjefbmg6a" path="res://keyboard/keycaps/upgrades/opener.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Opener"
+description = "%s if this is the first word of the day"
+color = Color(0.55, 0.9, 1, 1)
+multiplier = 5.0
+rarity = 2

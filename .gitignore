@@ -1,3 +1,7 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# OS / generated
+.DS_Store
+project_bundle.md

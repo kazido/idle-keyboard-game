@@ -7,4 +7,5 @@ script = ExtResource("1_7omp6")
 display_name = "Times Two"
 description = "%s when used in a word"
 color = Color(0.627451, 1, 0.4392157, 1)
+rarity = 1
 metadata/_custom_type_script = "uid://dmdsh3rflhq74"

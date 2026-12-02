@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://dfbxniopd7tnu"]
+
+[ext_resource type="Script" uid="uid://bmq4oro0vm3fv" path="res://scenes/screens/day_completed/day_failed.gd" id="1_qwnyr"]
+[ext_resource type="Shader" uid="uid://dvck68mf32cri" path="res://shaders/blinking_squares.gdshader" id="2_lobo7"]
+[ext_resource type="Texture2D" uid="uid://cqgg3nohjigmn" path="res://shaders/whitex.png" id="3_mkyf8"]
+[ext_resource type="Texture2D" uid="uid://brmfbgel466d8" path="res://shaders/bubble_noise.tres" id="4_vst55"]
+[ext_resource type="Theme" uid="uid://h6t4d457soli" path="res://themes/main_theme.tres" id="5_4ky1n"]
+[ext_resource type="FontFile" uid="uid://dkvf6halfv42c" path="res://fonts/Kenney Mini.ttf" id="6_fsfbn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ify0j"]
+shader = ExtResource("2_lobo7")
+shader_parameter/base_color = Color(1, 0.29373387, 0.46995735, 1)
+shader_parameter/bg_brightness = 0.15
+shader_parameter/bg_edge_brightness = 0.035
+shader_parameter/bubble_whiten = -0.055
+shader_parameter/bubbleReslution = Vector2(24, 13.5)
+shader_parameter/bubbleDuration = 0.13
+shader_parameter/cycleSpeed = 0.05
+shader_parameter/scrollSpeed = 0.02
+shader_parameter/noiseTexture = ExtResource("4_vst55")
+shader_parameter/bubbleTexture = ExtResource("3_mkyf8")
+
+[sub_resource type="GDScript" id="GDScript_7xe70"]
+resource_name = "MouseShaderScript"
+script/source = "extends ColorRect
+
+func _process(_delta: float) -> void:
+	# Get mouse position relative to the ColorRect size (0.0 to 1.0)
+	var mat = material as ShaderMaterial
+	if mat:
+		var mouse_uv = get_local_mouse_position() / size
+		mat.set_shader_parameter(\"mouse_position\", mouse_uv)
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o7fth"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="DayFailed" type="CanvasLayer" unique_id=374270431]
+process_mode = 3
+layer = 10
+script = ExtResource("1_qwnyr")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1795627452]
+material = SubResource("ShaderMaterial_ify0j")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_7xe70")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="RichTextLabel" parent="." unique_id=1988851792]
+offset_left = 1.0
+offset_top = 120.0
+offset_right = 1153.0
+offset_bottom = 420.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_visual_only = false
+theme = ExtResource("5_4ky1n")
+theme_override_colors/font_shadow_color = Color(1, 0.69411767, 0.59607846, 0.5058824)
+theme_override_constants/shadow_outline_size = 12
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 4
+theme_override_font_sizes/normal_font_size = 125
+bbcode_enabled = true
+text = "[shake]GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=2090005939]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -23.99997
+offset_right = 100.0
+offset_bottom = 76.00003
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 0.96)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_colors/font_hover_color = Color(0.93462265, 0.9411457, 0.7415445, 1)
+theme_override_fonts/font = ExtResource("6_fsfbn")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = SubResource("StyleBoxFlat_o7fth")
+flat = true
+metadata/_edit_use_anchors_ = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Button" unique_id=1956902787]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "Try Again"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="LongHaul" format=3 uid="uid://bjfrtuslrp5ir"]
+
+[ext_resource type="Script" uid="uid://d3ndugjbcb227" path="res://keyboard/keycaps/upgrades/long_haul.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Long Haul"
+description = "%s if the word is 7+ letters"
+color = Color(0.2, 0.85, 0.55, 1)
+multiplier = 3.0
+rarity = 2

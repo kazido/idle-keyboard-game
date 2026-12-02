@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DoubleTap" format=3 uid="uid://bcycfcg7dmhx8"]
+
+[ext_resource type="Script" uid="uid://clods4snlkkjg" path="res://keyboard/keycaps/upgrades/double_tap.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Double Tap"
+description = "%s if this letter appears twice in a row"
+color = Color(0.95, 0.55, 0.2, 1)
+multiplier = 3.0
+rarity = 1

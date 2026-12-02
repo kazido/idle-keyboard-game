@@ -7,4 +7,6 @@ script = ExtResource("1_6bb0x")
 display_name = "No I In Team"
 description = "%s if this letter appears exactly 1 time"
 color = Color(0.4862745, 0.3019608, 1, 1)
+multiplier = 5.0
+rarity = 2
 metadata/_custom_type_script = "uid://c6f0mh82hui58"
