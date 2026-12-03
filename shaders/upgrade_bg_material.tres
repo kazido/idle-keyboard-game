@@ -54,6 +54,6 @@ void fragment() {
 
 [resource]
 shader = SubResource("Shader_x0h1o")
-shader_parameter/rainbow_speed = 0.598000028405
+shader_parameter/rainbow_speed = 0.32400001539
 shader_parameter/distortion_strength = 0.0
-shader_parameter/overlay_strength = 0.294000013965
+shader_parameter/overlay_strength = 0.48400002299

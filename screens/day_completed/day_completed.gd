@@ -27,6 +27,7 @@ func _ready() -> void:
 	Music.play(MUSIC)
 	_build()
 	await _intro()
+	await get_tree().create_timer(0.75).timeout
 	await _slam_rows()
 	await _intro_button()
 	button.grab_focus() # Enter / Space press it
