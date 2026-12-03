@@ -7,3 +7,6 @@
 project_bundle.md
 *.tmp
 assets/downloaded/
+
+# Builds go in GitHub Releases, not git
+build/
