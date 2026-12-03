@@ -2,6 +2,7 @@ class_name Scenes
 ## Every full-screen scene, for Transition.change_scene(). Paths, not preloads: these scenes
 ## reference each other, so preloading would be cyclic.
 
+const TITLE := "res://screens/title_screen/title_screen.tscn"
 const GAME := "res://main.tscn"
 const DAY_COMPLETED := "res://screens/day_completed/day_completed.tscn"
 const DAY_FAILED := "res://screens/day_completed/day_failed.tscn"

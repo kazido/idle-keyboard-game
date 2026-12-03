@@ -7,7 +7,7 @@ var can_pause := true
 @onready var main_panel: VBoxContainer = %Main
 @onready var resume_button: Button = %Resume
 @onready var settings_button: Button = %Settings
-@onready var quit_button: Button = %Quit
+@onready var main_menu_button: Button = %MainMenu
 @onready var settings_menu: SettingsMenu = %SettingsMenu
 @onready var dev_panel: DevPanel = %DevPanel
 
@@ -15,7 +15,7 @@ var can_pause := true
 func _ready() -> void:
 	hide()
 	resume_button.pressed.connect(close)
-	quit_button.pressed.connect(get_tree().quit) # Settings saves itself on exit
+	main_menu_button.pressed.connect(_go_to_title)
 	settings_button.pressed.connect(_open_settings)
 	settings_menu.closed.connect(main_panel.show)
 	dev_panel.action_done.connect(close)
@@ -39,9 +39,15 @@ func open() -> void:
 func close() -> void:
 	Settings.save()
 	_muffle(false)
+	settings_menu.hide() # a dev shortcut can close us with it open, and it would still take Escape
 	hide()
 	get_tree().paused = false
 
+
+func _go_to_title() -> void:
+	close()
+	can_pause = false # no reopening during the fade
+	Transition.change_scene(Scenes.TITLE)
 
 func _open_settings() -> void:
 	main_panel.hide()

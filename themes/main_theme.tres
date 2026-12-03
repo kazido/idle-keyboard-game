@@ -6,15 +6,12 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ydht1"]
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ydht1"]
-load_path = "res://.godot/imported/button_keycap.png-e52e2080259e184e75d4fcce5677f7fd.ctex"
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8gw6x"]
 content_margin_left = 24.0
 content_margin_top = 4.0
 content_margin_right = 28.0
 content_margin_bottom = 8.0
-texture = SubResource("CompressedTexture2D_ydht1")
+texture = ExtResource("2_ydht1")
 texture_margin_left = 4.0
 texture_margin_top = 4.0
 texture_margin_right = 8.0
@@ -32,15 +29,12 @@ texture_margin_right = 8.0
 texture_margin_bottom = 4.0
 modulate_color = Color(0.84705883, 0.84705883, 0.84705883, 1)
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_8gw6x"]
-load_path = "res://.godot/imported/button_keycap.png-e52e2080259e184e75d4fcce5677f7fd.ctex"
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g21io"]
 content_margin_left = 24.0
 content_margin_top = 8.0
 content_margin_right = 28.0
 content_margin_bottom = 4.0
-texture = SubResource("CompressedTexture2D_8gw6x")
+texture = ExtResource("2_ydht1")
 texture_margin_left = 4.0
 texture_margin_top = 4.0
 texture_margin_right = 8.0

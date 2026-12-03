@@ -8,6 +8,14 @@
 [node name="TitleScreen" type="CanvasLayer" unique_id=1023397578]
 script = ExtResource("1_fjwv1")
 
+[node name="Black" type="ColorRect" parent="." unique_id=866765486]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1705191040]
 material = ExtResource("1_alfmu")
 anchors_preset = 15
@@ -56,6 +64,7 @@ text = "Quit"
 
 [node name="Title" type="RichTextLabel" parent="." unique_id=297468659]
 custom_minimum_size = Vector2(400, 0)
+clip_contents = false
 offset_left = 44.0
 offset_top = 32.0
 offset_right = 444.0
@@ -69,10 +78,10 @@ fit_content = true
 vertical_alignment = 1
 
 [node name="Under Development" type="RichTextLabel" parent="." unique_id=443650157]
-offset_left = 1004.0
-offset_top = 610.0
-offset_right = 1144.0
-offset_bottom = 640.0
+offset_left = 999.0
+offset_top = 606.0
+offset_right = 1139.0
+offset_bottom = 638.0
 bbcode_enabled = true
 text = "[shake]Under devleopment[/shake]
 -bry"
