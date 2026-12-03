@@ -1,147 +1,38 @@
 [gd_scene format=3 uid="uid://chbee1giwisjq"]
 
-[ext_resource type="Texture2D" uid="uid://hg8s3ljqw0hp" path="res://assets/keyboard.png" id="1_kl5wb"]
+[ext_resource type="Texture2D" uid="uid://hg8s3ljqw0hp" path="res://assets/sprites/keyboard.png" id="1_kl5wb"]
 [ext_resource type="Script" uid="uid://sio10fafrf5v" path="res://keyboard/keyboard.gd" id="2_5d8bc"]
-[ext_resource type="Texture2D" uid="uid://5xw8taro6auh" path="res://assets/keycap1.png" id="5_2m0rp"]
-[ext_resource type="Texture2D" uid="uid://b1o7t35qso1yx" path="res://assets/spacebar.png" id="6_ht2xl"]
-[ext_resource type="Texture2D" uid="uid://duodtexujthwm" path="res://assets/backspace.png" id="7_fr4pr"]
-[ext_resource type="Texture2D" uid="uid://cs5x3mqmvuc00" path="res://assets/backslash.png" id="8_se276"]
-[ext_resource type="Texture2D" uid="uid://bg3xghrnciv7x" path="res://assets/enter.png" id="9_0s4c5"]
-[ext_resource type="Texture2D" uid="uid://tio02dtv7rj0" path="res://assets/right_shift.png" id="10_g4ad4"]
-[ext_resource type="Texture2D" uid="uid://coj47y5wx826p" path="res://assets/modifier.png" id="11_y84nr"]
-[ext_resource type="Texture2D" uid="uid://bh1uvgibip0pj" path="res://assets/tab.png" id="12_ro5s2"]
-[ext_resource type="Texture2D" uid="uid://cnl7nx2qolmcd" path="res://assets/capslock.png" id="13_2vogj"]
-[ext_resource type="Texture2D" uid="uid://b2ht52rabi5l3" path="res://assets/left_shift.png" id="14_aqdcs"]
-[ext_resource type="Texture2D" uid="uid://g3hfosiq6kbg" path="res://assets/test_keycaps.png" id="15_dipmk"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_f1uiu"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("5_2m0rp")
-}],
-"loop": 0,
-"name": &"default",
-"speed": 5.0
-}]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_dtepm"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("6_ht2xl")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_csj70"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("7_fr4pr")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_kixte"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("8_se276")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_px3mx"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("9_0s4c5")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_nt366"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("10_g4ad4")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_wd44e"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("11_y84nr")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_qeu5h"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("12_ro5s2")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_ogmf8"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("13_2vogj")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_oowhb"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("14_aqdcs")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
+[ext_resource type="Texture2D" uid="uid://5xw8taro6auh" path="res://assets/sprites/keycap1.png" id="5_2m0rp"]
+[ext_resource type="Texture2D" uid="uid://b1o7t35qso1yx" path="res://assets/sprites/spacebar.png" id="6_ht2xl"]
+[ext_resource type="Texture2D" uid="uid://duodtexujthwm" path="res://assets/sprites/backspace.png" id="7_fr4pr"]
+[ext_resource type="Texture2D" uid="uid://cs5x3mqmvuc00" path="res://assets/sprites/backslash.png" id="8_se276"]
+[ext_resource type="Texture2D" uid="uid://bg3xghrnciv7x" path="res://assets/sprites/enter.png" id="9_0s4c5"]
+[ext_resource type="Texture2D" uid="uid://tio02dtv7rj0" path="res://assets/sprites/right_shift.png" id="10_g4ad4"]
+[ext_resource type="Texture2D" uid="uid://coj47y5wx826p" path="res://assets/sprites/modifier.png" id="11_y84nr"]
+[ext_resource type="Texture2D" uid="uid://bh1uvgibip0pj" path="res://assets/sprites/tab.png" id="12_ro5s2"]
+[ext_resource type="Texture2D" uid="uid://cnl7nx2qolmcd" path="res://assets/sprites/capslock.png" id="13_2vogj"]
+[ext_resource type="Texture2D" uid="uid://b2ht52rabi5l3" path="res://assets/sprites/left_shift.png" id="14_aqdcs"]
 
 [node name="Keyboard" type="Sprite2D" unique_id=168125092]
+rotation = 0.002788046
 texture = ExtResource("1_kl5wb")
 script = ExtResource("2_5d8bc")
 
 [node name="Keycaps" type="Node2D" parent="." unique_id=1815924809]
+unique_name_in_owner = true
 
-[node name="Other" type="Node2D" parent="." unique_id=611101517]
+[node name="SpecialKeys" type="Node2D" parent="." unique_id=942000700]
 position = Vector2(7, 0)
 
-[node name="Escape" type="Node2D" parent="Other" unique_id=234021412]
+[node name="Escape" type="Node2D" parent="SpecialKeys" unique_id=234021412]
 position = Vector2(-129.5, -37.5)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Other/Escape" unique_id=253031616]
+[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Escape" unique_id=253031616]
 modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
 z_index = 1
-sprite_frames = SubResource("SpriteFrames_f1uiu")
+texture = ExtResource("5_2m0rp")
 
-[node name="Label" type="Label" parent="Other/Escape" unique_id=862973187]
+[node name="Label" type="Label" parent="SpecialKeys/Escape" unique_id=862973187]
 visible = false
 z_index = 2
 anchors_preset = 8
@@ -163,18 +54,15 @@ text = "Esc"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Weird Shaped" type="Node2D" parent="." unique_id=942000700]
-position = Vector2(7, 0)
-
-[node name="Spacebar" type="Node2D" parent="Weird Shaped" unique_id=36646076]
+[node name="Spacebar" type="Node2D" parent="SpecialKeys" unique_id=36646076]
 position = Vector2(-16, 34.5)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Weird Shaped/Spacebar" unique_id=539771568]
+[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Spacebar" unique_id=539771568]
 modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
 z_index = 1
-sprite_frames = SubResource("SpriteFrames_dtepm")
+texture = ExtResource("6_ht2xl")
 
-[node name="Label" type="Label" parent="Weird Shaped/Spacebar" unique_id=1182425349]
+[node name="Label" type="Label" parent="SpecialKeys/Spacebar" unique_id=1182425349]
 z_index = 2
 anchors_preset = 8
 anchor_left = 0.5
@@ -194,16 +82,16 @@ theme_override_font_sizes/font_size = 8
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Backspace" type="Node2D" parent="Weird Shaped" unique_id=1953676985]
+[node name="Backspace" type="Node2D" parent="SpecialKeys" unique_id=1953676985]
 position = Vector2(110.5, -37.5)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Weird Shaped/Backspace" unique_id=780820739]
+[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Backspace" unique_id=780820739]
 modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
 z_index = 1
 position = Vector2(0.5, 0)
-sprite_frames = SubResource("SpriteFrames_csj70")
+texture = ExtResource("7_fr4pr")
 
-[node name="Label" type="Label" parent="Weird Shaped/Backspace" unique_id=1434395226]
+[node name="Label" type="Label" parent="SpecialKeys/Backspace" unique_id=1434395226]
 z_index = 2
 anchors_preset = 8
 anchor_left = 0.5
@@ -225,16 +113,16 @@ text = "Backspace"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Backslash" type="Node2D" parent="Weird Shaped" unique_id=263774815]
+[node name="Backslash" type="Node2D" parent="SpecialKeys" unique_id=263774815]
 position = Vector2(113.5, -19.5)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Weird Shaped/Backslash" unique_id=426124217]
+[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Backslash" unique_id=426124217]
 modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
 z_index = 1
 position = Vector2(0.5, 0)
-sprite_frames = SubResource("SpriteFrames_kixte")
+texture = ExtResource("8_se276")
 
-[node name="Label" type="Label" parent="Weird Shaped/Backslash" unique_id=1489062052]
+[node name="Label" type="Label" parent="SpecialKeys/Backslash" unique_id=1489062052]
 visible = false
 z_index = 2
 anchors_preset = 8
@@ -256,16 +144,16 @@ text = "\\"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Enter" type="Node2D" parent="Weird Shaped" unique_id=724488028]
+[node name="Enter" type="Node2D" parent="SpecialKeys" unique_id=724488028]
 position = Vector2(109, -1.5)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Weird Shaped/Enter" unique_id=465498788]
+[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Enter" unique_id=465498788]
 modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
 z_index = 1
 position = Vector2(0.5, 0)
-sprite_frames = SubResource("SpriteFrames_px3mx")
+texture = ExtResource("9_0s4c5")
 
-[node name="Label" type="Label" parent="Weird Shaped/Enter" unique_id=35058827]
+[node name="Label" type="Label" parent="SpecialKeys/Enter" unique_id=35058827]
 z_index = 2
 anchors_preset = 8
 anchor_left = 0.5
@@ -286,16 +174,16 @@ theme_override_font_sizes/font_size = 8
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Right Shift" type="Node2D" parent="Weird Shaped" unique_id=653182228]
+[node name="Right Shift" type="Node2D" parent="SpecialKeys" unique_id=653182228]
 position = Vector2(103.5, 16.5)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Weird Shaped/Right Shift" unique_id=118511820]
+[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Right Shift" unique_id=118511820]
 modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
 z_index = 1
 position = Vector2(0.5, 0)
-sprite_frames = SubResource("SpriteFrames_nt366")
+texture = ExtResource("10_g4ad4")
 
-[node name="Label" type="Label" parent="Weird Shaped/Right Shift" unique_id=22425209]
+[node name="Label" type="Label" parent="SpecialKeys/Right Shift" unique_id=22425209]
 visible = false
 z_index = 2
 anchors_preset = 8
@@ -318,15 +206,15 @@ text = "Shift"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Alt" type="Node2D" parent="Weird Shaped" unique_id=1748210220]
+[node name="Right Alt" type="Node2D" parent="SpecialKeys" unique_id=1748210220]
 position = Vector2(56.5, 34.5)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Weird Shaped/Alt" unique_id=1601146760]
+[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Right Alt" unique_id=1601146760]
 modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
 z_index = 1
-sprite_frames = SubResource("SpriteFrames_wd44e")
+texture = ExtResource("11_y84nr")
 
-[node name="Label" type="Label" parent="Weird Shaped/Alt" unique_id=765921739]
+[node name="Label" type="Label" parent="SpecialKeys/Right Alt" unique_id=765921739]
 z_index = 2
 anchors_preset = 8
 anchor_left = 0.5
@@ -347,15 +235,15 @@ theme_override_font_sizes/font_size = 8
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Control" type="Node2D" parent="Weird Shaped" unique_id=1752711164]
+[node name="Fn" type="Node2D" parent="SpecialKeys" unique_id=1752711164]
 position = Vector2(76.5, 34.5)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Weird Shaped/Control" unique_id=1503165700]
+[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Fn" unique_id=1503165700]
 modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
 z_index = 1
-sprite_frames = SubResource("SpriteFrames_wd44e")
+texture = ExtResource("11_y84nr")
 
-[node name="Label" type="Label" parent="Weird Shaped/Control" unique_id=1947588920]
+[node name="Label" type="Label" parent="SpecialKeys/Fn" unique_id=1947588920]
 z_index = 2
 anchors_preset = 8
 anchor_left = 0.5
@@ -376,15 +264,15 @@ theme_override_font_sizes/font_size = 8
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Control2" type="Node2D" parent="Weird Shaped" unique_id=750738111]
+[node name="Menu" type="Node2D" parent="SpecialKeys" unique_id=750738111]
 position = Vector2(96.5, 34.5)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Weird Shaped/Control2" unique_id=183223816]
+[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Menu" unique_id=183223816]
 modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
 z_index = 1
-sprite_frames = SubResource("SpriteFrames_wd44e")
+texture = ExtResource("11_y84nr")
 
-[node name="Label" type="Label" parent="Weird Shaped/Control2" unique_id=1925608125]
+[node name="Label" type="Label" parent="SpecialKeys/Menu" unique_id=1925608125]
 z_index = 2
 anchors_preset = 8
 anchor_left = 0.5
@@ -405,15 +293,15 @@ theme_override_font_sizes/font_size = 8
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Control3" type="Node2D" parent="Weird Shaped" unique_id=515845436]
+[node name="Right Control" type="Node2D" parent="SpecialKeys" unique_id=515845436]
 position = Vector2(116.5, 34.5)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Weird Shaped/Control3" unique_id=711493085]
+[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Right Control" unique_id=711493085]
 modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
 z_index = 1
-sprite_frames = SubResource("SpriteFrames_wd44e")
+texture = ExtResource("11_y84nr")
 
-[node name="Label" type="Label" parent="Weird Shaped/Control3" unique_id=209321418]
+[node name="Label" type="Label" parent="SpecialKeys/Right Control" unique_id=209321418]
 z_index = 2
 anchors_preset = 8
 anchor_left = 0.5
@@ -434,15 +322,15 @@ theme_override_font_sizes/font_size = 8
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Left Alt" type="Node2D" parent="Weird Shaped" unique_id=2015970540]
+[node name="Left Alt" type="Node2D" parent="SpecialKeys" unique_id=2015970540]
 position = Vector2(-88.5, 34.5)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Weird Shaped/Left Alt" unique_id=204985021]
+[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Left Alt" unique_id=204985021]
 modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
 z_index = 1
-sprite_frames = SubResource("SpriteFrames_wd44e")
+texture = ExtResource("11_y84nr")
 
-[node name="Label" type="Label" parent="Weird Shaped/Left Alt" unique_id=779860106]
+[node name="Label" type="Label" parent="SpecialKeys/Left Alt" unique_id=779860106]
 z_index = 2
 anchors_preset = 8
 anchor_left = 0.5
@@ -463,15 +351,15 @@ theme_override_font_sizes/font_size = 8
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Super" type="Node2D" parent="Weird Shaped" unique_id=1486373500]
+[node name="Super" type="Node2D" parent="SpecialKeys" unique_id=1486373500]
 position = Vector2(-108.5, 34.5)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Weird Shaped/Super" unique_id=272160509]
+[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Super" unique_id=272160509]
 modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
 z_index = 1
-sprite_frames = SubResource("SpriteFrames_wd44e")
+texture = ExtResource("11_y84nr")
 
-[node name="Label" type="Label" parent="Weird Shaped/Super" unique_id=1051091842]
+[node name="Label" type="Label" parent="SpecialKeys/Super" unique_id=1051091842]
 z_index = 2
 anchors_preset = 8
 anchor_left = 0.5
@@ -492,15 +380,15 @@ theme_override_font_sizes/font_size = 8
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Left Control" type="Node2D" parent="Weird Shaped" unique_id=1038633509]
+[node name="Left Control" type="Node2D" parent="SpecialKeys" unique_id=1038633509]
 position = Vector2(-128.5, 34.5)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Weird Shaped/Left Control" unique_id=1091554956]
+[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Left Control" unique_id=1091554956]
 modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
 z_index = 1
-sprite_frames = SubResource("SpriteFrames_wd44e")
+texture = ExtResource("11_y84nr")
 
-[node name="Label" type="Label" parent="Weird Shaped/Left Control" unique_id=687697229]
+[node name="Label" type="Label" parent="SpecialKeys/Left Control" unique_id=687697229]
 z_index = 2
 anchors_preset = 8
 anchor_left = 0.5
@@ -521,15 +409,15 @@ theme_override_font_sizes/font_size = 8
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Tab" type="Node2D" parent="Weird Shaped" unique_id=690010287]
+[node name="Tab" type="Node2D" parent="SpecialKeys" unique_id=690010287]
 position = Vector2(-126.5, -19.5)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Weird Shaped/Tab" unique_id=1715374393]
+[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Tab" unique_id=1715374393]
 modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
 z_index = 1
-sprite_frames = SubResource("SpriteFrames_qeu5h")
+texture = ExtResource("12_ro5s2")
 
-[node name="Label" type="Label" parent="Weird Shaped/Tab" unique_id=19337452]
+[node name="Label" type="Label" parent="SpecialKeys/Tab" unique_id=19337452]
 visible = false
 z_index = 2
 anchors_preset = 8
@@ -551,15 +439,15 @@ text = "Tab"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Capslock" type="Node2D" parent="Weird Shaped" unique_id=1029561820]
+[node name="Capslock" type="Node2D" parent="SpecialKeys" unique_id=1029561820]
 position = Vector2(-122, -1.5)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Weird Shaped/Capslock" unique_id=1178573291]
+[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Capslock" unique_id=1178573291]
 modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
 z_index = 1
-sprite_frames = SubResource("SpriteFrames_ogmf8")
+texture = ExtResource("13_2vogj")
 
-[node name="Label" type="Label" parent="Weird Shaped/Capslock" unique_id=1005757501]
+[node name="Label" type="Label" parent="SpecialKeys/Capslock" unique_id=1005757501]
 visible = false
 z_index = 2
 anchors_preset = 8
@@ -579,15 +467,15 @@ theme_override_colors/font_color = Color(0.74978, 0.74978, 0.74977994, 1)
 theme_override_font_sizes/font_size = 8
 text = "Caps"
 
-[node name="Left Shift" type="Node2D" parent="Weird Shaped" unique_id=940870187]
+[node name="Left Shift" type="Node2D" parent="SpecialKeys" unique_id=940870187]
 position = Vector2(-118.5, 16.5)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Weird Shaped/Left Shift" unique_id=1074060234]
+[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Left Shift" unique_id=1074060234]
 modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
 z_index = 1
-sprite_frames = SubResource("SpriteFrames_oowhb")
+texture = ExtResource("14_aqdcs")
 
-[node name="Label" type="Label" parent="Weird Shaped/Left Shift" unique_id=116712618]
+[node name="Label" type="Label" parent="SpecialKeys/Left Shift" unique_id=116712618]
 visible = false
 z_index = 2
 anchors_preset = 8
@@ -607,9 +495,3 @@ theme_override_font_sizes/font_size = 8
 text = "Shift"
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="TestKeycaps" type="Sprite2D" parent="." unique_id=1114760732]
-visible = false
-modulate = Color(1, 1, 1, 0.11764706)
-position = Vector2(1.5, -1.5)
-texture = ExtResource("15_dipmk")

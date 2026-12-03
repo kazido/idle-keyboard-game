@@ -1,8 +1,83 @@
 [gd_resource type="Theme" format=3 uid="uid://h6t4d457soli"]
 
-[ext_resource type="FontFile" uid="uid://da34l5gkd2edf" path="res://fonts/Kenney Pixel.ttf" id="1_rjgu6"]
+[ext_resource type="FontFile" uid="uid://da34l5gkd2edf" path="res://assets/fonts/Kenney Pixel.ttf" id="1_rjgu6"]
+[ext_resource type="AudioStream" uid="uid://dcvipuston2tg" path="res://assets/sounds/sfx/ui_click.wav" id="1_vu6l5"]
+[ext_resource type="Texture2D" uid="uid://bef6tqoesgg4c" path="res://assets/sprites/button_keycap.png" id="2_ydht1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ydht1"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ydht1"]
+load_path = "res://.godot/imported/button_keycap.png-e52e2080259e184e75d4fcce5677f7fd.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8gw6x"]
+content_margin_left = 24.0
+content_margin_top = 4.0
+content_margin_right = 28.0
+content_margin_bottom = 8.0
+texture = SubResource("CompressedTexture2D_ydht1")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 8.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vu6l5"]
+content_margin_left = 24.0
+content_margin_top = 4.0
+content_margin_right = 28.0
+content_margin_bottom = 8.0
+texture = ExtResource("2_ydht1")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 8.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.84705883, 0.84705883, 0.84705883, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_8gw6x"]
+load_path = "res://.godot/imported/button_keycap.png-e52e2080259e184e75d4fcce5677f7fd.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g21io"]
+content_margin_left = 24.0
+content_margin_top = 8.0
+content_margin_right = 28.0
+content_margin_bottom = 4.0
+texture = SubResource("CompressedTexture2D_8gw6x")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 8.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.65882355, 0.65882355, 0.65882355, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ydht1"]
+bg_color = Color(0.10980392, 0.10980392, 0.13333334, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.30980393, 0.30980393, 0.30980393, 1)
+anti_aliasing = false
 
 [resource]
 default_font = ExtResource("1_rjgu6")
 default_font_size = 20
+Button/sounds/pressed_sound = ExtResource("1_vu6l5")
+KeycapButton/base_type = &"Button"
+KeycapButton/colors/font_color = Color(0.16862746, 0.16862746, 0.16862746, 1)
+KeycapButton/colors/font_focus_color = Color(0.16862746, 0.16862746, 0.16862746, 1)
+KeycapButton/colors/font_hover_color = Color(0.072842695, 0.072842605, 0.072842635, 1)
+KeycapButton/colors/font_hover_pressed_color = Color(0.16862746, 0.16862746, 0.16862746, 1)
+KeycapButton/colors/font_pressed_color = Color(0.16862746, 0.16862746, 0.16862746, 1)
+KeycapButton/font_sizes/font_size = 40
+KeycapButton/styles/focus = SubResource("StyleBoxEmpty_ydht1")
+KeycapButton/styles/hover = SubResource("StyleBoxTexture_8gw6x")
+KeycapButton/styles/normal = SubResource("StyleBoxTexture_vu6l5")
+KeycapButton/styles/pressed = SubResource("StyleBoxTexture_g21io")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_ydht1")
 RichTextLabel/colors/default_color = Color(1, 1, 1, 1)
+Title/base_type = &"RichTextLabel"
+Title/colors/default_color = Color(1, 1, 1, 1)
+Title/colors/font_outline_color = Color(0.69864744, 0.68900645, 0.687719, 0.39215687)
+Title/colors/font_shadow_color = Color(0.7792914, 0.7792914, 0.7792913, 0.6)
+Title/constants/outline_size = 10
+Title/constants/shadow_offset_x = 5
+Title/constants/shadow_offset_y = 5
+Title/constants/shadow_outline_size = 5

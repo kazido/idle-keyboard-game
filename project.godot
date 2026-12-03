@@ -11,20 +11,25 @@ config_version=5
 [application]
 
 config/name="Keyboard Warrior"
-run/main_scene="uid://bgc1h2yyjs5dc"
+run/main_scene="uid://bkuailnnr78nj"
 config/features=PackedStringArray("4.8", "Forward Plus")
+
+[audio]
+
+buses/default_bus_layout="uid://doxd3yea6242d"
+buses/gui_theme_bus=&"SFX"
 
 [autoload]
 
 Keybinds="*uid://b76witqer6ypq"
 ValidWords="*uid://bcnxt1jfd61wl"
-WordInput="*uid://bvxpcp0gay34n"
 GameState="*uid://dq2g61baw6287"
-TextHelper="*uid://b8o4cxmhwf8nv"
 KeyboardModel="*uid://cqg2wk8qvgmn3"
 UpgradeRegistry="*uid://bs4ovs7joasyg"
-Transition="*uid://cxa5bbdk8gssh"
+Transition="*res://autoload/transition.tscn"
 Music="*uid://dasdq4rkfg1kh"
+Settings="*uid://cnm34qtmtdut1"
+PauseMenu="*uid://d22vi6eqo73ql"
 
 [display]
 

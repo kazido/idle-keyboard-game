@@ -3,7 +3,7 @@ extends EditorScript
 ## Scoring self-check. Open in the script editor, then File > Run (Ctrl+Shift+X).
 ## Prints "scoring OK" or stops at the first failing assert.
 
-const GameStateScript := preload("res://scripts/game_state.gd")
+const GameStateScript := preload("res://autoload/game_state.gd")
 
 func _run() -> void:
 	# No upgrades: 1 point per letter
@@ -28,9 +28,9 @@ func _run() -> void:
 	var c := KeyData.new(KEY_C)
 	polish.apply(c)
 	assert(c.value == 1 + polish.amount and c.upgrade == null)
-	var st := {"points": 0}
-	GameStateScript.score_word([c], st)
-	assert(st["points"] == 1 + polish.amount)
+	var ctx := ScoreContext.new("C")
+	GameStateScript.score_word([c] as Array[KeyData], ctx)
+	assert(ctx.points == 1 + polish.amount)
 
 	print("scoring OK")
 
@@ -41,11 +41,9 @@ func _score(word: String, upgrades: Dictionary, words_remaining := 5) -> float:
 		var code: Key = OS.find_keycode_from_string(c)
 		if not keys.has(code):
 			keys[code] = KeyData.new(code)
-			keys[code].upgrade = upgrades.get(code)
+			if upgrades.has(code):
+				upgrades[code].apply(keys[code])
 		buffer.append(keys[code])
-	var state := {
-		"points": 0, "word": word, "words_remaining": words_remaining,
-		"words_used_today": {}, "words_used_this_week": {},
-	}
-	GameStateScript.score_word(buffer, state)
-	return state["points"]
+	var ctx := ScoreContext.new(word, words_remaining)
+	GameStateScript.score_word(buffer, ctx)
+	return ctx.points

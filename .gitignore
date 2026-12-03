@@ -5,3 +5,5 @@
 # OS / generated
 .DS_Store
 project_bundle.md
+*.tmp
+assets/downloaded/

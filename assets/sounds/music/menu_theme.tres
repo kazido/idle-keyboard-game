@@ -1,0 +1,14 @@
+[gd_resource type="AudioStreamInteractive" format=3]
+
+[ext_resource type="AudioStream" uid="uid://dlcnnmjedu6k5" path="res://assets/sounds/music/menu_theme_intro.wav" id="1_intro"]
+[ext_resource type="AudioStream" uid="uid://cxwivi7ttp6hy" path="res://assets/sounds/music/menu_theme_loop.wav" id="2_loop"]
+
+[resource]
+clip_count = 2
+clip_0/name = &"Intro"
+clip_0/stream = ExtResource("1_intro")
+clip_0/auto_advance = 1
+clip_0/next_clip = 1
+clip_1/name = &"Loop"
+clip_1/stream = ExtResource("2_loop")
+clip_1/auto_advance = 0

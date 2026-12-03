@@ -1,7 +1,6 @@
-extends Upgrade
-class_name FinalStand
+class_name FinalStand extends Upgrade
+## Fires on the last word of the day.
 
-
-func on_played(_key: KeyData, state: Dictionary):
-	if state["words_remaining"] == 1:
-		state["points"] *= multiplier
+func on_played(_key: KeyData, ctx: ScoreContext) -> void:
+	if ctx.words_remaining == 1:
+		ctx.points *= multiplier

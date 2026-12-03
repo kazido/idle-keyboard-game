@@ -1,5 +1,4 @@
-extends Upgrade
-class_name ValueUpgrade
+class_name ValueUpgrade extends Upgrade
 ## Permanently raises key.value; never takes the multiplier slot.
 
 @export var amount: int = 1

@@ -1,0 +1,33 @@
+# Keyboard Warrior (Godot 4.8, GDScript)
+
+## Script style (every .gd file)
+
+**Node references**
+- Every node a script uses is a typed `@onready var` at the top: `@onready var bar: ProgressBar = %Bar`.
+  No `$` or `%` inside functions.
+- Reference nodes by unique name (`%Name`); mark them "Access as Unique Name" in the editor. No `$A/B/C` paths.
+- Nodes outside the script's own scene are `@export` vars set in the Inspector, never `$"../X"`.
+- Scenes instanced from code have their own script with `setup(...)`; the parent never calls `get_node` on them.
+
+**Signals**
+- Connect in code (in `_ready()`), not in the editor's Node tab, so every connection is visible in the script.
+
+**Section order** (Godot style guide)
+1. `class_name X extends Y` on one line (or just `extends Y`), then a `##` doc comment saying what the script is for
+2. signals, enums, constants
+3. `@export` vars, public vars, private `_vars`
+4. `@onready` vars
+5. `_ready()` and other built-in callbacks
+6. own functions, grouped under `# --- [ SECTION ] ---` headers
+
+**Other**
+- Type everything: vars, params, returns, typed arrays/dictionaries.
+- Colors that mean something live in `Palette`; scene paths in `Scenes`; scene changes go through `Transition.change_scene()`.
+- Comments explain *why*, not what.
+
+## Architecture
+- Autoloads hold run-wide state and services only (`GameState`, `KeyboardModel`, `UpgradeRegistry`, `Music`,
+  `Transition`, `Settings`, `PauseMenu`, `ValidWords`, `Keybinds`). Anything that lives for one screen belongs in that scene.
+- Each full screen is its own scene. Overlays are only for things shown over what's playing (pause menu, settings).
+- `GameState` has no signals and doesn't change scenes: scenes ask it questions and drive the flow.
+- New upgrades: drop a `.tres` in `keyboard/keycaps/upgrades/defs/`; the registry finds it.

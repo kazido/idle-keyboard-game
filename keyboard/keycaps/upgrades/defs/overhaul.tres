@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ValueUpgrade" format=3 uid="uid://ca6haxcj8lohv"]
+
+[ext_resource type="Script" uid="uid://dgmyap86lrviw" path="res://keyboard/keycaps/upgrades/value_upgrade.gd" id="1_cq1e2"]
+
+[resource]
+script = ExtResource("1_cq1e2")
+amount = 10
+display_name = "Overhaul"
+description = "Overhaul! %s value to this key."
+rarity = 2
+metadata/_custom_type_script = "uid://dgmyap86lrviw"

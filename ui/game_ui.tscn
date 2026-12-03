@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://blen6hpoa4nv8"]
+
+[ext_resource type="Theme" uid="uid://h6t4d457soli" path="res://themes/main_theme.tres" id="1_w371h"]
+[ext_resource type="Script" uid="uid://hm4x3skct0sw" path="res://ui/word_display.gd" id="2_xjfbv"]
+[ext_resource type="Script" uid="uid://ewk8twdy8y2b" path="res://ui/game_ui.gd" id="3_gameui"]
+[ext_resource type="Shader" uid="uid://5sau5hotdnr5" path="res://shaders/score_bar.gdshader" id="4_pylni"]
+[ext_resource type="PackedScene" uid="uid://c8ybr80tmtjyr" path="res://keyboard/keycaps/keycap_tooltip.tscn" id="5_tooltip"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7hrjk"]
+shader = ExtResource("4_pylni")
+shader_parameter/color_a = Color(0.1, 0.85, 0.55, 1)
+shader_parameter/color_b = Color(0.2, 0.5, 1, 1)
+shader_parameter/stripe_width = 14.0
+shader_parameter/stripe_speed = 1.5
+shader_parameter/shine_speed = 0.6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nxvpl"]
+bg_color = Color(0.24705882, 0.24705882, 0.24705882, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dewlx"]
+bg_color = Color(0.23137255, 0.69803923, 0.46666667, 1)
+
+[node name="UI" type="CanvasLayer" unique_id=625124063]
+script = ExtResource("3_gameui")
+
+[node name="WordList" type="MarginContainer" parent="." unique_id=841636837]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -253.0
+offset_top = -103.0
+offset_bottom = 174.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="WordList" unique_id=1668663338]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="WordsRemainingLabel" type="Label" parent="WordList/VBoxContainer" unique_id=1547745053]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("1_w371h")
+theme_override_colors/font_color = Color(0.93500715, 0.90466106, 0.27363628, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7294118)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+text = "words remaining"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SubmittedWords" type="VBoxContainer" parent="WordList/VBoxContainer" unique_id=633324545]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+
+[node name="DayCounter" type="MarginContainer" parent="." unique_id=1859911867]
+offset_right = 150.0
+offset_bottom = 80.0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="DayCounterLabel" type="RichTextLabel" parent="DayCounter" unique_id=221404889]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("1_w371h")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 2
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[wave]WEEK 1
+Monday[/wave]"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WordDisplay" type="HBoxContainer" parent="." unique_id=769853451]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -132.5
+offset_top = -188.0
+offset_right = 132.5
+offset_bottom = 51.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+alignment = 1
+script = ExtResource("2_xjfbv")
+
+[node name="ScoreBar" type="MarginContainer" parent="." unique_id=746122428]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -250.0
+offset_right = 250.0
+offset_bottom = 50.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScoreBar" unique_id=1492216104]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+alignment = 1
+
+[node name="ScoreRow" type="HBoxContainer" parent="ScoreBar/VBoxContainer" unique_id=947194644]
+layout_mode = 2
+
+[node name="Score" type="RichTextLabel" parent="ScoreBar/VBoxContainer/ScoreRow" unique_id=642050859]
+unique_name_in_owner = true
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.15294118, 0.15294118, 0.15294118, 0.25490198)
+theme_override_constants/shadow_outline_size = 5
+theme_override_constants/outline_size = 10
+bbcode_enabled = true
+text = "Score: "
+fit_content = true
+scroll_active = false
+
+[node name="RequiredScore" type="RichTextLabel" parent="ScoreBar/VBoxContainer/ScoreRow" unique_id=2011543553]
+unique_name_in_owner = true
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.15294118, 0.15294118, 0.15294118, 0.25490198)
+theme_override_constants/shadow_outline_size = 5
+theme_override_constants/outline_size = 10
+bbcode_enabled = true
+text = "Needs:"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 2
+
+[node name="Bar" type="ProgressBar" parent="ScoreBar/VBoxContainer" unique_id=2041512487]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_7hrjk")
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_nxvpl")
+theme_override_styles/fill = SubResource("StyleBoxFlat_dewlx")
+
+[node name="KeyTooltip" parent="." unique_id=1980034723 instance=ExtResource("5_tooltip")]
+unique_name_in_owner = true

@@ -1,7 +1,6 @@
-extends Upgrade
-class_name Mirror
+class_name Mirror extends Upgrade
+## Fires on palindromes.
 
-
-func on_played(_key: KeyData, state: Dictionary):
-	if state["word"] == state["word"].reverse():
-		state["points"] *= multiplier
+func on_played(_key: KeyData, ctx: ScoreContext) -> void:
+	if ctx.word == ctx.word.reverse():
+		ctx.points *= multiplier

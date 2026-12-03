@@ -1,11 +1,10 @@
-[gd_resource type="Resource" script_class="ValueUpgrade" format=3]
+[gd_resource type="Resource" script_class="ValueUpgrade" format=3 uid="uid://8s07ognv18b7"]
 
-[ext_resource type="Script" path="res://keyboard/keycaps/upgrades/value_upgrade.gd" id="1"]
+[ext_resource type="Script" uid="uid://dgmyap86lrviw" path="res://keyboard/keycaps/upgrades/value_upgrade.gd" id="1"]
 
 [resource]
 script = ExtResource("1")
-display_name = "Buff"
-description = "%s to this key"
-color = Color(0.231, 0.51, 0.965, 1)
 amount = 2
-rarity = 0
+display_name = "Buff"
+description = "%s value to this key"
+color = Color(0.231, 0.51, 0.965, 1)

@@ -1,6 +1,5 @@
-extends Upgrade
-class_name TimesTwo
+class_name TimesTwo extends Upgrade
+## Always fires: multiplies every word that uses this key.
 
-
-func on_played(_key: KeyData, state: Dictionary):
-	state["points"] *= multiplier
+func on_played(_key: KeyData, ctx: ScoreContext) -> void:
+	ctx.points *= multiplier

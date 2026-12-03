@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="KeycapMaterial" format=3 uid="uid://tchykempiidq"]
+
+[ext_resource type="Script" uid="uid://cpkdj60te6ujp" path="res://keyboard/keycaps/materials/keycap_material.gd" id="1_script"]
+[ext_resource type="Shader" uid="uid://c07b701km3af2" path="res://shaders/keycap_material.gdshader" id="2_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+shader = ExtResource("2_shader")
+shader_parameter/metal_amount = 0.878000041705
+shader_parameter/metal_dark = Color(0.28676277, 0.32368731, 0.35084936, 1)
+shader_parameter/metal_light = Color(0.68019205, 0.7032847, 0.72967017, 1)
+shader_parameter/ripple_amount = 0.0
+shader_parameter/rainbow_amount = 1.0
+shader_parameter/flow_speed = 0.155
+shader_parameter/patchiness = 0.0
+shader_parameter/glare_amount = 0.0
+shader_parameter/glare_interval = 2.94
+shader_parameter/glare_duration = 0.6
+
+[resource]
+script = ExtResource("1_script")
+display_name = "Chromatic"
+shader_material = SubResource("ShaderMaterial_1")

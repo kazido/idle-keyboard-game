@@ -1,0 +1,210 @@
+[gd_scene format=3 uid="uid://4b7jmj88srro"]
+
+[ext_resource type="Script" uid="uid://bbi172pe0pbq" path="res://screens/day_completed/day_completed.gd" id="1_467ls"]
+[ext_resource type="Shader" uid="uid://dvck68mf32cri" path="res://shaders/blinking_squares.gdshader" id="1_qqjua"]
+[ext_resource type="FontFile" uid="uid://dkvf6halfv42c" path="res://assets/fonts/Kenney Mini.ttf" id="3_2fiwl"]
+[ext_resource type="Theme" uid="uid://h6t4d457soli" path="res://themes/main_theme.tres" id="3_f3clp"]
+[ext_resource type="Texture2D" uid="uid://cvplguc0r4gtu" path="res://shaders/circle_glowing_bubble.tres" id="3_qn1dy"]
+[ext_resource type="FontFile" uid="uid://bn226bkathyf1" path="res://assets/fonts/Kenney Blocks.ttf" id="3_tend8"]
+[ext_resource type="Texture2D" uid="uid://brmfbgel466d8" path="res://shaders/bubble_noise.tres" id="4_ep2q3"]
+[ext_resource type="AudioStream" uid="uid://c3a2jgx7psthw" path="res://assets/sounds/sfx/word_slam.wav" id="8_qqjua"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cyq5s"]
+shader = ExtResource("1_qqjua")
+shader_parameter/base_color = Color(0.25, 0.6, 1, 1)
+shader_parameter/bg_brightness = 0.505
+shader_parameter/bg_edge_brightness = 0.185
+shader_parameter/bubble_whiten = 0.135
+shader_parameter/bubbleReslution = Vector2(24, 13.5)
+shader_parameter/bubbleDuration = 0.2
+shader_parameter/cycleSpeed = 0.04
+shader_parameter/scrollSpeed = 0.075
+shader_parameter/far_scale = 1.8
+shader_parameter/far_speed = 0.5
+shader_parameter/far_dim = 0.35
+shader_parameter/shadow_offset = Vector2(0.004, 0.008)
+shader_parameter/shadow_strength = 0.5
+shader_parameter/noiseTexture = ExtResource("4_ep2q3")
+shader_parameter/bubbleTexture = ExtResource("3_qn1dy")
+
+[sub_resource type="Gradient" id="Gradient_0uh10"]
+offsets = PackedFloat32Array(0, 0.11445783, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0.24705882, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3n4rg"]
+gradient = SubResource("Gradient_0uh10")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nbidc"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_color = Color(0.79548395, 0.80351377, 0.7875504, 1)
+border_blend = true
+
+[node name="DayCompleted" type="CanvasLayer" unique_id=1129403177]
+layer = 10
+script = ExtResource("1_467ls")
+
+[node name="ShaderBackground" type="ColorRect" parent="." unique_id=71329078]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_cyq5s")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Glow" type="TextureRect" parent="." unique_id=641181870]
+custom_minimum_size = Vector2(1250, 1250)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -625.0
+offset_top = -625.0
+offset_right = 625.0
+offset_bottom = 625.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_3n4rg")
+
+[node name="SlamSFX" type="AudioStreamPlayer" parent="." unique_id=507038676]
+unique_name_in_owner = true
+stream = ExtResource("8_qqjua")
+bus = &"SFX"
+
+[node name="Shaker" type="Control" parent="." unique_id=1845204912]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ScorePanel" type="MarginContainer" parent="Shaker" unique_id=2025800079]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -24.0
+offset_right = 250.0
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="ScoreRows" type="VBoxContainer" parent="Shaker/ScorePanel" unique_id=1276520878]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(-1, 500)
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="TotalRow" type="MarginContainer" parent="Shaker/ScorePanel/ScoreRows" unique_id=1109696673]
+layout_mode = 2
+
+[node name="Score" type="RichTextLabel" parent="Shaker/ScorePanel/ScoreRows/TotalRow" unique_id=1788736334]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.3019608)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_fonts/normal_font = ExtResource("3_2fiwl")
+theme_override_fonts/bold_font = ExtResource("3_tend8")
+theme_override_font_sizes/normal_font_size = 40
+theme_override_font_sizes/bold_font_size = 40
+bbcode_enabled = true
+text = "SCORE:"
+fit_content = true
+
+[node name="ScoreNumber" type="RichTextLabel" parent="Shaker/ScorePanel/ScoreRows/TotalRow" unique_id=309680456]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.3019608)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_fonts/normal_font = ExtResource("3_tend8")
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "0"
+fit_content = true
+horizontal_alignment = 2
+
+[node name="HorizontalRule" type="RichTextLabel" parent="Shaker/ScorePanel/ScoreRows" unique_id=669314884]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+text = "[hr]"
+fit_content = true
+
+[node name="Title" type="RichTextLabel" parent="Shaker" unique_id=768148535]
+unique_name_in_owner = true
+z_index = 10
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -576.0
+offset_right = 576.0
+offset_bottom = 150.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme = ExtResource("3_f3clp")
+theme_override_colors/font_shadow_color = Color(1, 0.57314134, 0.14427796, 1)
+theme_override_constants/shadow_outline_size = 1
+theme_override_constants/shadow_offset_x = 6
+theme_override_constants/shadow_offset_y = 6
+theme_override_font_sizes/normal_font_size = 200
+bbcode_enabled = true
+text = "[wave freq=3 amp=50]DAY COMPLETE![/wave]"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ContinueButton" type="Button" parent="Shaker" unique_id=1990054806]
+unique_name_in_owner = true
+z_index = 9
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -101.0
+offset_top = 226.0
+offset_right = 101.0
+offset_bottom = 326.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_colors/font_hover_color = Color(0.9291735, 1, 0.502229, 1)
+theme_override_font_sizes/font_size = 50
+theme_override_styles/focus = SubResource("StyleBoxFlat_nbidc")
+flat = true
+metadata/_edit_use_anchors_ = true
+
+[node name="ButtonLabel" type="RichTextLabel" parent="Shaker/ContinueButton" unique_id=1661085610]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 50
+bbcode_enabled = true
+text = "Next Day"
+horizontal_alignment = 1
+vertical_alignment = 1

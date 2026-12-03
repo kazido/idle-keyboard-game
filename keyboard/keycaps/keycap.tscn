@@ -1,58 +1,48 @@
 [gd_scene format=3 uid="uid://bpgexwjvjorra"]
 
 [ext_resource type="Script" uid="uid://b8eyttvfsmty1" path="res://keyboard/keycaps/keycap.gd" id="1_brbpy"]
-[ext_resource type="Texture2D" uid="uid://5xw8taro6auh" path="res://assets/keycap1.png" id="2_yguhf"]
-[ext_resource type="PackedScene" uid="uid://c8ybr80tmtjyr" path="res://keyboard/keycaps/keycap_tooltip.tscn" id="3_pejyj"]
-[ext_resource type="AudioStream" uid="uid://ch00lsgylgjqv" path="res://sounds/type.wav" id="4_7e62j"]
+[ext_resource type="Texture2D" uid="uid://5xw8taro6auh" path="res://assets/sprites/keycap1.png" id="2_yguhf"]
+[ext_resource type="AudioStream" uid="uid://ch00lsgylgjqv" path="res://assets/sounds/sfx/type.wav" id="4_7e62j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_snxjy"]
 size = Vector2(15, 15)
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_pejyj"]
-blend_mode = 1
-
 [sub_resource type="Gradient" id="Gradient_bammy"]
-offsets = PackedFloat32Array(1)
-colors = PackedColorArray(0.5251013, 0.5251013, 0.5251013, 0.54509807)
+offsets = PackedFloat32Array(0, 0.8313253)
+colors = PackedColorArray(1, 1, 1, 0.84313726, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_fgoes"]
 gradient = SubResource("Gradient_bammy")
-width = 18
-height = 18
+width = 30
+height = 30
 use_hdr = true
-fill = 2
+fill = 1
 fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(1, 1)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_f1uiu"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("2_yguhf")
-}],
-"loop": 0,
-"name": &"default",
-"speed": 5.0
-}]
+fill_to = Vector2(1, 0.5)
 
 [node name="Keycap" type="Node2D" unique_id=1864117511]
 script = ExtResource("1_brbpy")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=198015665]
+[node name="HoverArea" type="Area2D" parent="." unique_id=198015665]
+unique_name_in_owner = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=589759948]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HoverArea" unique_id=589759948]
 shape = SubResource("RectangleShape2D_snxjy")
 
-[node name="Backlight" type="Sprite2D" parent="." unique_id=723261866]
-material = SubResource("CanvasItemMaterial_pejyj")
+[node name="Backlight" type="PointLight2D" parent="." unique_id=723261866]
+unique_name_in_owner = true
+color = Color(0, 0, 0, 1)
+energy = 3.59
 texture = SubResource("GradientTexture2D_fgoes")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=253031616]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=253031616]
+unique_name_in_owner = true
 modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
 z_index = 1
-sprite_frames = SubResource("SpriteFrames_f1uiu")
+texture = ExtResource("2_yguhf")
 
 [node name="Label" type="Label" parent="." unique_id=862973187]
+unique_name_in_owner = true
 z_index = 2
 anchors_preset = 8
 anchor_left = 0.5
@@ -73,20 +63,9 @@ theme_override_font_sizes/font_size = 40
 text = "A"
 metadata/_edit_use_anchors_ = true
 
-[node name="Tooltip" parent="." unique_id=1980034723 instance=ExtResource("3_pejyj")]
-unique_name_in_owner = true
-visible = false
-z_index = 10
-offset_left = -25.0
-offset_top = -46.0
-offset_right = 175.0
-offset_bottom = 82.0
-scale = Vector2(0.25, 0.25)
-
 [node name="SFX" type="AudioStreamPlayer2D" parent="." unique_id=1341568583]
+unique_name_in_owner = true
 stream = ExtResource("4_7e62j")
 volume_db = 10.0
-max_polyphony = 100
-
-[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
-[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]
+max_polyphony = 4
+bus = &"SFX"

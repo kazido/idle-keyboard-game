@@ -1,8 +1,7 @@
-extends Upgrade
-class_name ThreeCount
+class_name ThreeCount extends Upgrade
+## Fires when this key appears exactly three times.
 
-
-func on_played(key: KeyData, state: Dictionary):
-	var word: String = state["word"]
+func on_played(key: KeyData, ctx: ScoreContext) -> void:
+	var word: String = ctx.word
 	if word.count(key.get_key()) == 3:
-		state["points"] *= multiplier
+		ctx.points *= multiplier

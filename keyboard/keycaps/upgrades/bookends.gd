@@ -1,8 +1,7 @@
-extends Upgrade
-class_name Bookends
+class_name Bookends extends Upgrade
+## Fires when the word starts and ends with this key.
 
-
-func on_played(key: KeyData, state: Dictionary):
-	var word: String = state["word"]
+func on_played(key: KeyData, ctx: ScoreContext) -> void:
+	var word: String = ctx.word
 	if word.ends_with(key.get_key()) and word.begins_with(key.get_key()):
-		state["points"] *= multiplier
+		ctx.points *= multiplier

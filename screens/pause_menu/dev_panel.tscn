@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://screens/pause_menu/dev_panel.gd" id="1_dev"]
+
+[node name="DevPanel" type="VBoxContainer" unique_id=1748203611]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -80.0
+grow_horizontal = 0
+grow_vertical = 0
+alignment = 2
+script = ExtResource("1_dev")
+
+[node name="Title" type="Label" parent="." unique_id=402918337]
+layout_mode = 2
+text = "Dev"
+horizontal_alignment = 2
+
+[node name="DaysRow" type="HBoxContainer" parent="." unique_id=1937460225]
+layout_mode = 2
+alignment = 2
+
+[node name="NextDay" type="Button" parent="DaysRow" unique_id=1127478698]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Next Day"
+
+[node name="CompleteDay" type="Button" parent="DaysRow" unique_id=261449309]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Complete Day"
+
+[node name="LoseDay" type="Button" parent="DaysRow" unique_id=736217910]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Fail Day"
+
+[node name="MaterialsRow" type="HBoxContainer" parent="." unique_id=880412736]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 2
+
+[node name="RandomMaterials" type="Button" parent="MaterialsRow" unique_id=1592037714]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Random"
+
+[node name="ClearMaterials" type="Button" parent="MaterialsRow" unique_id=318820549]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Plastic"
+
+[node name="MaterialPreview" type="Button" parent="MaterialsRow" unique_id=1460391822]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Preview"

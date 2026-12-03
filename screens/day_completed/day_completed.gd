@@ -1,0 +1,132 @@
+extends CanvasLayer
+## Day completed: slams down one row per word used today, then Next Day goes to the upgrade picker.
+## Screen shape (same in every screen): _ready() = music, _build(), await _intro(), focus.
+
+const SCORE_ROW_SCENE := preload("res://screens/day_completed/score_row.tscn")
+const MUSIC := preload("res://assets/sounds/music/day_completed_short.wav")
+const BUTTON_TEXT := "Next Day"
+
+@export_range(0.0, 1.0) var impact_point := 0.37
+
+var _row_color: Color
+var _shake_tween: Tween
+
+@onready var shader_bg: ColorRect = %ShaderBackground
+@onready var slam_sfx: AudioStreamPlayer = %SlamSFX
+@onready var shaker: Control = %Shaker
+@onready var score_panel: MarginContainer = %ScorePanel
+@onready var score_rows: VBoxContainer = %ScoreRows
+@onready var score_number: RichTextLabel = %ScoreNumber
+@onready var horizontal_rule: RichTextLabel = %HorizontalRule
+@onready var title: RichTextLabel = %Title
+@onready var button: Button = %ContinueButton
+@onready var button_label: RichTextLabel = %ButtonLabel
+
+
+func _ready() -> void:
+	Music.play(MUSIC)
+	_build()
+	await _intro()
+	await _slam_rows()
+	await _intro_button()
+	button.grab_focus() # Enter / Space press it
+
+
+# --- [ SETUP ] ---
+## Pick a random color theme and wire up the button.
+func _build() -> void:
+	button.scale = Vector2.ZERO
+	button_label.text = BUTTON_TEXT
+	button.pressed.connect(_on_button_pressed)
+	button.mouse_entered.connect(func() -> void: button_label.text = "[shake rate=10 level=5]%s[/shake]" % BUTTON_TEXT)
+	button.mouse_exited.connect(func() -> void: button_label.text = BUTTON_TEXT)
+
+	var hue: float = randf()
+	_row_color = Color.from_hsv(hue, 0.3, 1.0)
+	shader_bg.material.set_shader_parameter("base_color", Color.from_hsv(hue, 0.8, 0.1))
+	horizontal_rule.modulate = _row_color
+	title.add_theme_color_override("font_shadow_color", Color.from_hsv(hue, 0.75, 1.0, 0.6))
+
+func _on_button_pressed() -> void:
+	button.disabled = true # mashing Enter would change scenes twice
+	await _outro()
+	Transition.change_scene(Scenes.UPGRADE_SELECTION)
+
+
+# --- [ SCORE ROWS ] ---
+## Add one row per word used today, smallest first, slamming each one down.
+func _slam_rows() -> void:
+	var words: Array = GameState.words_used_today.keys()
+	words.sort_custom(func(a: String, b: String) -> bool: return GameState.words_used_today[a] < GameState.words_used_today[b])
+
+	var total: float = 0.0
+	for word: String in words:
+		var points: float = GameState.words_used_today[word]
+		total += points
+		score_number.text = str(int(total))
+		var row: ScoreRow = _add_row(word, points)
+
+		await get_tree().process_frame # the row needs a frame to get its size
+		if not is_inside_tree(): return # the scene changed and this screen was freed
+		_slam(row, clampf(log(maxf(points, 1.0)) / log(200.0), 0.0, 1.0))
+
+		await get_tree().create_timer(0.5, false).timeout
+		if not is_inside_tree(): return
+
+func _add_row(word: String, points: float) -> ScoreRow:
+	var row: ScoreRow = SCORE_ROW_SCENE.instantiate()
+	row.setup(word, points)
+	row.modulate = _row_color
+	score_rows.add_child(row)
+	return row
+
+
+# --- [ ANIMATION ] ---
+func _intro() -> void:
+	var t: Tween = create_tween()
+	t.tween_property(score_panel, "scale", Vector2.ONE, 0.25).from(Vector2.ZERO) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_property(title, "scale", Vector2.ONE, 0.35).from(Vector2.ZERO) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	await t.finished
+
+## Separate from _intro: the button only appears once every row has landed.
+func _intro_button() -> void:
+	var t: Tween = create_tween()
+	t.tween_property(button, "scale", Vector2.ONE, 0.25).from(Vector2.ZERO) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	await t.finished
+
+func _outro() -> void:
+	var t: Tween = create_tween()
+	t.tween_property(title, "scale", Vector2.ZERO, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	t.tween_property(score_panel, "scale", Vector2.ZERO, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	t.tween_property(button, "scale", Vector2.ZERO, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	await t.finished
+
+## Drop the row in from big and tilted. strength 0..1: bigger words hit harder.
+func _slam(row: Control, strength: float) -> void:
+	row.pivot_offset = row.size / 2
+	row.scale = Vector2.ONE * lerpf(2.0, 6.0, strength)
+	row.rotation_degrees = randf_range(-1.0, 1.0) * lerpf(3.0, 15.0, strength)
+
+	var dur: float = lerpf(0.1, 0.25, strength)
+	var tween: Tween = create_tween().set_parallel(true)
+	tween.tween_property(row, "modulate:a", 1.0, 0.05).from(0.0)
+	tween.tween_property(row, "rotation_degrees", 0.0, dur)
+	tween.tween_property(row, "scale", Vector2.ONE, dur).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_callback(_impact.bind(strength)).set_delay(dur * impact_point)
+
+func _impact(strength: float) -> void:
+	slam_sfx.play()
+	slam_sfx.pitch_scale = minf(slam_sfx.pitch_scale + 0.1, 2.0) # each slam rises in pitch
+	if strength > 0.5:
+		_shake(lerpf(4.0, 14.0, (strength - 0.5) * 2.0))
+
+func _shake(strength: float) -> void:
+	if _shake_tween: _shake_tween.kill() # a new shake replaces the old one instead of fighting it
+	_shake_tween = create_tween()
+	for i: int in range(6):
+		_shake_tween.tween_property(shaker, "position", Vector2(randf_range(-1, 1), randf_range(-1, 1)) * strength, 0.03).set_ease(Tween.EASE_IN_OUT)
+		strength *= 0.7
+	_shake_tween.tween_property(shaker, "position", Vector2.ZERO, 0.03)
