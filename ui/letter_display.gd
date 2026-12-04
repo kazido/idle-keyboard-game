@@ -12,8 +12,8 @@ func set_color(color: Color) -> void:
 	label_settings.font_color = color
 
 ## Pop up and settle. Bigger mult = bigger pop (x1 small, x2 medium, x8+ big).
-func pop(mult: float, delay: float) -> Tween:
-	var t: float = clampf(log(maxf(mult, 1.0)) / log(2.0), 0.0, 4.0)
+func jump(mult: float, delay: float) -> Tween:
+	var t: float = clampf(log(maxf(mult, 1.0)) / log(2.0), 0.0, 100.0)
 	var rest_y := position.y
 	pivot_offset = size / 2
 	var tween := create_tween().set_parallel(true)

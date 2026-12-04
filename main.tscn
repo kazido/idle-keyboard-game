@@ -20,7 +20,7 @@ repeat_size = Vector2(128, 128)
 repeat_times = 20
 
 [node name="Sprite2D" type="Sprite2D" parent="Wood Desk" unique_id=1348707956]
-modulate = Color(0, 0, 0, 1)
+rotation = -0.0020236848
 scale = Vector2(2, 2)
 texture = ExtResource("1_tbgi4")
 
@@ -30,8 +30,7 @@ scale = Vector2(1.9133333, 1.84)
 texture = ExtResource("2_tefeu")
 
 [node name="Cable" type="Sprite2D" parent="." unique_id=358370940]
-visible = false
-position = Vector2(-217, -245)
+position = Vector2(-237, -212)
 scale = Vector2(2, 2)
 texture = ExtResource("3_o6xl0")
 

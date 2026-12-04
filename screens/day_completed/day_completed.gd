@@ -24,10 +24,10 @@ var _shake_tween: Tween
 
 
 func _ready() -> void:
-	Music.play(MUSIC)
 	_build()
+	Music.play(MUSIC)
 	await _intro()
-	await get_tree().create_timer(0.75).timeout
+	await get_tree().create_timer(0.5).timeout
 	await _slam_rows()
 	await _intro_button()
 	button.grab_focus() # Enter / Space press it
@@ -36,6 +36,8 @@ func _ready() -> void:
 # --- [ SETUP ] ---
 ## Pick a random color theme and wire up the button.
 func _build() -> void:
+	title.scale = Vector2.ZERO
+	score_panel.scale = Vector2.ZERO
 	button.scale = Vector2.ZERO
 	button_label.text = BUTTON_TEXT
 	button.pressed.connect(_on_button_pressed)
@@ -71,7 +73,7 @@ func _slam_rows() -> void:
 		if not is_inside_tree(): return # the scene changed and this screen was freed
 		_slam(row, clampf(log(maxf(points, 1.0)) / log(200.0), 0.0, 1.0))
 
-		await get_tree().create_timer(0.5, false).timeout
+		await get_tree().create_timer(0.3, false).timeout
 		if not is_inside_tree(): return
 
 func _add_row(word: String, points: float) -> ScoreRow:
@@ -85,9 +87,9 @@ func _add_row(word: String, points: float) -> ScoreRow:
 # --- [ ANIMATION ] ---
 func _intro() -> void:
 	var t: Tween = create_tween()
-	t.tween_property(score_panel, "scale", Vector2.ONE, 0.25).from(Vector2.ZERO) \
+	t.tween_property(score_panel, "scale", Vector2.ONE, 0.25) \
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	t.tween_property(title, "scale", Vector2.ONE, 0.35).from(Vector2.ZERO) \
+	t.tween_property(title, "scale", Vector2.ONE, 0.35)\
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	await t.finished
 

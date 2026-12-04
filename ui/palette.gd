@@ -6,7 +6,7 @@ const RARITY: Array[Color] = [Color("#bbbbbb"), Color("#4cd964"), Color("#4da3ff
 const NO_UPGRADE := Color("#999999")
 
 # Typed word, by GameState.WordCheck
-const WORD_VALID := Color(0.296, 0.95, 0.0)
+const WORD_VALID := Color(0.216, 0.919, 0.812, 1.0)
 const WORD_USED := Color(1.0, 0.294, 0.37)
 const WORD_INVALID := Color.DIM_GRAY
 

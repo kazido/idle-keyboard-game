@@ -13,6 +13,7 @@ const MIN_WORD_LENGTH := 3
 const SAVE_PATH := "user://run.cfg"
 
 var score: int = 0
+var money: int = 0
 var required_score: int = START_REQUIRED_SCORE
 var words_remaining: int = WORDS_PER_DAY
 var current_day: Day = Day.MONDAY
@@ -63,6 +64,12 @@ func day_result() -> DayResult:
 	if words_remaining <= 0:
 		return DayResult.FAILED
 	return DayResult.ONGOING
+	
+func pay_day() -> int:
+	if score == required_score:
+		money += 1
+	money += 3 + words_remaining
+	return money
 
 ## Advance to the next day. The caller loads the game scene, which builds itself from this.
 func start_next_day() -> void:
@@ -85,6 +92,7 @@ func reset_game() -> void:
 	words_used_this_week.clear()
 	current_day = Day.MONDAY
 	current_week = 1
+	money = 0
 	required_score = START_REQUIRED_SCORE
 	_reset_day()
 	_delete_save() # day one has nothing to resume

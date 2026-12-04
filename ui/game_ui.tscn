@@ -160,3 +160,4 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_dewlx")
 
 [node name="KeyTooltip" parent="." unique_id=1980034723 instance=ExtResource("5_tooltip")]
 unique_name_in_owner = true
+visible = false

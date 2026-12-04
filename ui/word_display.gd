@@ -32,6 +32,6 @@ func animate_submission(key_mults: Array[float]) -> void:
 	var last: Tween
 	for i in letters.size():
 		var mult: float = key_mults[i] if i < key_mults.size() else 1.0
-		last = letters[i].pop(mult, i * 0.05)
+		last = letters[i].jump(mult, i * 0.05)
 	if last: await last.finished
 	await get_tree().create_timer(0.2, false).timeout
