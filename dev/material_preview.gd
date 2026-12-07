@@ -12,7 +12,7 @@ const ROW_HEIGHT := 26.0
 
 func _ready() -> void:
 	var finishes: Array = [null]
-	finishes.append_array(KeycapMaterial.load_all())
+	finishes.append_array(Defs.materials)
 	for r in finishes.size():
 		var row_y := r * ROW_HEIGHT
 		_add_row_name("Plastic" if finishes[r] == null else finishes[r].display_name, row_y)

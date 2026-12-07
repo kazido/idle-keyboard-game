@@ -25,7 +25,7 @@ func _ready() -> void:
 	random_materials_button.pressed.connect(_run.bind(_random_materials))
 	clear_materials_button.pressed.connect(_run.bind(_set_all_materials.bind(null)))
 	material_preview_button.pressed.connect(_run.bind(Transition.change_scene.bind(MATERIAL_PREVIEW)))
-	for finish in KeycapMaterial.load_all():
+	for finish in Defs.materials:
 		var button := Button.new()
 		button.text = "All " + finish.display_name
 		button.pressed.connect(_run.bind(_set_all_materials.bind(finish)))
@@ -56,7 +56,7 @@ func _set_all_materials(finish: KeycapMaterial) -> void:
 
 ## Each letter gets a random finish, or stays plain plastic.
 func _random_materials() -> void:
-	var finishes: Array = KeycapMaterial.load_all()
+	var finishes: Array = Defs.materials.duplicate()
 	finishes.append(null)
 	for key in KeyboardModel.letter_keys():
 		key.material = finishes.pick_random()

@@ -32,7 +32,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _build() -> void:
 	var keys := KeyboardModel.letter_keys()
 	keys.shuffle()
-	for upgrade in UpgradeRegistry.roll(3):
+	for upgrade: Upgrade in Defs.roll(Defs.upgrades, 3):
 		for key in keys:
 			if upgrade.can_apply(key):
 				_add_card(upgrade, key)

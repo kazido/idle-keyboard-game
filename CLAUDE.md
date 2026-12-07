@@ -26,8 +26,8 @@
 - Comments explain *why*, not what.
 
 ## Architecture
-- Autoloads hold run-wide state and services only (`GameState`, `KeyboardModel`, `UpgradeRegistry`, `Music`,
+- Autoloads hold run-wide state and services only (`GameState`, `KeyboardModel`, `Defs`, `Music`,
   `Transition`, `Settings`, `PauseMenu`, `ValidWords`, `Keybinds`). Anything that lives for one screen belongs in that scene.
 - Each full screen is its own scene. Overlays are only for things shown over what's playing (pause menu, settings).
 - `GameState` has no signals and doesn't change scenes: scenes ask it questions and drive the flow.
-- New upgrades: drop a `.tres` in `keyboard/keycaps/upgrades/defs/`; the registry finds it.
+- New upgrades: drop a `.tres` in `keyboard/keycaps/upgrades/defs/`; `Defs` finds it. A new kind of content is one line in `Defs._ready()`.
