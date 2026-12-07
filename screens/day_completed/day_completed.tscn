@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://4b7jmj88srro"]
 
 [ext_resource type="Script" uid="uid://bbi172pe0pbq" path="res://screens/day_completed/day_completed.gd" id="1_467ls"]
-[ext_resource type="Material" uid="uid://c72cr87j20qav" path="res://shaders/vignette_background.tres" id="2_aa2k0"]
+[ext_resource type="Material" uid="uid://c72cr87j20qav" path="res://shaders/materials/vignette_background.tres" id="2_aa2k0"]
 [ext_resource type="Theme" uid="uid://h6t4d457soli" path="res://themes/main_theme.tres" id="3_f3clp"]
 [ext_resource type="AudioStream" uid="uid://c3a2jgx7psthw" path="res://assets/sounds/sfx/word_slam.wav" id="8_qqjua"]
 

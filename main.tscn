@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bgc1h2yyjs5dc"]
 
-[ext_resource type="Texture2D" uid="uid://deyu82s68gise" path="res://assets/sprites/desk.png" id="1_tbgi4"]
-[ext_resource type="Texture2D" uid="uid://c3essqdmqkac2" path="res://assets/sprites/mousepad.png" id="2_tefeu"]
-[ext_resource type="Texture2D" uid="uid://ckowv03164vrv" path="res://assets/sprites/keyboard_cable.png" id="3_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://deyu82s68gise" path="res://assets/sprites/desk/desk.png" id="1_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://c3essqdmqkac2" path="res://assets/sprites/desk/mousepad.png" id="2_tefeu"]
+[ext_resource type="Texture2D" uid="uid://ckowv03164vrv" path="res://assets/sprites/desk/keyboard_cable.png" id="3_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://chbee1giwisjq" path="res://keyboard/keyboard.tscn" id="4_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://blen6hpoa4nv8" path="res://ui/game_ui.tscn" id="5_85g3d"]
 

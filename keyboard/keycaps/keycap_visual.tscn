@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://keyboard/keycaps/keycap_visual.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://dddl4ieidkt63" path="res://assets/sprites/keycap_empty.png" id="2_tex"]
+[ext_resource type="Texture2D" uid="uid://dddl4ieidkt63" path="res://assets/sprites/keyboard/keycap_empty.png" id="2_tex"]
 
 [node name="KeycapVisual" type="Node2D"]
 script = ExtResource("1_script")

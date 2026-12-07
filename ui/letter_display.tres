@@ -1,6 +1,6 @@
 [gd_resource type="LabelSettings" format=3 uid="uid://cwa40o4jdwlgv"]
 
-[ext_resource type="FontFile" uid="uid://bqijdj7jeuxpv" path="res://assets/fonts/BrysonHand-Regular.ttf" id="1_eqcm1"]
+[ext_resource type="FontFile" uid="uid://bqijdj7jeuxpv" path="res://assets/fonts/bryson_hand/BrysonHand-Regular.ttf" id="1_eqcm1"]
 
 [resource]
 font = ExtResource("1_eqcm1")

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d22vi6eqo73ql"]
 
 [ext_resource type="Script" uid="uid://v1sgve8e0wx8" path="res://screens/pause_menu/pause_menu.gd" id="1_0lmf7"]
-[ext_resource type="Shader" uid="uid://5dx7rtm0jwlc" path="res://shaders/shader_assets/blur.gdshader" id="1_6tw0m"]
+[ext_resource type="Shader" uid="uid://5dx7rtm0jwlc" path="res://shaders/blur.gdshader" id="1_6tw0m"]
 [ext_resource type="PackedScene" path="res://screens/pause_menu/dev_panel.tscn" id="2_dev"]
 [ext_resource type="Theme" uid="uid://h6t4d457soli" path="res://themes/main_theme.tres" id="3_dq28k"]
 [ext_resource type="PackedScene" uid="uid://bwr1ps2bhxc4m" path="res://screens/settings_menu/settings_menu.tscn" id="3_settings"]

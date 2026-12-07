@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c4oiiepq7d1i1"]
 
-[ext_resource type="Material" uid="uid://bdr0r0mk8ltv4" path="res://shaders/gasoline_rainbow.tres" id="1_1aoam"]
+[ext_resource type="Material" uid="uid://bdr0r0mk8ltv4" path="res://shaders/materials/gasoline_rainbow.tres" id="1_1aoam"]
 [ext_resource type="Script" uid="uid://chbnkjhuaa7bl" path="res://screens/upgrade_selection/upgrade_selection.gd" id="1_ro1n5"]
 
 [node name="UpgradeSelection" type="CanvasLayer" unique_id=883611898]

@@ -10,3 +10,6 @@ assets/downloaded/
 
 # Builds go in GitHub Releases, not git
 build/
+
+# Ableton analysis files
+*.asd

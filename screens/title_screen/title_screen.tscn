@@ -2,8 +2,8 @@
 
 [ext_resource type="Theme" uid="uid://h6t4d457soli" path="res://themes/main_theme.tres" id="1_4rvf0"]
 [ext_resource type="Script" uid="uid://b5u0ff5dyp4kq" path="res://screens/title_screen/title_screen.gd" id="1_fjwv1"]
-[ext_resource type="Material" uid="uid://c72cr87j20qav" path="res://shaders/vignette_background.tres" id="2_fjwv1"]
-[ext_resource type="Texture2D" uid="uid://deyu82s68gise" path="res://assets/sprites/desk.png" id="3_jrv5w"]
+[ext_resource type="Material" uid="uid://c72cr87j20qav" path="res://shaders/materials/vignette_background.tres" id="2_fjwv1"]
+[ext_resource type="Texture2D" uid="uid://deyu82s68gise" path="res://assets/sprites/desk/desk.png" id="3_jrv5w"]
 [ext_resource type="PackedScene" uid="uid://bwr1ps2bhxc4m" path="res://screens/settings_menu/settings_menu.tscn" id="4_settings"]
 [ext_resource type="PackedScene" uid="uid://cqe4ysmf8ufq0" path="res://ui/keycap_title/keycap_title.tscn" id="5_title"]
 
@@ -93,7 +93,7 @@ offset_bottom = -18.0
 grow_horizontal = 0
 grow_vertical = 0
 bbcode_enabled = true
-text = "[shake]Under devleopment[/shake]
+text = "[shake]Under development[/shake]
 -bry"
 fit_content = true
 horizontal_alignment = 1

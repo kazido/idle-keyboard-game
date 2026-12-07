@@ -3,7 +3,7 @@
 [ext_resource type="Theme" uid="uid://h6t4d457soli" path="res://themes/main_theme.tres" id="1_w371h"]
 [ext_resource type="Script" uid="uid://hm4x3skct0sw" path="res://ui/word_display.gd" id="2_xjfbv"]
 [ext_resource type="Script" uid="uid://ewk8twdy8y2b" path="res://ui/game_ui.gd" id="3_gameui"]
-[ext_resource type="Shader" uid="uid://5sau5hotdnr5" path="res://shaders/shader_assets/score_bar.gdshader" id="4_pylni"]
+[ext_resource type="Shader" uid="uid://5sau5hotdnr5" path="res://shaders/score_bar.gdshader" id="4_pylni"]
 [ext_resource type="PackedScene" uid="uid://c8ybr80tmtjyr" path="res://keyboard/keycaps/keycap_tooltip.tscn" id="5_tooltip"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7hrjk"]
@@ -70,6 +70,7 @@ theme_override_constants/margin_bottom = 6
 
 [node name="DayCounterLabel" type="RichTextLabel" parent="DayCounter" unique_id=221404889]
 unique_name_in_owner = true
+clip_contents = false
 layout_mode = 2
 theme = ExtResource("1_w371h")
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)

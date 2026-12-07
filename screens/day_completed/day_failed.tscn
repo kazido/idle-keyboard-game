@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://dfbxniopd7tnu"]
 
 [ext_resource type="Script" uid="uid://bmq4oro0vm3fv" path="res://screens/day_completed/day_failed.gd" id="1_qwnyr"]
-[ext_resource type="Shader" uid="uid://dvck68mf32cri" path="res://shaders/shader_assets/blinking_squares.gdshader" id="2_lobo7"]
-[ext_resource type="Texture2D" uid="uid://cqgg3nohjigmn" path="res://shaders/shader_assets/whitex.png" id="3_mkyf8"]
-[ext_resource type="Texture2D" uid="uid://brmfbgel466d8" path="res://shaders/shader_assets/bubble_noise.tres" id="4_vst55"]
+[ext_resource type="Shader" uid="uid://dvck68mf32cri" path="res://shaders/blinking_squares.gdshader" id="2_lobo7"]
+[ext_resource type="Texture2D" uid="uid://cqgg3nohjigmn" path="res://shaders/textures/whitex.png" id="3_mkyf8"]
+[ext_resource type="Texture2D" uid="uid://brmfbgel466d8" path="res://shaders/materials/bubble_noise.tres" id="4_vst55"]
 [ext_resource type="Theme" uid="uid://h6t4d457soli" path="res://themes/main_theme.tres" id="5_4ky1n"]
-[ext_resource type="FontFile" uid="uid://dkvf6halfv42c" path="res://assets/fonts/Kenney Mini.ttf" id="6_fsfbn"]
+[ext_resource type="FontFile" uid="uid://dkvf6halfv42c" path="res://assets/fonts/kenney/Kenney Mini.ttf" id="6_fsfbn"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ify0j"]
 shader = ExtResource("2_lobo7")

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bpgexwjvjorra"]
 
 [ext_resource type="Script" uid="uid://b8eyttvfsmty1" path="res://keyboard/keycaps/keycap.gd" id="1_brbpy"]
-[ext_resource type="Texture2D" uid="uid://blibqpuljy7be" path="res://assets/sprites/keycap.png" id="2_pejyj"]
+[ext_resource type="Texture2D" uid="uid://blibqpuljy7be" path="res://assets/sprites/keyboard/keycap.png" id="2_pejyj"]
 [ext_resource type="AudioStream" uid="uid://ch00lsgylgjqv" path="res://assets/sounds/sfx/type.wav" id="4_7e62j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_snxjy"]
