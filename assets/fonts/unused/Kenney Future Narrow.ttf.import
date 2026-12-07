@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://busih12fprwp2"
-path="res://.godot/imported/Kenney Future Narrow.ttf-ef7e34836d9e5dc059ca737da9380cb7.fontdata"
+path="res://.godot/imported/Kenney Future Narrow.ttf-f77bb53ab645041bdc99c0caa2f44e86.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/Kenney Future Narrow.ttf"
-dest_files=["res://.godot/imported/Kenney Future Narrow.ttf-ef7e34836d9e5dc059ca737da9380cb7.fontdata"]
+source_file="res://assets/fonts/unused/Kenney Future Narrow.ttf"
+dest_files=["res://.godot/imported/Kenney Future Narrow.ttf-f77bb53ab645041bdc99c0caa2f44e86.fontdata"]
 
 [params]
 

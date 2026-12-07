@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://3xb0p687do7v"
-path="res://.godot/imported/BrysonHand-BoldItalic.ttf-5767209e6da79dcfcdae0c84e36d6381.fontdata"
+path="res://.godot/imported/BrysonHand-BoldItalic.ttf-de422ff80a9bdc522b84ba86ecdc4afc.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/BrysonHand-BoldItalic.ttf"
-dest_files=["res://.godot/imported/BrysonHand-BoldItalic.ttf-5767209e6da79dcfcdae0c84e36d6381.fontdata"]
+source_file="res://assets/fonts/bryson_hand/BrysonHand-BoldItalic.ttf"
+dest_files=["res://.godot/imported/BrysonHand-BoldItalic.ttf-de422ff80a9bdc522b84ba86ecdc4afc.fontdata"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bh1uvgibip0pj"
-path="res://.godot/imported/tab.png-3e85cb3d7b82f69da11110278b77c60e.ctex"
+path="res://.godot/imported/tab.png-432fddc1c43a0cd6442a0d9fc41db1e5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/tab.png"
-dest_files=["res://.godot/imported/tab.png-3e85cb3d7b82f69da11110278b77c60e.ctex"]
+source_file="res://assets/sprites/keyboard/tab.png"
+dest_files=["res://.godot/imported/tab.png-432fddc1c43a0cd6442a0d9fc41db1e5.ctex"]
 
 [params]
 

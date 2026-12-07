@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c3essqdmqkac2"
-path="res://.godot/imported/mousepad.png-148f101da302bb9722f913abf79bed5c.ctex"
+path="res://.godot/imported/mousepad.png-84ef1740bb495436726fa220c9908f37.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/mousepad.png"
-dest_files=["res://.godot/imported/mousepad.png-148f101da302bb9722f913abf79bed5c.ctex"]
+source_file="res://assets/sprites/desk/mousepad.png"
+dest_files=["res://.godot/imported/mousepad.png-84ef1740bb495436726fa220c9908f37.ctex"]
 
 [params]
 

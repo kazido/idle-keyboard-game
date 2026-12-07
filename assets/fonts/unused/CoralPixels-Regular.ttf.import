@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://cy1wpo6mpk8rd"
-path="res://.godot/imported/CoralPixels-Regular.ttf-e2ace611180f8ab3b1318b882434e6c7.fontdata"
+path="res://.godot/imported/CoralPixels-Regular.ttf-3cffff7d6b3e2c85c642ba370f3937ec.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/CoralPixels-Regular.ttf"
-dest_files=["res://.godot/imported/CoralPixels-Regular.ttf-e2ace611180f8ab3b1318b882434e6c7.fontdata"]
+source_file="res://assets/fonts/unused/CoralPixels-Regular.ttf"
+dest_files=["res://.godot/imported/CoralPixels-Regular.ttf-3cffff7d6b3e2c85c642ba370f3937ec.fontdata"]
 
 [params]
 

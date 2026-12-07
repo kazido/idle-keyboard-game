@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://bkuailnnr78nj"]
 
-[ext_resource type="Theme" uid="uid://h6t4d457soli" path="res://themes/main_theme.tres" id="1_4rvf0"]
 [ext_resource type="Script" uid="uid://b5u0ff5dyp4kq" path="res://screens/title_screen/title_screen.gd" id="1_fjwv1"]
 [ext_resource type="Material" uid="uid://c72cr87j20qav" path="res://shaders/materials/vignette_background.tres" id="2_fjwv1"]
 [ext_resource type="Texture2D" uid="uid://deyu82s68gise" path="res://assets/sprites/desk/desk.png" id="3_jrv5w"]
@@ -51,7 +50,6 @@ alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
-theme = ExtResource("1_4rvf0")
 theme_override_font_sizes/font_size = 28
 text = "Resume Game"
 
@@ -59,7 +57,6 @@ text = "Resume Game"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
-theme = ExtResource("1_4rvf0")
 theme_override_font_sizes/font_size = 28
 text = "Start Game"
 
@@ -67,7 +64,6 @@ text = "Start Game"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
-theme = ExtResource("1_4rvf0")
 theme_override_font_sizes/font_size = 22
 text = "Settings
 "
@@ -76,7 +72,6 @@ text = "Settings
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
-theme = ExtResource("1_4rvf0")
 theme_override_font_sizes/font_size = 22
 text = "Quit"
 

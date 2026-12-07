@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cqgg3nohjigmn"
-path="res://.godot/imported/whitex.png-39b354e16d444881f12610d73120c376.ctex"
+path="res://.godot/imported/whitex.png-a24f7ff9d003c3621bf8ab05c2aa28d3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://shaders/shader_assets/whitex.png"
-dest_files=["res://.godot/imported/whitex.png-39b354e16d444881f12610d73120c376.ctex"]
+source_file="res://shaders/textures/whitex.png"
+dest_files=["res://.godot/imported/whitex.png-a24f7ff9d003c3621bf8ab05c2aa28d3.ctex"]
 
 [params]
 

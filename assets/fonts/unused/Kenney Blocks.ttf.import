@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://bn226bkathyf1"
-path="res://.godot/imported/Kenney Blocks.ttf-f89fa5351b8e9fe920d137ed988fca33.fontdata"
+path="res://.godot/imported/Kenney Blocks.ttf-113461aa1910aba0fe02819653b37308.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/Kenney Blocks.ttf"
-dest_files=["res://.godot/imported/Kenney Blocks.ttf-f89fa5351b8e9fe920d137ed988fca33.fontdata"]
+source_file="res://assets/fonts/unused/Kenney Blocks.ttf"
+dest_files=["res://.godot/imported/Kenney Blocks.ttf-113461aa1910aba0fe02819653b37308.fontdata"]
 
 [params]
 

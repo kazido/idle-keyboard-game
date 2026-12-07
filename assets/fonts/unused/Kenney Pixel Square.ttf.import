@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://cqo8dn0n2c6vs"
-path="res://.godot/imported/Kenney Pixel Square.ttf-64bdf49ba5e0eb79f81157a4c2d9cf94.fontdata"
+path="res://.godot/imported/Kenney Pixel Square.ttf-072c80e99687b57a6161656b82445897.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/Kenney Pixel Square.ttf"
-dest_files=["res://.godot/imported/Kenney Pixel Square.ttf-64bdf49ba5e0eb79f81157a4c2d9cf94.fontdata"]
+source_file="res://assets/fonts/unused/Kenney Pixel Square.ttf"
+dest_files=["res://.godot/imported/Kenney Pixel Square.ttf-072c80e99687b57a6161656b82445897.fontdata"]
 
 [params]
 

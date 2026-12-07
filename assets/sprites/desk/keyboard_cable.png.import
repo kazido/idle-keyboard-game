@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ckowv03164vrv"
-path="res://.godot/imported/keyboard_cable.png-5f83a5b212265ba125289bce62dc6310.ctex"
+path="res://.godot/imported/keyboard_cable.png-848f5d10e33f47bc3a38573f23ac0880.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/keyboard_cable.png"
-dest_files=["res://.godot/imported/keyboard_cable.png-5f83a5b212265ba125289bce62dc6310.ctex"]
+source_file="res://assets/sprites/desk/keyboard_cable.png"
+dest_files=["res://.godot/imported/keyboard_cable.png-848f5d10e33f47bc3a38573f23ac0880.ctex"]
 
 [params]
 

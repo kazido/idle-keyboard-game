@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://cuvpjpb1mlsy4"
-path="res://.godot/imported/CasaletwoNbp-Bp4V.ttf-ae34a6ece17e40d64d5195d66185b27f.fontdata"
+path="res://.godot/imported/CasaletwoNbp-Bp4V.ttf-01e23ac18994abb4fa35cd2729262922.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/CasaletwoNbp-Bp4V.ttf"
-dest_files=["res://.godot/imported/CasaletwoNbp-Bp4V.ttf-ae34a6ece17e40d64d5195d66185b27f.fontdata"]
+source_file="res://assets/fonts/unused/CasaletwoNbp-Bp4V.ttf"
+dest_files=["res://.godot/imported/CasaletwoNbp-Bp4V.ttf-01e23ac18994abb4fa35cd2729262922.fontdata"]
 
 [params]
 

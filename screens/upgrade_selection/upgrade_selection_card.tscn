@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://3gavepdsdsp8"]
 
 [ext_resource type="Script" uid="uid://tjusdv22ma3t" path="res://screens/upgrade_selection/upgrade_selection_card.gd" id="1_u7efr"]
-[ext_resource type="FontFile" uid="uid://cyc8344b6h1w1" path="res://assets/fonts/Jersey25-Regular.ttf" id="2_376jb"]
 [ext_resource type="AudioStream" uid="uid://cbajml2sp2cs4" path="res://assets/sounds/sfx/upgrade_popup.wav" id="6_nbidc"]
 [ext_resource type="AudioStream" uid="uid://bcm8hfkyh5bbh" path="res://assets/sounds/sfx/upgrade_popup_legendary.wav" id="6_o74eq"]
 
@@ -90,19 +89,11 @@ mouse_filter = 2
 color = Color(1, 1, 1, 0.3529412)
 
 [node name="Keycap" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=654159233]
+theme_type_variation = &"CardKeycap"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 0
 mouse_filter = 2
-theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_colors/font_shadow_color = Color(0.10561416, 0.10561418, 0.10561413, 1)
-theme_override_constants/shadow_outline_size = 3
-theme_override_constants/shadow_offset_x = 3
-theme_override_constants/shadow_offset_y = 3
-theme_override_constants/outline_size = 3
-theme_override_fonts/normal_font = ExtResource("2_376jb")
-theme_override_font_sizes/normal_font_size = 56
 bbcode_enabled = true
 text = "?"
 fit_content = true
