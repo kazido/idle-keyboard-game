@@ -44,6 +44,19 @@ func play_word(keys: Array[KeyData]) -> Array[float]:
 
 
 # --- [ DAY FLOW ] ---
+## The screen that follows `screen` (a Scenes path) once it's done. The run's shape lives here, so screens
+## never hardcode what comes after them: Saturday's boss and Sunday's shop are new branches in this one place.
+func next_screen(screen: String) -> String:
+	match screen:
+		Scenes.GAME:
+			return Scenes.DAY_FAILED if day_result() == DayResult.FAILED else Scenes.DAY_COMPLETED
+		Scenes.DAY_COMPLETED:
+			return Scenes.UPGRADE_SELECTION
+		Scenes.UPGRADE_SELECTION, Scenes.DAY_FAILED:
+			return Scenes.GAME
+	push_error("No screen follows " + screen)
+	return Scenes.TITLE
+
 func day_result() -> DayResult:
 	if score >= required_score:
 		return DayResult.PASSED

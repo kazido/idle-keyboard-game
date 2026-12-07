@@ -60,7 +60,7 @@ func _on_card_picked(upgrade: Upgrade, key: KeyData) -> void:
 
 func _start_next_day() -> void:
 	GameState.start_next_day()
-	Transition.change_scene(Scenes.GAME)
+	Transition.change_scene(GameState.next_screen(Scenes.UPGRADE_SELECTION))
 
 
 # --- [ ANIMATION ] ---

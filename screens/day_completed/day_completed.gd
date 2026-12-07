@@ -61,7 +61,7 @@ func _build() -> void:
 func _on_button_pressed() -> void:
 	button.disabled = true # mashing Enter would change scenes twice
 	await _outro()
-	Transition.change_scene(Scenes.UPGRADE_SELECTION)
+	Transition.change_scene(GameState.next_screen(Scenes.DAY_COMPLETED))
 
 
 # --- [ SCORE ROWS ] ---
