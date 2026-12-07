@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://bbi172pe0pbq" path="res://screens/day_completed/day_completed.gd" id="1_467ls"]
 [ext_resource type="Material" uid="uid://c72cr87j20qav" path="res://shaders/materials/vignette_background.tres" id="2_aa2k0"]
-[ext_resource type="Theme" uid="uid://h6t4d457soli" path="res://themes/main_theme.tres" id="3_f3clp"]
 [ext_resource type="AudioStream" uid="uid://c3a2jgx7psthw" path="res://assets/sounds/sfx/word_slam.wav" id="8_qqjua"]
 
 [sub_resource type="Gradient" id="Gradient_0uh10"]
@@ -93,11 +92,9 @@ alignment = 1
 layout_mode = 2
 
 [node name="Score" type="RichTextLabel" parent="Shaker/ScorePanel/ScoreRows/TotalRow" unique_id=1788736334]
+theme_type_variation = &"ScoreText"
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.3019608)
-theme_override_constants/shadow_offset_x = 3
-theme_override_constants/shadow_offset_y = 3
 theme_override_font_sizes/normal_font_size = 22
 theme_override_font_sizes/bold_font_size = 22
 bbcode_enabled = true
@@ -105,11 +102,9 @@ text = "SCORE:"
 fit_content = true
 
 [node name="ScoreNumber" type="RichTextLabel" parent="Shaker/ScorePanel/ScoreRows/TotalRow" unique_id=309680456]
+theme_type_variation = &"ScoreText"
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.3019608)
-theme_override_constants/shadow_offset_x = 3
-theme_override_constants/shadow_offset_y = 3
 theme_override_font_sizes/normal_font_size = 22
 bbcode_enabled = true
 text = "0"
@@ -190,7 +185,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme = ExtResource("3_f3clp")
 theme_type_variation = &"HandwrittenDialogue"
 theme_override_font_sizes/normal_font_size = 28
 bbcode_enabled = true

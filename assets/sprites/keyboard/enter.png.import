@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bg3xghrnciv7x"
-path="res://.godot/imported/enter.png-c8fb2da832671fa52e89af26385959df.ctex"
+path="res://.godot/imported/enter.png-f44630ebd81155c75a98940f0ab7b4b4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/enter.png"
-dest_files=["res://.godot/imported/enter.png-c8fb2da832671fa52e89af26385959df.ctex"]
+source_file="res://assets/sprites/keyboard/enter.png"
+dest_files=["res://.godot/imported/enter.png-f44630ebd81155c75a98940f0ab7b4b4.ctex"]
 
 [params]
 

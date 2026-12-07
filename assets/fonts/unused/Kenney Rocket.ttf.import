@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://dlfjq4jwes34i"
-path="res://.godot/imported/Kenney Rocket.ttf-34ef6f26ca2bd25adf58ebc34e0ce607.fontdata"
+path="res://.godot/imported/Kenney Rocket.ttf-18a595071ee16e311311cc870127c133.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/Kenney Rocket.ttf"
-dest_files=["res://.godot/imported/Kenney Rocket.ttf-34ef6f26ca2bd25adf58ebc34e0ce607.fontdata"]
+source_file="res://assets/fonts/unused/Kenney Rocket.ttf"
+dest_files=["res://.godot/imported/Kenney Rocket.ttf-18a595071ee16e311311cc870127c133.fontdata"]
 
 [params]
 

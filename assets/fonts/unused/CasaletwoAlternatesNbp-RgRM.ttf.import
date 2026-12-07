@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://butn8dhic6338"
-path="res://.godot/imported/CasaletwoAlternatesNbp-RgRM.ttf-6f0334381a2c2f88e93ed7be6f93620d.fontdata"
+path="res://.godot/imported/CasaletwoAlternatesNbp-RgRM.ttf-3f707950960d4dc49819296d72cbd72d.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/CasaletwoAlternatesNbp-RgRM.ttf"
-dest_files=["res://.godot/imported/CasaletwoAlternatesNbp-RgRM.ttf-6f0334381a2c2f88e93ed7be6f93620d.fontdata"]
+source_file="res://assets/fonts/unused/CasaletwoAlternatesNbp-RgRM.ttf"
+dest_files=["res://.godot/imported/CasaletwoAlternatesNbp-RgRM.ttf-3f707950960d4dc49819296d72cbd72d.fontdata"]
 
 [params]
 

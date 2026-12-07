@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://blen6hpoa4nv8"]
 
-[ext_resource type="Theme" uid="uid://h6t4d457soli" path="res://themes/main_theme.tres" id="1_w371h"]
 [ext_resource type="Script" uid="uid://hm4x3skct0sw" path="res://ui/word_display.gd" id="2_xjfbv"]
 [ext_resource type="Script" uid="uid://ewk8twdy8y2b" path="res://ui/game_ui.gd" id="3_gameui"]
 [ext_resource type="Shader" uid="uid://5sau5hotdnr5" path="res://shaders/score_bar.gdshader" id="4_pylni"]
@@ -46,7 +45,6 @@ theme_override_constants/separation = 6
 [node name="WordsRemainingLabel" type="Label" parent="WordList/VBoxContainer" unique_id=1547745053]
 unique_name_in_owner = true
 layout_mode = 2
-theme = ExtResource("1_w371h")
 theme_override_colors/font_color = Color(0.93500715, 0.90466106, 0.27363628, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7294118)
 theme_override_constants/shadow_offset_x = 1
@@ -72,7 +70,6 @@ theme_override_constants/margin_bottom = 6
 unique_name_in_owner = true
 clip_contents = false
 layout_mode = 2
-theme = ExtResource("1_w371h")
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_outline_size = 1
 theme_override_constants/shadow_offset_x = 1
@@ -124,28 +121,22 @@ alignment = 1
 layout_mode = 2
 
 [node name="Score" type="RichTextLabel" parent="ScoreBar/VBoxContainer/ScoreRow" unique_id=642050859]
+theme_type_variation = &"HudNumber"
 unique_name_in_owner = true
 clip_contents = false
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_colors/font_shadow_color = Color(0.15294118, 0.15294118, 0.15294118, 0.25490198)
-theme_override_constants/shadow_outline_size = 3
-theme_override_constants/outline_size = 6
 bbcode_enabled = true
 text = "Score: "
 fit_content = true
 scroll_active = false
 
 [node name="RequiredScore" type="RichTextLabel" parent="ScoreBar/VBoxContainer/ScoreRow" unique_id=2011543553]
+theme_type_variation = &"HudNumber"
 unique_name_in_owner = true
 clip_contents = false
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_colors/font_shadow_color = Color(0.15294118, 0.15294118, 0.15294118, 0.25490198)
-theme_override_constants/shadow_outline_size = 3
-theme_override_constants/outline_size = 6
 bbcode_enabled = true
 text = "Needs:"
 fit_content = true

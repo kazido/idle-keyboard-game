@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://blibqpuljy7be"
-path="res://.godot/imported/keycap.png-d17cb08fe777e5e47f98c3dc8e9c5c90.ctex"
+path="res://.godot/imported/keycap.png-620c3635b4c484f1c35bcfcb8b0a03ee.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/keycap.png"
-dest_files=["res://.godot/imported/keycap.png-d17cb08fe777e5e47f98c3dc8e9c5c90.ctex"]
+source_file="res://assets/sprites/keyboard/keycap.png"
+dest_files=["res://.godot/imported/keycap.png-620c3635b4c484f1c35bcfcb8b0a03ee.ctex"]
 
 [params]
 

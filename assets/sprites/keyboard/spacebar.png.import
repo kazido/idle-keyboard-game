@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b1o7t35qso1yx"
-path="res://.godot/imported/spacebar.png-8dfc7200e4dc93a855aa6898f2b475da.ctex"
+path="res://.godot/imported/spacebar.png-8a67790f9b6b3022d61bd2683adee4c9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/spacebar.png"
-dest_files=["res://.godot/imported/spacebar.png-8dfc7200e4dc93a855aa6898f2b475da.ctex"]
+source_file="res://assets/sprites/keyboard/spacebar.png"
+dest_files=["res://.godot/imported/spacebar.png-8a67790f9b6b3022d61bd2683adee4c9.ctex"]
 
 [params]
 

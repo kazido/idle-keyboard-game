@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://duodtexujthwm"
-path="res://.godot/imported/backspace.png-24c0d626fc24d94bddb5aa51f0a4caa9.ctex"
+path="res://.godot/imported/backspace.png-8c6628145401a6307a13b8c02f65cb19.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/backspace.png"
-dest_files=["res://.godot/imported/backspace.png-24c0d626fc24d94bddb5aa51f0a4caa9.ctex"]
+source_file="res://assets/sprites/keyboard/backspace.png"
+dest_files=["res://.godot/imported/backspace.png-8c6628145401a6307a13b8c02f65cb19.ctex"]
 
 [params]
 

@@ -4,8 +4,6 @@
 [ext_resource type="Shader" uid="uid://dvck68mf32cri" path="res://shaders/blinking_squares.gdshader" id="2_lobo7"]
 [ext_resource type="Texture2D" uid="uid://cqgg3nohjigmn" path="res://shaders/textures/whitex.png" id="3_mkyf8"]
 [ext_resource type="Texture2D" uid="uid://brmfbgel466d8" path="res://shaders/materials/bubble_noise.tres" id="4_vst55"]
-[ext_resource type="Theme" uid="uid://h6t4d457soli" path="res://themes/main_theme.tres" id="5_4ky1n"]
-[ext_resource type="FontFile" uid="uid://dkvf6halfv42c" path="res://assets/fonts/kenney/Kenney Mini.ttf" id="6_fsfbn"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ify0j"]
 shader = ExtResource("2_lobo7")
@@ -51,7 +49,6 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 size_flags_horizontal = 4
 size_flags_vertical = 4
 offset_transform_visual_only = false
-theme = ExtResource("5_4ky1n")
 theme_override_colors/font_shadow_color = Color(1, 0.69411767, 0.59607846, 0.5058824)
 theme_override_constants/shadow_outline_size = 7
 theme_override_constants/shadow_offset_x = 2
@@ -63,6 +60,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="TryAgainButton" type="Button" parent="." unique_id=2090005939]
+theme_type_variation = &"PixelButton"
 unique_name_in_owner = true
 anchors_preset = -1
 anchor_left = 0.5
@@ -78,7 +76,6 @@ grow_vertical = 2
 scale = Vector2(1, 0.96)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_colors/font_hover_color = Color(0.93462265, 0.9411457, 0.7415445, 1)
-theme_override_fonts/font = ExtResource("6_fsfbn")
 theme_override_font_sizes/font_size = 17
 theme_override_styles/focus = SubResource("StyleBoxFlat_o7fth")
 flat = true

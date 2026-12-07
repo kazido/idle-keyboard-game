@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://dp235353tufpl"
-path="res://.godot/imported/PIXEARG_.TTF-e84ea236e43c70d7431f68f12b6b5da0.fontdata"
+path="res://.godot/imported/PIXEARG_.TTF-4512fe03ef9790306ee8cf7307b72fc1.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/PIXEARG_.TTF"
-dest_files=["res://.godot/imported/PIXEARG_.TTF-e84ea236e43c70d7431f68f12b6b5da0.fontdata"]
+source_file="res://assets/fonts/unused/PIXEARG_.TTF"
+dest_files=["res://.godot/imported/PIXEARG_.TTF-4512fe03ef9790306ee8cf7307b72fc1.fontdata"]
 
 [params]
 

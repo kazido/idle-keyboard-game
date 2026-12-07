@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://bf4clhfuadyx4"
-path="res://.godot/imported/Kenney Mini Square Mono.ttf-15585882c330a00feae41b0d2381ac2d.fontdata"
+path="res://.godot/imported/Kenney Mini Square Mono.ttf-01cfe4cf9f6a79337e0a60b71babb8a2.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/Kenney Mini Square Mono.ttf"
-dest_files=["res://.godot/imported/Kenney Mini Square Mono.ttf-15585882c330a00feae41b0d2381ac2d.fontdata"]
+source_file="res://assets/fonts/unused/Kenney Mini Square Mono.ttf"
+dest_files=["res://.godot/imported/Kenney Mini Square Mono.ttf-01cfe4cf9f6a79337e0a60b71babb8a2.fontdata"]
 
 [params]
 

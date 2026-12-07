@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://bw1htqfkwbpq6"
-path="res://.godot/imported/Kenney High Square.ttf-0a7aa0f2bb7ceeb745de776e0480eaf0.fontdata"
+path="res://.godot/imported/Kenney High Square.ttf-cb416bbe88ed8ed6284165ed5f229f57.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/Kenney High Square.ttf"
-dest_files=["res://.godot/imported/Kenney High Square.ttf-0a7aa0f2bb7ceeb745de776e0480eaf0.fontdata"]
+source_file="res://assets/fonts/unused/Kenney High Square.ttf"
+dest_files=["res://.godot/imported/Kenney High Square.ttf-cb416bbe88ed8ed6284165ed5f229f57.fontdata"]
 
 [params]
 

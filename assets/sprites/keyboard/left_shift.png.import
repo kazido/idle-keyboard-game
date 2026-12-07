@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b2ht52rabi5l3"
-path="res://.godot/imported/left_shift.png-64c899a04dd7582afb7a97ddddffa74d.ctex"
+path="res://.godot/imported/left_shift.png-9b38023aec40f1c206423f3455da80b2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/left_shift.png"
-dest_files=["res://.godot/imported/left_shift.png-64c899a04dd7582afb7a97ddddffa74d.ctex"]
+source_file="res://assets/sprites/keyboard/left_shift.png"
+dest_files=["res://.godot/imported/left_shift.png-9b38023aec40f1c206423f3455da80b2.ctex"]
 
 [params]
 
