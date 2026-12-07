@@ -36,28 +36,27 @@ func check_word(word: String) -> WordCheck:
 func play_word(keys: Array[KeyData]) -> Array[float]:
 	var word := KeyData.spell(keys)
 	var ctx := ScoreContext.new(word, words_remaining, words_used_today, words_used_this_week)
-	var key_mults := score_word(keys, ctx)
+	var key_mults := Scoring.score_word(keys, ctx)
 	words_used_today[word] = ctx.points
 	score += int(ctx.points)
 	words_remaining -= 1
 	return key_mults
 
-## Sum key values into ctx.points, then let each key's upgrade change it.
-## Static so tests/test_scoring.gd can call it without the autoloads.
-static func score_word(keys: Array[KeyData], ctx: ScoreContext) -> Array[float]:
-	for key in keys:
-		ctx.points += key.value
-
-	var key_mults: Array[float] = []
-	for key in keys:
-		var before := ctx.points
-		if key.upgrade:
-			key.upgrade.on_played(key, ctx)
-		key_mults.append(ctx.points / before if before > 0 else 1.0)
-	return key_mults
-
 
 # --- [ DAY FLOW ] ---
+## The screen that follows `screen` (a Scenes path) once it's done. The run's shape lives here, so screens
+## never hardcode what comes after them: Saturday's boss and Sunday's shop are new branches in this one place.
+func next_screen(screen: String) -> String:
+	match screen:
+		Scenes.GAME:
+			return Scenes.DAY_FAILED if day_result() == DayResult.FAILED else Scenes.DAY_COMPLETED
+		Scenes.DAY_COMPLETED:
+			return Scenes.UPGRADE_SELECTION
+		Scenes.UPGRADE_SELECTION, Scenes.DAY_FAILED:
+			return Scenes.GAME
+	push_error("No screen follows " + screen)
+	return Scenes.TITLE
+
 func day_result() -> DayResult:
 	if score >= required_score:
 		return DayResult.PASSED
@@ -116,6 +115,7 @@ func save_run() -> void:
 	config.set_value("run", "day", current_day)
 	config.set_value("run", "week", current_week)
 	config.set_value("run", "required_score", required_score)
+	config.set_value("run", "money", money)
 	config.set_value("run", "words_used_this_week", words_used_this_week)
 	config.set_value("run", "keys", KeyboardModel.to_save())
 	config.save(SAVE_PATH)
@@ -128,6 +128,7 @@ func load_run() -> bool:
 	current_day = config.get_value("run", "day", Day.MONDAY)
 	current_week = config.get_value("run", "week", 1)
 	required_score = config.get_value("run", "required_score", START_REQUIRED_SCORE)
+	money = config.get_value("run", "money", 0) # saves from before money was saved start broke
 	words_used_this_week.assign(config.get_value("run", "words_used_this_week", {}))
 	KeyboardModel.load_save(config.get_value("run", "keys", {}))
 	_reset_day()

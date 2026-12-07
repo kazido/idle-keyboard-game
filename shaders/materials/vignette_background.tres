@@ -1,4 +1,7 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://c72cr87j20qav"]
 
+[ext_resource type="Shader" uid="uid://c4pahhlfaju6b" path="res://shaders/vignette_background.gdshader" id="1_vign"]
+
 [resource]
 resource_local_to_scene = true
+shader = ExtResource("1_vign")

@@ -102,17 +102,17 @@ func _submit() -> void:
 	await _fill_bar()
 
 	match GameState.day_result():
-		GameState.DayResult.PASSED: _end_day("PASSED!", Palette.DAY_PASSED, Scenes.DAY_COMPLETED)
-		GameState.DayResult.FAILED: _end_day("FAILED", Palette.DAY_FAILED, Scenes.DAY_FAILED)
+		GameState.DayResult.PASSED: _end_day("PASSED!", Palette.DAY_PASSED)
+		GameState.DayResult.FAILED: _end_day("FAILED", Palette.DAY_FAILED)
 		_: _scoring = false
 
 
 # --- [ END OF DAY ] ---
 ## Show the result, then go to that day's screen. _day_over stays true: no more typing today.
-func _end_day(text: String, color: Color, scene: String) -> void:
+func _end_day(text: String, color: Color) -> void:
 	_day_over = true
 	keyboard.process_mode = Node.PROCESS_MODE_DISABLED # no key flashes or clicks during the fade
 	key_tooltip.hide()
 	day_counter_label.text = text
 	day_counter_label.modulate = color
-	Transition.change_scene(scene)
+	Transition.change_scene(GameState.next_screen(Scenes.GAME))

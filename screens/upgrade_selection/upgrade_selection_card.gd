@@ -25,7 +25,7 @@ func setup(new_upgrade: Upgrade, new_key: KeyData) -> void:
 	key = new_key
 	disabled = true # until roll() lands
 	scale = Vector2.ZERO # hidden until reveal()
-	_show(UpgradeRegistry.all.pick_random(), "?")
+	_show(Defs.upgrades.pick_random(), "?")
 
 
 # --- [ ANIMATION ] ---
@@ -41,7 +41,7 @@ func reveal() -> void:
 func _roll(duration: float) -> void:
 	var elapsed := 0.0
 	while elapsed < duration:
-		_show(UpgradeRegistry.all.pick_random(), char(randi_range(KEY_A, KEY_Z)))
+		_show(Defs.upgrades.pick_random(), char(randi_range(KEY_A, KEY_Z)))
 		await get_tree().create_timer(0.05, false).timeout
 		elapsed += 0.05
 	_show(upgrade, key.get_key())

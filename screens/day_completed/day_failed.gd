@@ -29,7 +29,7 @@ func _on_button_pressed() -> void:
 	button.disabled = true # mashing Enter would reset twice
 	await _outro()
 	GameState.reset_game()
-	Transition.change_scene(Scenes.GAME)
+	Transition.change_scene(GameState.next_screen(Scenes.DAY_FAILED))
 
 
 # --- [ ANIMATION ] ---

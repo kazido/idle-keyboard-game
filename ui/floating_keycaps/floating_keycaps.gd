@@ -55,4 +55,4 @@ func _random_finish() -> KeycapMaterial:
 
 ## Finishes allowed to float by. Once unlocks exist, return only the ones the player has unlocked.
 func _available_finishes() -> Array[KeycapMaterial]:
-	return KeycapMaterial.load_all()
+	return Defs.materials

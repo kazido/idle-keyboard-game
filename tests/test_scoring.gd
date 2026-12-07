@@ -3,8 +3,6 @@ extends EditorScript
 ## Scoring self-check. Open in the script editor, then File > Run (Ctrl+Shift+X).
 ## Prints "scoring OK" or stops at the first failing assert.
 
-const GameStateScript := preload("res://autoload/game_state.gd")
-
 func _run() -> void:
 	# No upgrades: 1 point per letter
 	assert(_score("CAT", {}) == 3)
@@ -23,13 +21,27 @@ func _run() -> void:
 	assert(_score("DOG", {KEY_D: final_stand}, 2) == 3)
 	assert(_score("DOG", {KEY_D: final_stand}, 1) == 3 * final_stand.multiplier)
 
+	# Upgrades that use the shared Words checks. An upgrade fires once per copy of its key in the word.
+	var double_tap: Upgrade = preload("res://keyboard/keycaps/upgrades/defs/double_tap.tres")
+	assert(_score("BOOK", {KEY_O: double_tap}) == 4 * double_tap.multiplier ** 2)
+	assert(_score("BOX", {KEY_O: double_tap}) == 3)
+	var bookends: Upgrade = preload("res://keyboard/keycaps/upgrades/defs/bookends.tres")
+	assert(_score("SAYS", {KEY_S: bookends}) == 4 * bookends.multiplier ** 2)
+	assert(_score("SAY", {KEY_S: bookends}) == 3)
+	var mirror: Upgrade = preload("res://keyboard/keycaps/upgrades/defs/mirror.tres")
+	assert(_score("LEVEL", {KEY_V: mirror}) == 5 * mirror.multiplier)
+	assert(_score("LEVER", {KEY_V: mirror}) == 5)
+	var three_count: Upgrade = preload("res://keyboard/keycaps/upgrades/defs/three_count.tres")
+	assert(_score("EERIE", {KEY_E: three_count}) == 5 * three_count.multiplier ** 3)
+	assert(_score("EASE", {KEY_E: three_count}) == 4)
+
 	# Value upgrades raise key.value and leave the multiplier slot empty
 	var polish: ValueUpgrade = preload("res://keyboard/keycaps/upgrades/defs/polish.tres")
 	var c := KeyData.new(KEY_C)
 	polish.apply(c)
 	assert(c.value == 1 + polish.amount and c.upgrade == null)
 	var ctx := ScoreContext.new("C")
-	GameStateScript.score_word([c] as Array[KeyData], ctx)
+	Scoring.score_word([c] as Array[KeyData], ctx)
 	assert(ctx.points == 1 + polish.amount)
 
 	print("scoring OK")
@@ -45,5 +57,5 @@ func _score(word: String, upgrades: Dictionary, words_remaining := 5) -> float:
 				upgrades[code].apply(keys[code])
 		buffer.append(keys[code])
 	var ctx := ScoreContext.new(word, words_remaining)
-	GameStateScript.score_word(buffer, ctx)
+	Scoring.score_word(buffer, ctx)
 	return ctx.points
