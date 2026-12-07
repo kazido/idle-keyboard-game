@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c4oiiepq7d1i1"]
 
-[ext_resource type="Material" uid="uid://bdr0r0mk8ltv4" path="res://shaders/upgrade_bg_material.tres" id="1_1aoam"]
+[ext_resource type="Material" uid="uid://bdr0r0mk8ltv4" path="res://shaders/gasoline_rainbow.tres" id="1_1aoam"]
 [ext_resource type="Script" uid="uid://chbnkjhuaa7bl" path="res://screens/upgrade_selection/upgrade_selection.gd" id="1_ro1n5"]
 
 [node name="UpgradeSelection" type="CanvasLayer" unique_id=883611898]
@@ -29,13 +29,13 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 50
-theme_override_constants/margin_top = 100
-theme_override_constants/margin_right = 50
-theme_override_constants/margin_bottom = 50
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 56
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 28
 
 [node name="Upgrades" type="HBoxContainer" parent="MarginContainer" unique_id=1852196357]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 75
+theme_override_constants/separation = 42
 alignment = 1

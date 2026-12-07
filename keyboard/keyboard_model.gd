@@ -3,7 +3,7 @@ extends Node
 ## without the keyboard being drawn first. The Keyboard node only displays this.
 
 ## Key rows, top to bottom. Each char's unicode value is its Godot keycode.
-const ROWS: Array[String] = ["1234567890-=", "QWERTYUIOP[]", "ASDFGHJKL;'", "ZXCVBNM,./"]
+const ROWS: Array[String] = ["1234567890-=", "QWERTYUIOP[]", "ASDFGHJKL;'", "ZXCVBNM,./ "]
 
 var _keys: Dictionary[Key, KeyData] = {}
 

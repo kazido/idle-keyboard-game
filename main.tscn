@@ -15,30 +15,24 @@ glow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1963603469]
 environment = SubResource("Environment_tbgi4")
 
-[node name="Wood Desk" type="Parallax2D" parent="." unique_id=900245066]
-repeat_size = Vector2(128, 128)
-repeat_times = 20
-
-[node name="Sprite2D" type="Sprite2D" parent="Wood Desk" unique_id=1348707956]
-rotation = -0.0020236848
-scale = Vector2(2, 2)
-texture = ExtResource("1_tbgi4")
-
 [node name="Mousepad" type="Sprite2D" parent="." unique_id=2084341646]
-position = Vector2(0, 73)
-scale = Vector2(1.9133333, 1.84)
+position = Vector2(0, 41)
+scale = Vector2(1.0666667, 1.0222223)
 texture = ExtResource("2_tefeu")
 
 [node name="Cable" type="Sprite2D" parent="." unique_id=358370940]
-position = Vector2(-237, -212)
-scale = Vector2(2, 2)
+visible = false
+position = Vector2(-132, -118)
 texture = ExtResource("3_o6xl0")
 
 [node name="Keyboard" parent="." unique_id=168125092 instance=ExtResource("4_tbgi4")]
-position = Vector2(0, 100)
-scale = Vector2(2.5, 2.5)
+position = Vector2(0, 56)
+rotation = 0.0
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1404588316]
 
 [node name="UI" parent="." unique_id=1002928193 node_paths=PackedStringArray("keyboard") instance=ExtResource("5_85g3d")]
 keyboard = NodePath("../Keyboard")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1999214226]
+texture = ExtResource("1_tbgi4")

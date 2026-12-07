@@ -9,7 +9,8 @@ const TOOLTIP_OFFSET := Vector2(-25, -46) # from the hovered keycap's center, in
 @export var keyboard: Keyboard
 
 var _typed: Array[KeyData] = []
-var _busy := false # a word is being scored and animated, or the day is over: ignore typing
+var _scoring := false # a word is being scored and its bar is filling: no submitting, but typing is fine
+var _day_over := false # no more typing today
 
 @onready var day_counter_label: RichTextLabel = %DayCounterLabel
 @onready var words_remaining_label: Label = %WordsRemainingLabel
@@ -69,13 +70,13 @@ func _hide_tooltip() -> void:
 
 # --- [ TYPING ] ---
 func _on_letter_typed(key: KeyData) -> void:
-	if _busy or _typed.size() >= MAX_WORD_LENGTH:
+	if _day_over or _typed.size() >= MAX_WORD_LENGTH:
 		return
 	_typed.append(key)
 	_show_typed()
 
 func _on_backspace() -> void:
-	if _busy or _typed.is_empty():
+	if _day_over or _typed.is_empty():
 		return
 	_typed.pop_back()
 	_show_typed()
@@ -87,14 +88,15 @@ func _show_typed() -> void:
 # --- [ TURN ] ---
 func _submit() -> void:
 	var word := KeyData.spell(_typed)
-	if _busy or GameState.check_word(word) != GameState.WordCheck.VALID:
+	if _scoring or GameState.check_word(word) != GameState.WordCheck.VALID:
 		return
-	_busy = true
+	_scoring = true
 
-	var key_mults := GameState.play_word(_typed)
-	await word_display.animate_submission(key_mults)
+	var key_mults := GameState.play_word(_typed.duplicate())
+	var popping := word_display.take_letters()
 	_typed.clear()
 	_show_typed()
+	await word_display.pop_submission(popping, key_mults)
 	_add_submitted_word(word)
 	_refresh_labels()
 	await _fill_bar()
@@ -102,13 +104,13 @@ func _submit() -> void:
 	match GameState.day_result():
 		GameState.DayResult.PASSED: _end_day("PASSED!", Palette.DAY_PASSED, Scenes.DAY_COMPLETED)
 		GameState.DayResult.FAILED: _end_day("FAILED", Palette.DAY_FAILED, Scenes.DAY_FAILED)
-		_: _busy = false
+		_: _scoring = false
 
 
 # --- [ END OF DAY ] ---
-## Show the result, then go to that day's screen. _busy stays true: no more typing today.
+## Show the result, then go to that day's screen. _day_over stays true: no more typing today.
 func _end_day(text: String, color: Color, scene: String) -> void:
-	_busy = true
+	_day_over = true
 	keyboard.process_mode = Node.PROCESS_MODE_DISABLED # no key flashes or clicks during the fade
 	key_tooltip.hide()
 	day_counter_label.text = text

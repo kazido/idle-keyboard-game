@@ -6,6 +6,6 @@
 script = ExtResource("1")
 amount = 3
 display_name = "Shine"
-description = "%s value to this key"
+description = "%s to this key"
 color = Color(0.231, 0.51, 0.965, 1)
 rarity = 1

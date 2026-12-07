@@ -1,25 +1,21 @@
 [gd_scene format=3 uid="uid://bxklawylryn1i"]
 
-[ext_resource type="FontFile" uid="uid://bn226bkathyf1" path="res://assets/fonts/Kenney Blocks.ttf" id="1_0oocs"]
-[ext_resource type="FontFile" uid="uid://dkvf6halfv42c" path="res://assets/fonts/Kenney Mini.ttf" id="1_jug5l"]
-[ext_resource type="Script" path="res://screens/day_completed/score_row.gd" id="2_row"]
+[ext_resource type="Script" uid="uid://bt4fcls7as7lu" path="res://screens/day_completed/score_row.gd" id="2_row"]
 
 [node name="ScoreRow" type="MarginContainer" unique_id=1419833833]
-custom_minimum_size = Vector2(200, 30)
-offset_right = 200.0
-offset_bottom = 30.0
+custom_minimum_size = Vector2(111, 17)
+offset_right = 111.0
+offset_bottom = 17.0
 script = ExtResource("2_row")
 
 [node name="Word" type="RichTextLabel" parent="." unique_id=725927020]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.3019608)
-theme_override_constants/shadow_offset_x = 5
-theme_override_constants/shadow_offset_y = 5
-theme_override_fonts/normal_font = ExtResource("1_jug5l")
-theme_override_fonts/bold_font = ExtResource("1_0oocs")
-theme_override_font_sizes/normal_font_size = 30
-theme_override_font_sizes/bold_font_size = 40
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/normal_font_size = 17
+theme_override_font_sizes/bold_font_size = 22
 bbcode_enabled = true
 text = "Word
 "
@@ -30,14 +26,11 @@ vertical_alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.3019608)
-theme_override_constants/shadow_offset_x = 5
-theme_override_constants/shadow_offset_y = 5
-theme_override_fonts/normal_font = ExtResource("1_0oocs")
-theme_override_fonts/bold_font = ExtResource("1_0oocs")
-theme_override_font_sizes/normal_font_size = 30
-theme_override_font_sizes/bold_font_size = 40
-text = "Points
-"
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/normal_font_size = 17
+theme_override_font_sizes/bold_font_size = 22
+text = "0"
 fit_content = true
 scroll_active = false
 horizontal_alignment = 2

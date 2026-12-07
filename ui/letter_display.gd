@@ -17,7 +17,7 @@ func jump(mult: float, delay: float) -> Tween:
 	var rest_y := position.y
 	pivot_offset = size / 2
 	var tween := create_tween().set_parallel(true)
-	tween.tween_property(self, "position:y", rest_y - (8 + 8 * t), 0.08).set_delay(delay)\
+	tween.tween_property(self, "position:y", rest_y - (4 + 4 * t), 0.08).set_delay(delay)\
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_property(self, "scale", Vector2.ONE * (1.15 + 0.15 * t), 0.08).set_delay(delay)
 	if t > 0: # upgraded key fired: flash bright (hdr_2d is on)

@@ -1,87 +1,97 @@
 [gd_scene format=3 uid="uid://bkuailnnr78nj"]
 
 [ext_resource type="Theme" uid="uid://h6t4d457soli" path="res://themes/main_theme.tres" id="1_4rvf0"]
-[ext_resource type="Material" uid="uid://bdr0r0mk8ltv4" path="res://shaders/upgrade_bg_material.tres" id="1_alfmu"]
 [ext_resource type="Script" uid="uid://b5u0ff5dyp4kq" path="res://screens/title_screen/title_screen.gd" id="1_fjwv1"]
+[ext_resource type="Material" uid="uid://c72cr87j20qav" path="res://shaders/vignette_background.tres" id="2_fjwv1"]
+[ext_resource type="Texture2D" uid="uid://deyu82s68gise" path="res://assets/sprites/desk.png" id="3_jrv5w"]
 [ext_resource type="PackedScene" uid="uid://bwr1ps2bhxc4m" path="res://screens/settings_menu/settings_menu.tscn" id="4_settings"]
+[ext_resource type="PackedScene" uid="uid://cqe4ysmf8ufq0" path="res://ui/keycap_title/keycap_title.tscn" id="5_title"]
 
 [node name="TitleScreen" type="CanvasLayer" unique_id=1023397578]
 script = ExtResource("1_fjwv1")
 
-[node name="Black" type="ColorRect" parent="." unique_id=866765486]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 1)
-
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1705191040]
-material = ExtResource("1_alfmu")
+material = ExtResource("2_fjwv1")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = -1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
+scale = Vector2(1.0011392, 0.9988325)
 
-[node name="Menu" type="VBoxContainer" parent="." unique_id=1818290665]
+[node name="Sprite2D" type="TextureRect" parent="." unique_id=508687966]
+offset_right = 640.0
+offset_bottom = 360.0
+texture = ExtResource("3_jrv5w")
+
+[node name="KeycapTitle" parent="." unique_id=1672416528 instance=ExtResource("5_title")]
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=754442260]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -270.0
+offset_top = -43.0
+offset_right = -137.0
+offset_bottom = 81.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Menu" type="VBoxContainer" parent="CenterContainer" unique_id=1818290665]
 unique_name_in_owner = true
-offset_left = 44.0
-offset_top = 186.0
-offset_right = 261.0
-offset_bottom = 386.0
+layout_mode = 2
+theme_override_constants/separation = 0
 alignment = 1
 
-[node name="StartGame" type="Button" parent="Menu" unique_id=1042251925]
+[node name="ResumeGame" type="Button" parent="CenterContainer/Menu" unique_id=1297926447]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 4
 theme = ExtResource("1_4rvf0")
-theme_type_variation = &"KeycapButton"
-text = "Start Game"
-
-[node name="ResumeGame" type="Button" parent="Menu" unique_id=1297926447]
-unique_name_in_owner = true
-layout_mode = 2
-theme = ExtResource("1_4rvf0")
-theme_type_variation = &"KeycapButton"
+theme_override_font_sizes/font_size = 28
 text = "Resume Game"
 
-[node name="Settings" type="Button" parent="Menu" unique_id=730434888]
+[node name="StartGame" type="Button" parent="CenterContainer/Menu" unique_id=1042251925]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 4
 theme = ExtResource("1_4rvf0")
-theme_type_variation = &"KeycapButton"
+theme_override_font_sizes/font_size = 28
+text = "Start Game"
+
+[node name="Settings" type="Button" parent="CenterContainer/Menu" unique_id=730434888]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("1_4rvf0")
+theme_override_font_sizes/font_size = 22
 text = "Settings
 "
 
-[node name="Quit" type="Button" parent="Menu" unique_id=356637717]
+[node name="Quit" type="Button" parent="CenterContainer/Menu" unique_id=356637717]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 4
 theme = ExtResource("1_4rvf0")
-theme_type_variation = &"KeycapButton"
+theme_override_font_sizes/font_size = 22
 text = "Quit"
 
-[node name="Title" type="RichTextLabel" parent="." unique_id=297468659]
-custom_minimum_size = Vector2(400, 0)
-clip_contents = false
-offset_left = 44.0
-offset_top = 32.0
-offset_right = 444.0
-offset_bottom = 184.0
-theme = ExtResource("1_4rvf0")
-theme_type_variation = &"Title"
-theme_override_font_sizes/normal_font_size = 100
-bbcode_enabled = true
-text = "[wave]Keyboard Warrior[/wave]"
-fit_content = true
-vertical_alignment = 1
-
 [node name="Under Development" type="RichTextLabel" parent="." unique_id=443650157]
-offset_left = 999.0
-offset_top = 606.0
-offset_right = 1139.0
-offset_bottom = 638.0
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -106.0
+offset_top = -84.0
+offset_right = -2.0
+offset_bottom = -18.0
+grow_horizontal = 0
+grow_vertical = 0
 bbcode_enabled = true
 text = "[shake]Under devleopment[/shake]
 -bry"
@@ -92,3 +102,7 @@ vertical_alignment = 1
 [node name="SettingsMenu" parent="." unique_id=1582093417 instance=ExtResource("4_settings")]
 unique_name_in_owner = true
 visible = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1847576250]
+offset_right = 22.0
+offset_bottom = 22.0

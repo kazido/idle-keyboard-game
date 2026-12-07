@@ -18,7 +18,7 @@ var _flash_tween: Tween
 var _press_tween: Tween
 
 @onready var label: Label = %Label
-@onready var sprite: Sprite2D = %Sprite
+@onready var sprite: AnimatedSprite2D = %Sprite
 @onready var backlight: PointLight2D = %Backlight
 @onready var sfx: AudioStreamPlayer2D = %SFX
 @onready var hover_area: Area2D = %HoverArea
@@ -33,10 +33,13 @@ func _ready() -> void:
 	data.changed.connect(_apply_material)
 	hover_area.mouse_entered.connect(hovered.emit.bind(self))
 	hover_area.mouse_exited.connect(unhovered.emit)
+	sprite.animation_finished.connect(sprite.play.bind("default")) # back to up once the press ends
 
 
 func press() -> void:
 	flash()
+	sprite.frame = 0 # restart the down frames even if a fast tap is still playing
+	sprite.play("pressed")
 	sfx.play()
 
 func flash(color: Color = FLASH_COLOR) -> void:

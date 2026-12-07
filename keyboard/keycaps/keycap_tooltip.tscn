@@ -2,44 +2,40 @@
 
 [ext_resource type="Script" uid="uid://bhnnafb237axl" path="res://keyboard/keycaps/keycap_tooltip.gd" id="1_rq583"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
-bg_color = Color(0.23031491, 0.23031494, 0.23031494, 1)
-
 [node name="KeyTooltip" type="PanelContainer" unique_id=23335724]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -576.0
-offset_top = 40.0
-offset_right = -376.0
-offset_bottom = 240.0
+offset_left = -320.0
+offset_top = 22.0
+offset_right = -209.0
+offset_bottom = 133.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 mouse_filter = 2
 mouse_behavior_recursive = 1
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 script = ExtResource("1_rq583")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=9319533]
 layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=806813374]
-custom_minimum_size = Vector2(100, 0)
+custom_minimum_size = Vector2(56, 0)
 layout_mode = 2
 alignment = 1
 
 [node name="Keyname" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=250711914]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/normal_font_size = 22
+theme_override_font_sizes/normal_font_size = 12
 bbcode_enabled = true
 text = "Keyname"
 fit_content = true
@@ -54,7 +50,7 @@ fit_content = true
 [node name="Upgrade" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=701548146]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/normal_font_size = 15
+theme_override_font_sizes/normal_font_size = 8
 bbcode_enabled = true
 text = "Upgrade"
 fit_content = true
@@ -63,7 +59,7 @@ horizontal_alignment = 1
 [node name="Description" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=6982764]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/normal_font_size = 7
 bbcode_enabled = true
 text = "Description of upgrade."
 fit_content = true

@@ -38,7 +38,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventKey and event.pressed and not event.echo and _keycaps.has(event.keycode):
 		var keycap: Keycap = _keycaps[event.keycode]
 		keycap.press()
-		if keycap.data.is_letter():
+		if keycap.data.is_typeable():
 			letter_typed.emit(keycap.data)
 	else:
 		return

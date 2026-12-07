@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://cqe4ysmf8ufq0"]
+
+[ext_resource type="Script" uid="uid://bdss7blot403r" path="res://ui/keycap_title/keycap_title.gd" id="1_script"]
+[ext_resource type="AudioStream" uid="uid://ch00lsgylgjqv" path="res://assets/sounds/sfx/type.wav" id="2_clack"]
+
+[node name="KeycapTitle" type="Control" unique_id=1691711432]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_right = 200.0
+offset_bottom = 125.0
+grow_horizontal = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+idle_press_interval = Vector2(0.2, 1)
+
+[node name="KeysRow" type="Node2D" parent="." unique_id=2133502825]
+unique_name_in_owner = true
+position = Vector2(53, 42)
+
+[node name="Subtitle" type="RichTextLabel" parent="." unique_id=2116399040]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -99.0
+offset_top = 55.0
+offset_right = 301.0
+offset_bottom = 115.0
+mouse_filter = 2
+theme_type_variation = &"Title"
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.443)
+theme_override_constants/shadow_outline_size = 6
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/normal_font_size = 34
+bbcode_enabled = true
+text = "[wave]Building Simulator[/wave]"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="Clack" type="AudioStreamPlayer" parent="." unique_id=1140843323]
+unique_name_in_owner = true
+stream = ExtResource("2_clack")
+bus = &"SFX"

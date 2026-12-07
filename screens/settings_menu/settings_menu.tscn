@@ -5,53 +5,57 @@
 [ext_resource type="Theme" uid="uid://h6t4d457soli" path="res://themes/main_theme.tres" id="3_wlsj2"]
 
 [node name="SettingsMenu" type="VBoxContainer" unique_id=316115660]
-custom_minimum_size = Vector2(280, 0)
+custom_minimum_size = Vector2(156, 0)
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -77.0
-offset_top = -32.0
-offset_right = 77.0
-offset_bottom = 32.0
+offset_left = -43.0
+offset_top = -18.0
+offset_right = 43.0
+offset_bottom = 18.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 9
 script = ExtResource("1_settings")
 
 [node name="Sliders" type="GridContainer" parent="." unique_id=885820991]
 layout_mode = 2
-theme_override_constants/h_separation = 16
-theme_override_constants/v_separation = 16
+theme_override_constants/h_separation = 9
+theme_override_constants/v_separation = 9
 columns = 2
 
-[node name="Music Label" type="Label" parent="Sliders" unique_id=1445710648]
-custom_minimum_size = Vector2(100, 0)
+[node name="Music Label" type="RichTextLabel" parent="Sliders" unique_id=77982832]
+custom_minimum_size = Vector2(56, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
 text = "Music"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
 horizontal_alignment = 1
 
 [node name="Music" type="HSlider" parent="Sliders" unique_id=840477847]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 0)
+custom_minimum_size = Vector2(111, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 max_value = 1.0
 step = 0.01
 
-[node name="SFX Label" type="Label" parent="Sliders" unique_id=1664771980]
-custom_minimum_size = Vector2(100, 0)
+[node name="SFX Label" type="RichTextLabel" parent="Sliders" unique_id=628297114]
+custom_minimum_size = Vector2(56, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
 text = "SFX"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
 horizontal_alignment = 1
 
 [node name="SFX" type="HSlider" parent="Sliders" unique_id=426914810]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 0)
+custom_minimum_size = Vector2(111, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
@@ -62,6 +66,6 @@ step = 0.01
 [node name="Back" type="Button" parent="." unique_id=1515486193]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 4
 theme = ExtResource("3_wlsj2")
-theme_type_variation = &"KeycapButton"
 text = "Back"

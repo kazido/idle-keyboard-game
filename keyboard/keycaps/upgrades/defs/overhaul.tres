@@ -6,6 +6,6 @@
 script = ExtResource("1_cq1e2")
 amount = 10
 display_name = "Overhaul"
-description = "Overhaul! %s value to this key."
+description = "Overhaul! %s to this key."
 rarity = 2
 metadata/_custom_type_script = "uid://dgmyap86lrviw"

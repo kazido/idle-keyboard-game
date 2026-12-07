@@ -18,6 +18,7 @@ func _init(p_keycode: Key, p_value: int = 1) -> void:
 
 ## Name used in words and upgrade checks ("A", "Comma").
 func get_key() -> String:
+	if keycode == KEY_SPACE: return " "
 	return OS.get_keycode_string(keycode)
 
 ## The character printed on the keycap ("A", ",").
@@ -26,6 +27,10 @@ func get_label() -> String:
 
 func is_letter() -> bool:
 	return keycode >= KEY_A and keycode <= KEY_Z
+
+## Keys that add a character to the word (letters and space).
+func is_typeable() -> bool:
+	return is_letter() or keycode == KEY_SPACE
 
 ## The word these keys spell.
 static func spell(keys: Array[KeyData]) -> String:

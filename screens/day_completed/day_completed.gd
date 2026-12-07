@@ -4,7 +4,9 @@ extends CanvasLayer
 
 const SCORE_ROW_SCENE := preload("res://screens/day_completed/score_row.tscn")
 const MUSIC := preload("res://assets/sounds/music/day_completed_short.wav")
-const BUTTON_TEXT := "Next Day"
+const BUTTON_TEXT := "next day lol"
+## How many score rows show before the list scrolls. Rows scroll up under the rule.
+const VISIBLE_ROWS := 5
 
 @export_range(0.0, 1.0) var impact_point := 0.37
 
@@ -15,7 +17,8 @@ var _shake_tween: Tween
 @onready var slam_sfx: AudioStreamPlayer = %SlamSFX
 @onready var shaker: Control = %Shaker
 @onready var score_panel: MarginContainer = %ScorePanel
-@onready var score_rows: VBoxContainer = %ScoreRows
+@onready var score_scroll: ScrollContainer = %ScoreScroll
+@onready var score_list: VBoxContainer = %ScoreList
 @onready var score_number: RichTextLabel = %ScoreNumber
 @onready var horizontal_rule: RichTextLabel = %HorizontalRule
 @onready var title: RichTextLabel = %Title
@@ -43,6 +46,7 @@ func _build() -> void:
 	button.pressed.connect(_on_button_pressed)
 	button.mouse_entered.connect(func() -> void: button_label.text = "[shake rate=10 level=5]%s[/shake]" % BUTTON_TEXT)
 	button.mouse_exited.connect(func() -> void: button_label.text = BUTTON_TEXT)
+	score_list.resized.connect(_fit_list_height)
 
 	var hue: float = randf()
 	_row_color = Color.from_hsv(hue, 0.3, 1.0)
@@ -71,6 +75,7 @@ func _slam_rows() -> void:
 
 		await get_tree().process_frame # the row needs a frame to get its size
 		if not is_inside_tree(): return # the scene changed and this screen was freed
+		score_scroll.scroll_vertical = int(score_scroll.get_v_scroll_bar().max_value) # keep the newest row in view
 		_slam(row, clampf(log(maxf(points, 1.0)) / log(200.0), 0.0, 1.0))
 
 		await get_tree().create_timer(0.3, false).timeout
@@ -80,8 +85,14 @@ func _add_row(word: String, points: float) -> ScoreRow:
 	var row: ScoreRow = SCORE_ROW_SCENE.instantiate()
 	row.setup(word, points)
 	row.modulate = _row_color
-	score_rows.add_child(row)
+	score_list.add_child(row)
 	return row
+
+## Grow the scroll area with the list until VISIBLE_ROWS rows fit, then it stays put and scrolls.
+func _fit_list_height() -> void:
+	if score_list.get_child_count() == 0: return
+	var row_height: float = score_list.get_child(0).get_combined_minimum_size().y
+	score_scroll.custom_minimum_size.y = minf(score_list.size.y, row_height * VISIBLE_ROWS)
 
 
 # --- [ ANIMATION ] ---
@@ -102,9 +113,9 @@ func _intro_button() -> void:
 
 func _outro() -> void:
 	var t: Tween = create_tween()
-	t.tween_property(title, "scale", Vector2.ZERO, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
-	t.tween_property(score_panel, "scale", Vector2.ZERO, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 	t.tween_property(button, "scale", Vector2.ZERO, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	t.tween_property(score_panel, "scale", Vector2.ZERO, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	t.tween_property(title, "scale", Vector2.ZERO, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 	await t.finished
 
 ## Drop the row in from big and tilted. strength 0..1: bigger words hit harder.

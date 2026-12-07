@@ -6,5 +6,5 @@
 script = ExtResource("1")
 amount = 2
 display_name = "Buff"
-description = "%s value to this key"
+description = "%s to this key"
 color = Color(0.231, 0.51, 0.965, 1)

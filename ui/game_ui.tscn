@@ -3,7 +3,7 @@
 [ext_resource type="Theme" uid="uid://h6t4d457soli" path="res://themes/main_theme.tres" id="1_w371h"]
 [ext_resource type="Script" uid="uid://hm4x3skct0sw" path="res://ui/word_display.gd" id="2_xjfbv"]
 [ext_resource type="Script" uid="uid://ewk8twdy8y2b" path="res://ui/game_ui.gd" id="3_gameui"]
-[ext_resource type="Shader" uid="uid://5sau5hotdnr5" path="res://shaders/score_bar.gdshader" id="4_pylni"]
+[ext_resource type="Shader" uid="uid://5sau5hotdnr5" path="res://shaders/shader_assets/score_bar.gdshader" id="4_pylni"]
 [ext_resource type="PackedScene" uid="uid://c8ybr80tmtjyr" path="res://keyboard/keycaps/keycap_tooltip.tscn" id="5_tooltip"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7hrjk"]
@@ -29,19 +29,19 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -253.0
-offset_top = -103.0
-offset_bottom = 174.0
+offset_left = -141.0
+offset_top = -57.0
+offset_bottom = 97.0
 grow_horizontal = 0
 grow_vertical = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
+theme_override_constants/margin_left = 11
+theme_override_constants/margin_top = 11
+theme_override_constants/margin_right = 11
+theme_override_constants/margin_bottom = 11
 
 [node name="VBoxContainer" type="VBoxContainer" parent="WordList" unique_id=1668663338]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 6
 
 [node name="WordsRemainingLabel" type="Label" parent="WordList/VBoxContainer" unique_id=1547745053]
 unique_name_in_owner = true
@@ -49,34 +49,34 @@ layout_mode = 2
 theme = ExtResource("1_w371h")
 theme_override_colors/font_color = Color(0.93500715, 0.90466106, 0.27363628, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7294118)
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
 text = "words remaining"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="SubmittedWords" type="VBoxContainer" parent="WordList/VBoxContainer" unique_id=633324545]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 200)
+custom_minimum_size = Vector2(0, 111)
 layout_mode = 2
 
 [node name="DayCounter" type="MarginContainer" parent="." unique_id=1859911867]
-offset_right = 150.0
-offset_bottom = 80.0
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
+offset_right = 83.0
+offset_bottom = 44.0
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
 
 [node name="DayCounterLabel" type="RichTextLabel" parent="DayCounter" unique_id=221404889]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("1_w371h")
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_outline_size = 2
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_offset_y = 2
-theme_override_font_sizes/normal_font_size = 30
+theme_override_constants/shadow_outline_size = 1
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/normal_font_size = 17
 bbcode_enabled = true
 text = "[wave]WEEK 1
 Monday[/wave]"
@@ -91,10 +91,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -132.5
-offset_top = -188.0
-offset_right = 132.5
-offset_bottom = 51.0
+offset_left = -74.0
+offset_top = -104.0
+offset_right = 74.0
+offset_bottom = 28.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 0
@@ -105,17 +105,17 @@ script = ExtResource("2_xjfbv")
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -250.0
-offset_right = 250.0
-offset_bottom = 50.0
+offset_left = -139.0
+offset_right = 139.0
+offset_bottom = 28.0
 grow_horizontal = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ScoreBar" unique_id=1492216104]
-custom_minimum_size = Vector2(500, 0)
+custom_minimum_size = Vector2(278, 0)
 layout_mode = 2
 alignment = 1
 
@@ -129,8 +129,8 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_colors/font_shadow_color = Color(0.15294118, 0.15294118, 0.15294118, 0.25490198)
-theme_override_constants/shadow_outline_size = 5
-theme_override_constants/outline_size = 10
+theme_override_constants/shadow_outline_size = 3
+theme_override_constants/outline_size = 6
 bbcode_enabled = true
 text = "Score: "
 fit_content = true
@@ -143,8 +143,8 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_colors/font_shadow_color = Color(0.15294118, 0.15294118, 0.15294118, 0.25490198)
-theme_override_constants/shadow_outline_size = 5
-theme_override_constants/outline_size = 10
+theme_override_constants/shadow_outline_size = 3
+theme_override_constants/outline_size = 6
 bbcode_enabled = true
 text = "Needs:"
 fit_content = true
