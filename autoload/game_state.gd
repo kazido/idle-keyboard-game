@@ -116,6 +116,7 @@ func save_run() -> void:
 	config.set_value("run", "day", current_day)
 	config.set_value("run", "week", current_week)
 	config.set_value("run", "required_score", required_score)
+	config.set_value("run", "money", money)
 	config.set_value("run", "words_used_this_week", words_used_this_week)
 	config.set_value("run", "keys", KeyboardModel.to_save())
 	config.save(SAVE_PATH)
@@ -128,6 +129,7 @@ func load_run() -> bool:
 	current_day = config.get_value("run", "day", Day.MONDAY)
 	current_week = config.get_value("run", "week", 1)
 	required_score = config.get_value("run", "required_score", START_REQUIRED_SCORE)
+	money = config.get_value("run", "money", 0) # saves from before money was saved start broke
 	words_used_this_week.assign(config.get_value("run", "words_used_this_week", {}))
 	KeyboardModel.load_save(config.get_value("run", "keys", {}))
 	_reset_day()
