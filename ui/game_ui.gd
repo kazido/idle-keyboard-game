@@ -34,17 +34,17 @@ func _ready() -> void:
 
 # --- [ HUD ] ---
 func _build() -> void:
-	day_counter_label.text = "[wave]WEEK %d\n%s[/wave]" % [GameState.current_week, GameState.day_to_string(GameState.current_day)]
-	required_score_label.text = "Need: %d" % GameState.required_score
-	bar.max_value = GameState.required_score
-	bar.value = GameState.score
+	day_counter_label.text = "[wave]WEEK %d\n%s[/wave]" % [GameState.run.week, GameState.day_to_string(GameState.run.day)]
+	required_score_label.text = "Need: %d" % GameState.run.required_score
+	bar.max_value = GameState.run.required_score
+	bar.value = GameState.run.score
 	_refresh_labels()
 
 ## Labels that change after every word
 func _refresh_labels() -> void:
-	score_label.text = "Score: %d" % GameState.score
-	words_remaining_label.text = "Words Remaining: %d" % GameState.words_remaining
-	if GameState.score >= GameState.required_score:
+	score_label.text = "Score: %d" % GameState.run.score
+	words_remaining_label.text = "Words Remaining: %d" % GameState.run.words_remaining
+	if GameState.run.score >= GameState.run.required_score:
 		score_label.modulate = Palette.SCORE_REACHED
 
 func _add_submitted_word(word: String) -> void:
@@ -55,7 +55,7 @@ func _add_submitted_word(word: String) -> void:
 
 func _fill_bar() -> void:
 	var tween := create_tween()
-	tween.tween_property(bar, "value", min(GameState.score, bar.max_value), 0.6) \
+	tween.tween_property(bar, "value", min(GameState.run.score, bar.max_value), 0.6) \
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	await tween.finished
 
@@ -92,11 +92,11 @@ func _submit() -> void:
 		return
 	_scoring = true
 
-	var key_mults := GameState.play_word(_typed.duplicate())
+	var scored := GameState.play_word(_typed.duplicate())
 	var popping := word_display.take_letters()
 	_typed.clear()
 	_show_typed()
-	await word_display.pop_submission(popping, key_mults)
+	await word_display.pop_submission(popping, scored.key_mults())
 	_add_submitted_word(word)
 	_refresh_labels()
 	await _fill_bar()

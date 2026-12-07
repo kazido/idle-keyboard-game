@@ -40,13 +40,46 @@ func _run() -> void:
 	var c := KeyData.new(KEY_C)
 	polish.apply(c)
 	assert(c.value == 1 + polish.amount and c.upgrade == null)
-	var ctx := ScoreContext.new("C")
-	Scoring.score_word([c] as Array[KeyData], ctx)
-	assert(ctx.points == 1 + polish.amount)
+	var ctx := RunContext.new("C")
+	ctx.keys = [c] as Array[KeyData]
+	assert(Scoring.score_word(ctx) == 1 + polish.amount)
+
+	# Events: one KEY_SCORED per letter, one UPGRADE_FIRED per upgrade that changed the points
+	var area := _context("AREA", {KEY_A: times_two})
+	Scoring.score_word(area)
+	assert(area.count(ScoreEvent.Type.KEY_SCORED) == 4)
+	assert(area.count(ScoreEvent.Type.UPGRADE_FIRED, "A") == 2)
+	assert(area.count(ScoreEvent.Type.UPGRADE_FIRED, "R") == 0)
+	var expected_mults: Array[float] = [times_two.multiplier, 1.0, 1.0, times_two.multiplier]
+	assert(area.key_mults() == expected_mults)
+
+	# Trinkets' on_score runs after the keys, and scoring never touches the run
+	var trinket := DoubleTrinket.new()
+	var with_trinket := _context("CAT", {})
+	with_trinket.trinkets = [trinket] as Array[Trinket]
+	assert(Scoring.score_word(with_trinket) == 6)
+	assert(with_trinket.run.score == 0 and with_trinket.run.words_used_today.is_empty())
+	trinket.free()
+
+	# RunState round-trips through its save dictionary, and unknown or missing fields are harmless
+	var run := RunState.new()
+	run.day = RunState.Day.FRIDAY
+	run.money = 7
+	run.words_used_this_week["CAT"] = 3.0
+	run.trinket_state["bobblehead"] = {"letter": "S"}
+	var loaded := RunState.new()
+	var saved := run.to_save()
+	saved["field_from_the_future"] = 1
+	loaded.load_save(saved)
+	assert(loaded.day == RunState.Day.FRIDAY and loaded.money == 7)
+	assert(loaded.words_used_this_week["CAT"] == 3.0 and loaded.trinket_state["bobblehead"].letter == "S")
 
 	print("scoring OK")
 
 func _score(word: String, upgrades: Dictionary, words_remaining := 5) -> float:
+	return Scoring.score_word(_context(word, upgrades, words_remaining))
+
+func _context(word: String, upgrades: Dictionary, words_remaining := 5) -> RunContext:
 	var keys := {}
 	var buffer: Array[KeyData] = []
 	for c in word:
@@ -56,6 +89,12 @@ func _score(word: String, upgrades: Dictionary, words_remaining := 5) -> float:
 			if upgrades.has(code):
 				upgrades[code].apply(keys[code])
 		buffer.append(keys[code])
-	var ctx := ScoreContext.new(word, words_remaining)
-	Scoring.score_word(buffer, ctx)
-	return ctx.points
+	var ctx := RunContext.new(word)
+	ctx.keys = buffer
+	ctx.run.words_remaining = words_remaining
+	return ctx
+
+
+class DoubleTrinket extends Trinket:
+	func on_score(ctx: RunContext) -> void:
+		ctx.points *= 2

@@ -30,4 +30,7 @@
   `Transition`, `Settings`, `PauseMenu`, `ValidWords`, `Keybinds`). Anything that lives for one screen belongs in that scene.
 - Each full screen is its own scene. Overlays are only for things shown over what's playing (pause menu, settings).
 - `GameState` has no signals and doesn't change scenes: scenes ask it questions and drive the flow.
+- Run data lives in `GameState.run` (a `RunState`: every `@export` field is saved automatically); `GameState` holds only the rules.
+- `Scoring.score_word(ctx)` is pure: it changes only the `RunContext`, never the run, so it scores and projects alike.
+  Trinket `on_score` hooks follow the same rule; money and counters go in `on_word_played`.
 - New upgrades: drop a `.tres` in `keyboard/keycaps/upgrades/defs/`; `Defs` finds it. A new kind of content is one line in `Defs._ready()`.
