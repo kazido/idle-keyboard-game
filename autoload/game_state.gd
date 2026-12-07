@@ -36,24 +36,10 @@ func check_word(word: String) -> WordCheck:
 func play_word(keys: Array[KeyData]) -> Array[float]:
 	var word := KeyData.spell(keys)
 	var ctx := ScoreContext.new(word, words_remaining, words_used_today, words_used_this_week)
-	var key_mults := score_word(keys, ctx)
+	var key_mults := Scoring.score_word(keys, ctx)
 	words_used_today[word] = ctx.points
 	score += int(ctx.points)
 	words_remaining -= 1
-	return key_mults
-
-## Sum key values into ctx.points, then let each key's upgrade change it.
-## Static so tests/test_scoring.gd can call it without the autoloads.
-static func score_word(keys: Array[KeyData], ctx: ScoreContext) -> Array[float]:
-	for key in keys:
-		ctx.points += key.value
-
-	var key_mults: Array[float] = []
-	for key in keys:
-		var before := ctx.points
-		if key.upgrade:
-			key.upgrade.on_played(key, ctx)
-		key_mults.append(ctx.points / before if before > 0 else 1.0)
 	return key_mults
 
 
