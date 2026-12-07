@@ -7,6 +7,9 @@ const MUSIC := preload("res://assets/sounds/music/day_completed_short.wav")
 const BUTTON_TEXT := "next day lol"
 ## How many score rows show before the list scrolls. Rows scroll up under the rule.
 const VISIBLE_ROWS := 5
+## Background vignette brightness: a faint tinted glow in the middle, near black at the corners.
+const BG_CENTER_BRIGHTNESS := 0.1
+const BG_EDGE_BRIGHTNESS := 0.03
 
 @export_range(0.0, 1.0) var impact_point := 0.37
 
@@ -50,7 +53,8 @@ func _build() -> void:
 
 	var hue: float = randf()
 	_row_color = Color.from_hsv(hue, 0.3, 1.0)
-	shader_bg.material.set_shader_parameter("base_color", Color.from_hsv(hue, 0.8, 0.1))
+	shader_bg.material.set_shader_parameter("center_color", Color.from_hsv(hue, 0.8, BG_CENTER_BRIGHTNESS))
+	shader_bg.material.set_shader_parameter("edge_color", Color.from_hsv(hue, 0.8, BG_EDGE_BRIGHTNESS))
 	horizontal_rule.modulate = _row_color
 	title.add_theme_color_override("font_shadow_color", Color.from_hsv(hue, 0.75, 1.0, 0.6))
 
