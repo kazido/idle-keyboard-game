@@ -22,7 +22,7 @@ func get_rarity_text() -> String:
 func get_description() -> String:
 	return description % TextHelper.mult_string(multiplier)
 	
-func on_played(_key: KeyData, _ctx: ScoreContext) -> void:
+func on_played(_key: KeyData, _ctx: RunContext) -> void:
 	pass # Overridden
 
 func can_apply(key: KeyData) -> bool: # multipliers need the key's empty slot

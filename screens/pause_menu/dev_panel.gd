@@ -45,7 +45,7 @@ func _next_day() -> void:
 ## Fake a day's worth of words so the end-of-day screens have something to show.
 func _end_day(scene: String) -> void:
 	var words: Dictionary[String, float] = {"CAT": 12.0, "QUIZ": 48.0, "KEYBOARD": 96.0, "JAZZY": 150.0, "ZEPHYR": 320.0}
-	GameState.words_used_today.merge(words)
+	GameState.run.words_used_today.merge(words)
 	Transition.change_scene(scene)
 
 

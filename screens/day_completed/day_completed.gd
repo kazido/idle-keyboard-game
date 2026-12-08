@@ -67,12 +67,12 @@ func _on_button_pressed() -> void:
 # --- [ SCORE ROWS ] ---
 ## Add one row per word used today, smallest first, slamming each one down.
 func _slam_rows() -> void:
-	var words: Array = GameState.words_used_today.keys()
-	words.sort_custom(func(a: String, b: String) -> bool: return GameState.words_used_today[a] < GameState.words_used_today[b])
+	var words: Array = GameState.run.words_used_today.keys()
+	words.sort_custom(func(a: String, b: String) -> bool: return GameState.run.words_used_today[a] < GameState.run.words_used_today[b])
 
 	var total: float = 0.0
 	for word: String in words:
-		var points: float = GameState.words_used_today[word]
+		var points: float = GameState.run.words_used_today[word]
 		total += points
 		score_number.text = str(int(total))
 		var row: ScoreRow = _add_row(word, points)
