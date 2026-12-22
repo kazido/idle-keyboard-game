@@ -18,3 +18,15 @@ const VALUE := Color("#3b82f6")
 const SCORE_REACHED := Color.GREEN
 const DAY_PASSED := Color.CHARTREUSE
 const DAY_FAILED := Color.RED
+
+# Keys, by what they do for the next word
+const LIT := Color(1.0, 0.72, 0.28)
+const LEGEND := Color(1.0, 1.0, 1.0)
+const JAMMED := Color(0.42, 0.22, 0.1)
+const POINTS := Color(1.0, 1.0, 1.0)
+
+# HUD
+const MONEY := Color(1.0, 0.85, 0.3)
+const BOSS := Color(1.0, 0.35, 0.3)
+const PAPER := Color(0.93, 0.9, 0.8)
+const INK := Color(0.12, 0.1, 0.13)

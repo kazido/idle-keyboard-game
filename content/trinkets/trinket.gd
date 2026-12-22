@@ -1,40 +1,58 @@
-class_name Trinket extends Node2D
+class_name Trinket extends RefCounted
 ## Base for every desk trinket. A trinket is one script in content/trinkets/ that extends this,
-## sets the constants below and overrides only the hooks it needs.
+## sets the constants below and overrides only the hooks it needs. Defs finds it by itself.
+## This is only the rule: TrinketView draws it, so bots and tests can use trinkets without a scene.
 ##
 ## Two kinds of hook, so a projected score can never change the run:
-## - on_score runs inside Scoring, for real words and for projections while typing. It may change ctx, never ctx.run.
+## - extra_fires and on_score run inside Scoring, for real words and for projections while typing.
+##   They may change ctx, never ctx.run.
 ## - Every other hook runs once, when its moment really happens, and may change the run (money, trinket_state...).
 
 # Each trinket script sets these constants (not declared here: a subclass can't redeclare a parent's constant).
-# The loader and the shop read them off the script without making an instance.
-#   const ID := "bobblehead"
-#   const NAME := "Bobblehead"
-#   const DESC := "Bobbles harder the closer a word gets to quota."
-#   const ICON := preload("res://content/trinkets/bobblehead.png")
-#   const PRICE := 4
+#   const ID := "mug"
+#   const NAME := "Coffee Mug"
+#   const PATTERN := "Iiiii"          # when it works, as a picture (see PatternIcon)
+#   const AMOUNT := "x2"              # what it does, as big as it gets
+#   const CAPTION := "first word"     # the same in four words or fewer
+#   const ICON := preload("res://content/trinkets/icons/mug.png")
 #   const RARITY := Upgrade.Rarity.COMMON
-#   const SCENE = null # or preload a custom .tscn
+
+const PRICES: Dictionary[Upgrade.Rarity, int] = {
+	Upgrade.Rarity.COMMON: 8, Upgrade.Rarity.UNCOMMON: 11, Upgrade.Rarity.RARE: 15, Upgrade.Rarity.LEGENDARY: 18 }
 
 
 # --- [ HOOKS ] ---
-## While a word is scored, after the keys and their upgrades. Change ctx.points; add events if others may care.
-func on_score(_ctx: RunContext) -> void:
-	pass
+## Extra times `key` scores its value each time it's typed.
+func extra_fires(_key: KeyData, _ctx: RunContext) -> int:
+	return 0
 
-## A valid word is typed but not submitted. `points` is what it would score.
-func on_preview(_points: float, _ctx: RunContext) -> void:
+## While a word is scored, after the keys and their upgrades. Change ctx.points.
+func on_score(_ctx: RunContext) -> void:
 	pass
 
 ## A word was submitted and scored. The place for money, counters and anything else that changes the run.
 func on_word_played(_ctx: RunContext) -> void:
 	pass
 
-func on_day_start(_run: RunState) -> void:
+## A new word is about to be typed.
+func before_word(_run: RunState) -> void:
 	pass
 
-func on_day_end(_run: RunState) -> void:
-	pass
+## The day was passed. Returns extra pay in dollars.
+func on_payday(_run: RunState) -> int:
+	return 0
+
+## More keys that light up for every word.
+func extra_lights() -> int:
+	return 0
+
+## The letter it sits on right now, or "" to stay in its spot on the desk.
+func seat(_run: RunState) -> String:
+	return ""
+
+## The big text on its card. Override if it changes during a run.
+func get_amount(_run: RunState) -> String:
+	return info("AMOUNT")
 
 
 # --- [ STATE ] ---
@@ -44,6 +62,17 @@ func my_state(run: RunState) -> Dictionary:
 		run.trinket_state[get_id()] = {}
 	return run.trinket_state[get_id()]
 
-## The ID constant of the trinket's own script.
+
+# --- [ INFO ] ---
+## A constant of the trinket's own script.
+func info(constant: String) -> Variant:
+	return (get_script() as Script).get_script_constant_map().get(constant, "")
+
 func get_id() -> String:
-	return get_script().get_script_constant_map().get("ID", "")
+	return info("ID")
+
+func get_price() -> int:
+	return PRICES[info("RARITY") as Upgrade.Rarity]
+
+func get_weight() -> float:
+	return Upgrade.RARITY_WEIGHTS[info("RARITY") as Upgrade.Rarity]

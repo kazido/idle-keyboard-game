@@ -12,8 +12,20 @@ enum Day { MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY }
 @export var words_remaining: int = 0 ## today's
 @export var words_used_today: Dictionary[String, float] = {}
 @export var words_used_this_week: Dictionary[String, float] = {}
-@export var trinkets: Array[String] = [] ## owned trinket IDs, in desk order (left to right = scoring order)
+@export var trinkets: Array[String] = [] ## owned trinket IDs, in the order they were bought (= scoring order)
 @export var trinket_state: Dictionary[String, Dictionary] = {} ## each trinket's own saved data, by trinket ID
+
+# The board, for the word about to be typed
+@export var lit: Array[String] = [] ## letters that score twice
+@export var jammed: Array[String] = [] ## letters that score nothing
+@export var missing: String = "" ## a letter that can't be typed today
+@export var shuffles: int = 0 ## times the lights can still be moved today
+@export var last_word: String = "" ## today's previous word
+
+@export var boss: String = "" ## today's boss ID, empty on a normal day
+@export var bosses_met: Array[String] = []
+@export var best_word: String = ""
+@export var best_points: float = 0.0
 
 
 # --- [ SAVE ] ---

@@ -31,6 +31,13 @@
 - Each full screen is its own scene. Overlays are only for things shown over what's playing (pause menu, settings).
 - `GameState` has no signals and doesn't change scenes: scenes ask it questions and drive the flow.
 - Run data lives in `GameState.run` (a `RunState`: every `@export` field is saved automatically); `GameState` holds only the rules.
+- Effects are shown, not described: a card or keycap gets a `PatternIcon` picture, a number and a caption of four
+  words or fewer. Full sentences only appear in tooltips. A new effect that can't be drawn is probably too complicated.
 - `Scoring.score_word(ctx)` is pure: it changes only the `RunContext`, never the run, so it scores and projects alike.
-  Trinket `on_score` hooks follow the same rule; money and counters go in `on_word_played`.
+  It records a `ScoreEvent` for everything that happens; `game_ui.gd` replays those events on the keys and never
+  works out points itself. Trinket `on_score` hooks follow the same rule; money and counters go in `on_word_played`.
+- New trinkets and bosses: drop a script in `content/trinkets/` or `content/bosses/` (constants + hooks, see the base class).
+  `Trinket` and `Boss` are rules only; `TrinketView` and `Keyboard` draw them.
+- After changing rules: run `tests/test_rules.tscn` (F6). After changing numbers: run `dev/bot_runs.tscn` and check
+  `GameState.TARGETS` still fits.
 - New upgrades: drop a `.tres` in `keyboard/keycaps/upgrades/defs/`; `Defs` finds it. A new kind of content is one line in `Defs._ready()`.

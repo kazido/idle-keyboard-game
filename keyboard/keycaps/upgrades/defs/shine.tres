@@ -4,8 +4,10 @@
 
 [resource]
 script = ExtResource("1")
-amount = 3
+pattern = "+"
+caption = "to this key"
+amount = 8
+rarity = 2
 display_name = "Shine"
 description = "%s to this key"
 color = Color(0.231, 0.51, 0.965, 1)
-rarity = 1

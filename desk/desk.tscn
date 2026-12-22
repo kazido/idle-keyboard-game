@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://deyu82s68gise" path="res://assets/sprites/desk/desk.png" id="1_desk"]
+[ext_resource type="Texture2D" uid="uid://c3essqdmqkac2" path="res://assets/sprites/desk/mousepad.png" id="2_pad"]
+
+[sub_resource type="Environment" id="Environment_desk"]
+background_mode = 3
+glow_enabled = true
+
+[node name="Desk" type="Node2D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_desk")
+
+[node name="Wood" type="Sprite2D" parent="."]
+texture = ExtResource("1_desk")
+
+[node name="Mousepad" type="Sprite2D" parent="."]
+position = Vector2(0, 79)
+scale = Vector2(1.0666667, 1.0222223)
+texture = ExtResource("2_pad")
+
+[node name="Camera2D" type="Camera2D" parent="."]

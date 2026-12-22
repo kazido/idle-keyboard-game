@@ -1,0 +1,12 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://keyboard/keycaps/upgrades/echo_key.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Echo"
+pattern = "»"
+caption = "scores 3 times"
+description = "This key scores 3 times"
+color = Color(1, 0.55, 0.85, 1)
+rarity = 0

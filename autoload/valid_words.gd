@@ -18,3 +18,7 @@ func _ready() -> void:
 
 func is_valid_word(word: String) -> bool:
 	return _words.has(word.to_lower())
+
+## Every playable word, lowercase.
+func all() -> Array[String]:
+	return _words.keys()

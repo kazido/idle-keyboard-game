@@ -4,9 +4,11 @@
 
 [resource]
 script = ExtResource("1_5clnn")
+pattern = "iiiiI"
+caption = "last word"
+multiplier = 4.0
+rarity = 2
 display_name = "Final Stand"
-description = "%s if this in the last word of the day"
+description = "%s if this is the last word of the day"
 color = Color(0.4862745, 0.3019608, 1, 1)
-multiplier = 20.0
-rarity = 3
 metadata/_custom_type_script = "uid://ctfwtofvdhlvh"

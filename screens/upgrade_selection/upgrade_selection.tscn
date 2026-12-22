@@ -1,41 +1,71 @@
-[gd_scene format=3 uid="uid://c4oiiepq7d1i1"]
+[gd_scene format=3]
 
-[ext_resource type="Material" uid="uid://bdr0r0mk8ltv4" path="res://shaders/materials/gasoline_rainbow.tres" id="1_1aoam"]
-[ext_resource type="Script" uid="uid://chbnkjhuaa7bl" path="res://screens/upgrade_selection/upgrade_selection.gd" id="1_ro1n5"]
+[ext_resource type="Script" path="res://screens/upgrade_selection/upgrade_selection.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://desk/desk.tscn" id="2_desk"]
+[ext_resource type="PackedScene" path="res://keyboard/keyboard.tscn" id="3_keyboard"]
+[ext_resource type="Script" path="res://desk/trinket_shelf.gd" id="4_shelf"]
+[ext_resource type="PackedScene" path="res://keyboard/keycaps/keycap_tooltip.tscn" id="5_tooltip"]
 
-[node name="UpgradeSelection" type="CanvasLayer" unique_id=883611898]
-layer = 10
-script = ExtResource("1_ro1n5")
+[node name="UpgradeSelection" type="Node2D"]
+script = ExtResource("1_script")
 
-[node name="Background" type="ColorRect" parent="." unique_id=78615852]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.007843138, 0.007843138, 0.007843138, 1)
+[node name="Desk" parent="." instance=ExtResource("2_desk")]
 
-[node name="ShaderBackground" type="ColorRect" parent="." unique_id=1375880864]
-material = ExtResource("1_1aoam")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1033728721]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 28
-theme_override_constants/margin_top = 56
-theme_override_constants/margin_right = 28
-theme_override_constants/margin_bottom = 28
-
-[node name="Upgrades" type="HBoxContainer" parent="MarginContainer" unique_id=1852196357]
+[node name="Keyboard" parent="." instance=ExtResource("3_keyboard")]
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 42
+position = Vector2(0, 84)
+scale = Vector2(2, 2)
+
+[node name="TrinketShelf" type="Node2D" parent="." node_paths=PackedStringArray("keyboard")]
+unique_name_in_owner = true
+script = ExtResource("4_shelf")
+keyboard = NodePath("../Keyboard")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Money" type="Label" parent="UI"]
+unique_name_in_owner = true
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 80.0
+offset_bottom = 36.0
+theme_type_variation = &"PopNumber"
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_font_sizes/font_size = 28
+text = "$0"
+
+[node name="Cards" type="HBoxContainer" parent="UI"]
+unique_name_in_owner = true
+offset_left = 80.0
+offset_top = 6.0
+offset_right = 540.0
+offset_bottom = 148.0
+theme_override_constants/separation = 6
 alignment = 1
+
+[node name="Leave" type="Button" parent="UI"]
+unique_name_in_owner = true
+offset_left = 548.0
+offset_top = 104.0
+offset_right = 632.0
+offset_bottom = 136.0
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"KeycapButton"
+text = "next day"
+
+[node name="Hint" type="Label" parent="UI"]
+unique_name_in_owner = true
+z_index = 10
+offset_left = 120.0
+offset_top = 150.0
+offset_right = 520.0
+offset_bottom = 180.0
+theme_override_colors/font_outline_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "press the key it goes on"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KeyTooltip" parent="UI" instance=ExtResource("5_tooltip")]
+unique_name_in_owner = true

@@ -4,8 +4,10 @@
 
 [resource]
 script = ExtResource("1")
+pattern = "---"
+caption = "3 letters"
+multiplier = 4.0
+rarity = 1
 display_name = "Short Stack"
 description = "%s if the word is exactly 3 letters"
 color = Color(1, 0.45, 0.6, 1)
-multiplier = 4.0
-rarity = 1

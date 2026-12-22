@@ -3,8 +3,9 @@ extends Node
 ## without the keyboard being drawn first. The Keyboard node only displays this.
 
 ## Key rows, top to bottom. Each char's unicode value is its Godot keycode.
-const ROWS: Array[String] = ["1234567890-=", "QWERTYUIOP[]", "ASDFGHJKL;'", "ZXCVBNM,./ "]
+const ROWS: Array[String] = ["1234567890-=", "QWERTYUIOP[]", "ASDFGHJKL;'", "ZXCVBNM,./"]
 
+var letters: Dictionary[String, KeyData] = {} ## A-Z by name, for effects that reach other keys
 var _keys: Dictionary[Key, KeyData] = {}
 
 
@@ -14,23 +15,22 @@ func _ready() -> void:
 func get_key(keycode: Key) -> KeyData:
 	return _keys[keycode]
 
-## A-Z; the upgrade offer filters these with Upgrade.can_apply.
-func letter_keys() -> Array[KeyData]:
-	var result: Array[KeyData] = []
-	for key in _keys.values():
-		if key.is_letter():
-			result.append(key)
-	return result
+## The key for a letter name ("A").
+func get_letter(letter: String) -> KeyData:
+	return letters[letter]
 
-## Each key's value, upgrade and material, for GameState's run save.
+## A-Z.
+func letter_keys() -> Array[KeyData]:
+	return letters.values()
+
+## Each key's value and upgrade, for GameState's run save.
 func to_save() -> Dictionary:
 	var saved := {}
-	for code in _keys:
+	for code in _keys: # the finish isn't saved: it follows from the value
 		var key := _keys[code]
 		saved[code] = {
 			"value": key.value,
 			"upgrade": key.upgrade.def_path if key.upgrade else "",
-			"material": key.material.resource_path if key.material else "",
 		}
 	return saved
 
@@ -45,13 +45,14 @@ func load_save(saved: Dictionary) -> void:
 		key.value = data.value
 		if data.upgrade != "":
 			(load(data.upgrade) as Upgrade).apply(key)
-		if data.material != "":
-			key.material = load(data.material)
 
 ## Fresh keys with no upgrades. Called by GameState.reset_game().
 func reset() -> void:
 	_keys.clear()
+	letters.clear()
 	for row in ROWS:
 		for i in row.length():
 			var code := row.unicode_at(i) as Key
 			_keys[code] = KeyData.new(code)
+			if _keys[code].is_letter():
+				letters[_keys[code].get_key()] = _keys[code]

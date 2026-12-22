@@ -6,6 +6,7 @@ const MUSIC := preload("res://assets/sounds/music/defeat_full.wav") # loop_begin
 const BUTTON_TEXT := "Try Again"
 
 @onready var title: RichTextLabel = %Title
+@onready var best_word: Label = %BestWord
 @onready var button: Button = %TryAgainButton
 @onready var button_label: RichTextLabel = %ButtonLabel
 @onready var button_scale: Vector2 = button.scale # the scene squashes it slightly
@@ -20,6 +21,8 @@ func _ready() -> void:
 
 # --- [ SETUP ] ---
 func _build() -> void:
+	if GameState.run.best_word:
+		best_word.text = "%s  %s" % [GameState.run.best_word, TextHelper.format_score(GameState.run.best_points)]
 	button_label.text = BUTTON_TEXT
 	button.pressed.connect(_on_button_pressed)
 	button.mouse_entered.connect(func(): button_label.text = "[shake rate=20 level=10]%s[/shake]" % BUTTON_TEXT)

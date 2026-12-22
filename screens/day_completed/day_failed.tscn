@@ -95,3 +95,13 @@ bbcode_enabled = true
 text = "Try Again"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="BestWord" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 120.0
+offset_top = 270.0
+offset_right = 520.0
+offset_bottom = 310.0
+theme_type_variation = &"PopNumber"
+horizontal_alignment = 1
+vertical_alignment = 1

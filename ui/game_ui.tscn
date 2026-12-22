@@ -4,6 +4,10 @@
 [ext_resource type="Script" uid="uid://ewk8twdy8y2b" path="res://ui/game_ui.gd" id="3_gameui"]
 [ext_resource type="Shader" uid="uid://5sau5hotdnr5" path="res://shaders/score_bar.gdshader" id="4_pylni"]
 [ext_resource type="PackedScene" uid="uid://c8ybr80tmtjyr" path="res://keyboard/keycaps/keycap_tooltip.tscn" id="5_tooltip"]
+[ext_resource type="Script" path="res://ui/word_cards.gd" id="6_cards"]
+[ext_resource type="Script" path="res://ui/week_tracker.gd" id="7_week"]
+[ext_resource type="Script" path="res://ui/pattern_icon.gd" id="8_pattern"]
+[ext_resource type="AudioStream" path="res://assets/sounds/sfx/word_slam.wav" id="9_slam"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7hrjk"]
 shader = ExtResource("4_pylni")
@@ -19,137 +23,179 @@ bg_color = Color(0.24705882, 0.24705882, 0.24705882, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dewlx"]
 bg_color = Color(0.23137255, 0.69803923, 0.46666667, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ghost"]
+bg_color = Color(0.45, 0.85, 0.6, 0.45)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bar"]
+
 [node name="UI" type="CanvasLayer" unique_id=625124063]
 script = ExtResource("3_gameui")
 
-[node name="WordList" type="MarginContainer" parent="." unique_id=841636837]
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -141.0
-offset_top = -57.0
-offset_bottom = 97.0
-grow_horizontal = 0
-grow_vertical = 2
-theme_override_constants/margin_left = 11
-theme_override_constants/margin_top = 11
-theme_override_constants/margin_right = 11
-theme_override_constants/margin_bottom = 11
-
-[node name="VBoxContainer" type="VBoxContainer" parent="WordList" unique_id=1668663338]
-layout_mode = 2
-theme_override_constants/separation = 6
-
-[node name="WordsRemainingLabel" type="Label" parent="WordList/VBoxContainer" unique_id=1547745053]
+[node name="DayCounterLabel" type="RichTextLabel" parent="."]
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.93500715, 0.90466106, 0.27363628, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7294118)
-theme_override_constants/shadow_offset_x = 1
-theme_override_constants/shadow_offset_y = 1
-text = "words remaining"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="SubmittedWords" type="VBoxContainer" parent="WordList/VBoxContainer" unique_id=633324545]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 111)
-layout_mode = 2
-
-[node name="DayCounter" type="MarginContainer" parent="." unique_id=1859911867]
-offset_right = 83.0
-offset_bottom = 44.0
-theme_override_constants/margin_left = 6
-theme_override_constants/margin_top = 6
-theme_override_constants/margin_right = 6
-theme_override_constants/margin_bottom = 6
-
-[node name="DayCounterLabel" type="RichTextLabel" parent="DayCounter" unique_id=221404889]
-unique_name_in_owner = true
-clip_contents = false
-layout_mode = 2
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_outline_size = 1
-theme_override_constants/shadow_offset_x = 1
-theme_override_constants/shadow_offset_y = 1
-theme_override_font_sizes/normal_font_size = 17
-bbcode_enabled = true
-text = "[wave]WEEK 1
-Monday[/wave]"
-fit_content = true
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="WordDisplay" type="HBoxContainer" parent="." unique_id=769853451]
-unique_name_in_owner = true
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -74.0
-offset_top = -104.0
-offset_right = 74.0
+offset_left = 12.0
+offset_top = 6.0
+offset_right = 130.0
 offset_bottom = 28.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 0
+mouse_filter = 2
+theme_type_variation = &"HudNumber"
+clip_contents = false
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+text = "Monday"
+
+[node name="WeekTracker" type="Control" parent="."]
+unique_name_in_owner = true
+offset_left = 14.0
+offset_top = 34.0
+offset_right = 86.0
+offset_bottom = 70.0
+mouse_filter = 2
+script = ExtResource("7_week")
+
+[node name="MoneyLabel" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 12.0
+offset_top = 74.0
+offset_right = 80.0
+offset_bottom = 98.0
+mouse_filter = 2
+theme_type_variation = &"PopNumber"
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+text = "$0"
+
+[node name="BossLabel" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 12.0
+offset_top = 100.0
+offset_right = 150.0
+offset_bottom = 120.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.35, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+
+[node name="WordCards" type="Control" parent="."]
+unique_name_in_owner = true
+offset_left = 516.0
+offset_top = 10.0
+offset_right = 628.0
+offset_bottom = 130.0
+mouse_filter = 2
+script = ExtResource("6_cards")
+
+[node name="Score" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+offset_left = 181.0
+offset_top = 4.0
+offset_right = 320.0
+offset_bottom = 24.0
+mouse_filter = 2
+theme_type_variation = &"HudNumber"
+clip_contents = false
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+text = "0"
+
+[node name="RequiredScore" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+offset_left = 320.0
+offset_top = 4.0
+offset_right = 459.0
+offset_bottom = 24.0
+mouse_filter = 2
+theme_type_variation = &"HudNumber"
+clip_contents = false
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+text = "40"
+horizontal_alignment = 2
+
+[node name="GhostBar" type="ProgressBar" parent="."]
+unique_name_in_owner = true
+offset_left = 181.0
+offset_top = 28.0
+offset_right = 459.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_nxvpl")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ghost")
+step = 0.0
+show_percentage = false
+
+[node name="Bar" type="ProgressBar" parent="."]
+unique_name_in_owner = true
+offset_left = 181.0
+offset_top = 28.0
+offset_right = 459.0
+offset_bottom = 40.0
+mouse_filter = 2
+material = SubResource("ShaderMaterial_7hrjk")
+theme_override_styles/background = SubResource("StyleBoxEmpty_bar")
+theme_override_styles/fill = SubResource("StyleBoxFlat_dewlx")
+step = 0.0
+show_percentage = false
+
+[node name="Total" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 120.0
+offset_top = 44.0
+offset_right = 520.0
+offset_bottom = 78.0
+mouse_filter = 2
+theme_type_variation = &"PopNumber"
+theme_override_font_sizes/font_size = 32
+text = "120"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WordDisplay" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+offset_left = 120.0
+offset_top = 80.0
+offset_right = 520.0
+offset_bottom = 122.0
+mouse_filter = 2
+theme_override_constants/separation = 1
 alignment = 1
 script = ExtResource("2_xjfbv")
 
-[node name="ScoreBar" type="MarginContainer" parent="." unique_id=746122428]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -139.0
-offset_right = 139.0
-offset_bottom = 28.0
-grow_horizontal = 2
-theme_override_constants/margin_left = 6
-theme_override_constants/margin_top = 6
-theme_override_constants/margin_right = 6
-theme_override_constants/margin_bottom = 6
-
-[node name="VBoxContainer" type="VBoxContainer" parent="ScoreBar" unique_id=1492216104]
-custom_minimum_size = Vector2(278, 0)
-layout_mode = 2
-alignment = 1
-
-[node name="ScoreRow" type="HBoxContainer" parent="ScoreBar/VBoxContainer" unique_id=947194644]
-layout_mode = 2
-
-[node name="Score" type="RichTextLabel" parent="ScoreBar/VBoxContainer/ScoreRow" unique_id=642050859]
-theme_type_variation = &"HudNumber"
+[node name="Hint" type="Label" parent="."]
 unique_name_in_owner = true
-clip_contents = false
-layout_mode = 2
-size_flags_horizontal = 3
-bbcode_enabled = true
-text = "Score: "
-fit_content = true
-scroll_active = false
+offset_left = 120.0
+offset_top = 92.0
+offset_right = 520.0
+offset_bottom = 120.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 20
+text = "type any word"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="RequiredScore" type="RichTextLabel" parent="ScoreBar/VBoxContainer/ScoreRow" unique_id=2011543553]
-theme_type_variation = &"HudNumber"
+[node name="LengthGuide" type="Control" parent="."]
 unique_name_in_owner = true
-clip_contents = false
-layout_mode = 2
-size_flags_horizontal = 3
-bbcode_enabled = true
-text = "Needs:"
-fit_content = true
-scroll_active = false
-horizontal_alignment = 2
+offset_left = 220.0
+offset_top = 128.0
+offset_right = 420.0
+offset_bottom = 143.0
+mouse_filter = 2
+script = ExtResource("8_pattern")
+pixel = 3.0
 
-[node name="Bar" type="ProgressBar" parent="ScoreBar/VBoxContainer" unique_id=2041512487]
+[node name="KeyTooltip" parent="." instance=ExtResource("5_tooltip")]
 unique_name_in_owner = true
-material = SubResource("ShaderMaterial_7hrjk")
-layout_mode = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_nxvpl")
-theme_override_styles/fill = SubResource("StyleBoxFlat_dewlx")
 
-[node name="KeyTooltip" parent="." unique_id=1980034723 instance=ExtResource("5_tooltip")]
+[node name="SlamSFX" type="AudioStreamPlayer" parent="."]
 unique_name_in_owner = true
-visible = false
+stream = ExtResource("9_slam")
+volume_db = -4.0
+bus = &"SFX"

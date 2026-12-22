@@ -1,33 +1,61 @@
 class_name Upgrade extends Resource
-## Base for every key upgrade. Subclasses override on_played(); stats live in the .tres files in defs/.
+## Base for every key upgrade. Subclasses override the hooks they need; stats live in the .tres files in defs/.
 
 enum Rarity { COMMON, UNCOMMON, RARE, LEGENDARY }
-const RARITY_WEIGHTS := { Rarity.COMMON: 10.0, Rarity.UNCOMMON: 5.0, Rarity.RARE: 2.0, Rarity.LEGENDARY: 1.0 }
+const RARITY_WEIGHTS: Dictionary[Rarity, float] = {
+	Rarity.COMMON: 10.0, Rarity.UNCOMMON: 6.0, Rarity.RARE: 4.0, Rarity.LEGENDARY: 2.0 }
+const RARITY_PRICES: Dictionary[Rarity, int] = {
+	Rarity.COMMON: 3, Rarity.UNCOMMON: 4, Rarity.RARE: 6, Rarity.LEGENDARY: 8 }
 
 @export var display_name: String
-@export_multiline var description: String		# use %s where the multiplier goes
+@export var pattern: String ## the picture of when it works, drawn on the keycap (see PatternIcon)
+@export var caption: String ## the same thing in four words or fewer, for cards
+@export_multiline var description: String ## the full sentence, only in tooltips. %s = the multiplier
 @export var color: Color = Color.WHITE
 @export var multiplier: float = 1.0
-@export var rarity: Rarity = Rarity.COMMON		# drives offer odds via RARITY_WEIGHTS
+@export var rarity: Rarity = Rarity.COMMON ## drives offer odds and the week it first shows up
 
 ## The .tres a key's copy came from, so a saved run can rebuild it
 var def_path: String
 
+
+# --- [ TEXT ] ---
 func get_weight() -> float:
 	return RARITY_WEIGHTS[rarity]
 
-func get_rarity_text() -> String:
-	return "[color=%s]%s" % [Palette.RARITY[rarity].to_html(), Rarity.keys()[rarity]]
+func get_price() -> int:
+	return RARITY_PRICES[rarity]
 
 func get_description() -> String:
-	return description % TextHelper.mult_string(multiplier)
-	
+	return description % TextHelper.mult_string(multiplier) if description.contains("%s") else description
+
+## The big number on a card ("x3"). Empty for upgrades whose picture says it all.
+func get_amount() -> String:
+	return "x" + TextHelper.format_number(multiplier) if multiplier != 1.0 else ""
+
+
+# --- [ HOOKS ] ---
+## Extra times this key scores its value each time it's typed.
+func extra_fires(_key: KeyData, _ctx: RunContext) -> int:
+	return 0
+
+## Other letters that score along with this key.
+func also_fires(_key: KeyData) -> Array[String]:
+	return []
+
+## Runs once per word that uses the key, after every value is added. Change ctx.points here.
 func on_played(_key: KeyData, _ctx: RunContext) -> void:
-	pass # Overridden
+	pass
 
-func can_apply(key: KeyData) -> bool: # multipliers need the key's empty slot
-	return key.upgrade == null
+## Runs once per word that uses the key, only when it's really submitted. The place for money and growth.
+func on_word_played(_key: KeyData, _ctx: RunContext) -> void:
+	pass
 
+## True if the key is lit for every word.
+func always_lit() -> bool:
+	return false
+
+## Put this on `key`, replacing whatever upgrade it carried.
 func apply(key: KeyData) -> void:
 	var copy: Upgrade = duplicate() # own copy: the .tres is shared, and an upgrade may keep per-key state later
 	copy.def_path = resource_path

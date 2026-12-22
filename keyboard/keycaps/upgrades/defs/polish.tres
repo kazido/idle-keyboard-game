@@ -4,6 +4,10 @@
 
 [resource]
 script = ExtResource("1")
+pattern = "+"
+caption = "to this key"
+amount = 3
+rarity = 0
 display_name = "Polish"
 description = "%s to this key"
 color = Color(0.231, 0.51, 0.965, 1)

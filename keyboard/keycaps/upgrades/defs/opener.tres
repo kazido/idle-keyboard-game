@@ -4,8 +4,10 @@
 
 [resource]
 script = ExtResource("1")
+pattern = "Iiiii"
+caption = "first word"
+multiplier = 3.0
+rarity = 1
 display_name = "Opener"
 description = "%s if this is the first word of the day"
 color = Color(0.55, 0.9, 1, 1)
-multiplier = 5.0
-rarity = 2

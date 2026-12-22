@@ -8,6 +8,7 @@ var keys: Array[KeyData] = []
 var points: float = 0.0
 var events: Array[ScoreEvent] = []
 var trinkets: Array[Trinket] = [] ## in desk order; their on_score hooks run during scoring
+var board: Dictionary[String, KeyData] = {} ## every letter's key, for effects that reach other keys
 var run: RunState = RunState.new() ## the live run: read it while scoring, change it only in effect hooks
 
 
@@ -15,18 +16,25 @@ func _init(p_word: String = "") -> void:
 	word = p_word
 
 
+# --- [ BOARD ] ---
+func is_lit(letter: String) -> bool:
+	return letter in run.lit
+
+func is_jammed(letter: String) -> bool:
+	return letter in run.jammed
+
+func is_first_word() -> bool:
+	return run.words_used_today.is_empty()
+
+func is_last_word() -> bool:
+	return run.words_remaining == 1
+
+
 # --- [ EVENTS ] ---
+func record(type: ScoreEvent.Type, key: String, index: int, amount: float) -> void:
+	events.append(ScoreEvent.new(type, key, index, amount, points))
+
 ## How many events of `type` happened, optionally only on `key`.
 func count(type: ScoreEvent.Type, key: String = "") -> int:
 	return events.filter(func(e: ScoreEvent) -> bool:
 		return e.type == type and (key == "" or e.key == key)).size()
-
-## How much each key's upgrade multiplied the points (1.0 if it didn't fire), in word order, for the pop animation.
-func key_mults() -> Array[float]:
-	var mults: Array[float] = []
-	mults.resize(keys.size())
-	mults.fill(1.0)
-	for e in events:
-		if e.type == ScoreEvent.Type.UPGRADE_FIRED:
-			mults[e.index] *= e.amount
-	return mults

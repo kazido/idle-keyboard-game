@@ -1,12 +1,12 @@
 extends CanvasLayer
-## Day completed: slams down one row per word used today, then Next Day goes to the upgrade picker.
+## Day completed: slams down one row per word used today and the pay, then moves on to the offers.
 ## Screen shape (same in every screen): _ready() = music, _build(), await _intro(), focus.
 
 const SCORE_ROW_SCENE := preload("res://screens/day_completed/score_row.tscn")
 const MUSIC := preload("res://assets/sounds/music/day_completed_short.wav")
 const BUTTON_TEXT := "next day lol"
 ## How many score rows show before the list scrolls. Rows scroll up under the rule.
-const VISIBLE_ROWS := 5
+const VISIBLE_ROWS := 6
 ## Background vignette brightness: a faint tinted glow in the middle, near black at the corners.
 const BG_CENTER_BRIGHTNESS := 0.1
 const BG_EDGE_BRIGHTNESS := 0.03
@@ -35,6 +35,7 @@ func _ready() -> void:
 	await _intro()
 	await get_tree().create_timer(0.5).timeout
 	await _slam_rows()
+	await _slam_pay()
 	await _intro_button()
 	button.grab_focus() # Enter / Space press it
 
@@ -74,18 +75,28 @@ func _slam_rows() -> void:
 	for word: String in words:
 		var points: float = GameState.run.words_used_today[word]
 		total += points
-		score_number.text = str(int(total))
-		var row: ScoreRow = _add_row(word, points)
+		score_number.text = TextHelper.format_score(total)
+		var row: ScoreRow = _add_row(word, TextHelper.format_score(points))
 
 		await get_tree().process_frame # the row needs a frame to get its size
 		if not is_inside_tree(): return # the scene changed and this screen was freed
 		score_scroll.scroll_vertical = int(score_scroll.get_v_scroll_bar().max_value) # keep the newest row in view
-		_slam(row, clampf(log(maxf(points, 1.0)) / log(200.0), 0.0, 1.0))
+		_slam(row, clampf(points / GameState.run.required_score, 0.0, 1.0))
 
 		await get_tree().create_timer(0.3, false).timeout
 		if not is_inside_tree(): return
 
-func _add_row(word: String, points: float) -> ScoreRow:
+## The pay lands last, as one more row.
+func _slam_pay() -> void:
+	var row := _add_row("payday", "+$%d" % GameState.pay_day())
+	row.modulate = Palette.MONEY
+	await get_tree().process_frame
+	if not is_inside_tree(): return
+	score_scroll.scroll_vertical = int(score_scroll.get_v_scroll_bar().max_value)
+	_slam(row, 0.5)
+	await get_tree().create_timer(0.3, false).timeout
+
+func _add_row(word: String, points: String) -> ScoreRow:
 	var row: ScoreRow = SCORE_ROW_SCENE.instantiate()
 	row.setup(word, points)
 	row.modulate = _row_color

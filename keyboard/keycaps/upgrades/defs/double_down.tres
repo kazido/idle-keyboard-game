@@ -4,8 +4,11 @@
 
 [resource]
 script = ExtResource("1_pdxwh")
+pattern = "2"
+caption = "two of them"
+multiplier = 3.0
+rarity = 0
 display_name = "Double Down"
 description = "%s if this letter appears exactly 2 times"
 color = Color(0.3019608, 0.6392157, 1, 1)
-multiplier = 2.0
 metadata/_custom_type_script = "uid://bovhersryswj2"

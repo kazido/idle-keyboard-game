@@ -4,8 +4,10 @@
 
 [resource]
 script = ExtResource("1_cq1e2")
-amount = 10
+pattern = "+"
+caption = "to this key"
+amount = 15
+rarity = 3
 display_name = "Overhaul"
 description = "Overhaul! %s to this key."
-rarity = 2
 metadata/_custom_type_script = "uid://dgmyap86lrviw"

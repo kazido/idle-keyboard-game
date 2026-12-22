@@ -12,9 +12,9 @@
 [ext_resource type="Texture2D" uid="uid://bh1uvgibip0pj" path="res://assets/sprites/keyboard/tab.png" id="12_ro5s2"]
 [ext_resource type="Texture2D" uid="uid://cnl7nx2qolmcd" path="res://assets/sprites/keyboard/capslock.png" id="13_2vogj"]
 [ext_resource type="Texture2D" uid="uid://b2ht52rabi5l3" path="res://assets/sprites/keyboard/left_shift.png" id="14_aqdcs"]
+[ext_resource type="Script" path="res://ui/pattern_icon.gd" id="15_pattern"]
 
 [node name="Keyboard" type="Sprite2D" unique_id=168125092]
-rotation = 0.002788046
 texture = ExtResource("1_kl5wb")
 script = ExtResource("2_5d8bc")
 
@@ -22,7 +22,6 @@ script = ExtResource("2_5d8bc")
 unique_name_in_owner = true
 
 [node name="SpecialKeys" type="Node2D" parent="." unique_id=942000700]
-visible = false
 position = Vector2(7, 0)
 
 [node name="Escape" type="Node2D" parent="SpecialKeys" unique_id=234021412]
@@ -33,27 +32,6 @@ modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
 z_index = 1
 texture = ExtResource("5_2m0rp")
 
-[node name="Label" type="Label" parent="SpecialKeys/Escape" unique_id=862973187]
-theme_type_variation = &"KeyLabel"
-visible = false
-z_index = 2
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -22.0
-offset_top = -14.0
-offset_right = 18.0
-offset_bottom = 9.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset = Vector2(20, 14)
-size_flags_horizontal = 4
-text = "Esc"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="Spacebar" type="Node2D" parent="SpecialKeys" unique_id=36646076]
 position = Vector2(-16, 34.5)
 
@@ -62,54 +40,15 @@ modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
 z_index = 1
 texture = ExtResource("6_ht2xl")
 
-[node name="Label" type="Label" parent="SpecialKeys/Spacebar" unique_id=1182425349]
-theme_type_variation = &"KeyLabel"
-z_index = 2
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -22.0
-offset_top = -14.0
-offset_right = 18.0
-offset_bottom = 9.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset = Vector2(20, 14)
-size_flags_horizontal = 4
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="Backspace" type="Node2D" parent="SpecialKeys" unique_id=1953676985]
 position = Vector2(110.5, -37.5)
 
-[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Backspace" unique_id=780820739]
-modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
+[node name="BackspaceSprite" type="Sprite2D" parent="SpecialKeys/Backspace" unique_id=780820739]
+unique_name_in_owner = true
+modulate = Color(0.4, 0.4, 0.4, 1)
 z_index = 1
 position = Vector2(0.5, 0)
 texture = ExtResource("7_fr4pr")
-
-[node name="Label" type="Label" parent="SpecialKeys/Backspace" unique_id=1434395226]
-theme_type_variation = &"KeyLabel"
-z_index = 2
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -14.0
-offset_right = 20.0
-offset_bottom = 9.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.5, 0.5)
-pivot_offset = Vector2(20, 14)
-size_flags_horizontal = 4
-text = "Backspace"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Backslash" type="Node2D" parent="SpecialKeys" unique_id=263774815]
 position = Vector2(113.5, -19.5)
@@ -120,55 +59,15 @@ z_index = 1
 position = Vector2(0.5, 0)
 texture = ExtResource("8_se276")
 
-[node name="Label" type="Label" parent="SpecialKeys/Backslash" unique_id=1489062052]
-theme_type_variation = &"KeyLabel"
-visible = false
-z_index = 2
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -22.0
-offset_top = -14.0
-offset_right = 18.0
-offset_bottom = 9.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset = Vector2(20, 14)
-size_flags_horizontal = 4
-text = "\\"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="Enter" type="Node2D" parent="SpecialKeys" unique_id=724488028]
 position = Vector2(109, -1.5)
 
-[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Enter" unique_id=465498788]
-modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
+[node name="EnterSprite" type="Sprite2D" parent="SpecialKeys/Enter" unique_id=465498788]
+unique_name_in_owner = true
+modulate = Color(0.4, 0.4, 0.4, 1)
 z_index = 1
 position = Vector2(0.5, 0)
 texture = ExtResource("9_0s4c5")
-
-[node name="Label" type="Label" parent="SpecialKeys/Enter" unique_id=35058827]
-theme_type_variation = &"KeyLabel"
-z_index = 2
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -22.0
-offset_top = -14.0
-offset_right = 18.0
-offset_bottom = 9.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.6, 0.6)
-pivot_offset = Vector2(20, 14)
-size_flags_horizontal = 4
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Right Shift" type="Node2D" parent="SpecialKeys" unique_id=653182228]
 position = Vector2(103.5, 16.5)
@@ -179,28 +78,6 @@ z_index = 1
 position = Vector2(0.5, 0)
 texture = ExtResource("10_g4ad4")
 
-[node name="Label" type="Label" parent="SpecialKeys/Right Shift" unique_id=22425209]
-theme_type_variation = &"KeyLabel"
-visible = false
-z_index = 2
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -22.0
-offset_top = -14.0
-offset_right = 18.0
-offset_bottom = 9.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.6, 0.6)
-pivot_offset = Vector2(20, 14)
-size_flags_horizontal = 4
-text = "Shift"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="Right Alt" type="Node2D" parent="SpecialKeys" unique_id=1748210220]
 position = Vector2(56.5, 34.5)
 
@@ -208,26 +85,6 @@ position = Vector2(56.5, 34.5)
 modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
 z_index = 1
 texture = ExtResource("11_y84nr")
-
-[node name="Label" type="Label" parent="SpecialKeys/Right Alt" unique_id=765921739]
-theme_type_variation = &"KeyLabel"
-z_index = 2
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -22.0
-offset_top = -14.0
-offset_right = 18.0
-offset_bottom = 9.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.6, 0.6)
-pivot_offset = Vector2(20, 14)
-size_flags_horizontal = 4
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Fn" type="Node2D" parent="SpecialKeys" unique_id=1752711164]
 position = Vector2(76.5, 34.5)
@@ -237,26 +94,6 @@ modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
 z_index = 1
 texture = ExtResource("11_y84nr")
 
-[node name="Label" type="Label" parent="SpecialKeys/Fn" unique_id=1947588920]
-theme_type_variation = &"KeyLabel"
-z_index = 2
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -22.0
-offset_top = -14.0
-offset_right = 18.0
-offset_bottom = 9.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.6, 0.6)
-pivot_offset = Vector2(20, 14)
-size_flags_horizontal = 4
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="Menu" type="Node2D" parent="SpecialKeys" unique_id=750738111]
 position = Vector2(96.5, 34.5)
 
@@ -264,26 +101,6 @@ position = Vector2(96.5, 34.5)
 modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
 z_index = 1
 texture = ExtResource("11_y84nr")
-
-[node name="Label" type="Label" parent="SpecialKeys/Menu" unique_id=1925608125]
-theme_type_variation = &"KeyLabel"
-z_index = 2
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -22.0
-offset_top = -14.0
-offset_right = 18.0
-offset_bottom = 9.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.6, 0.6)
-pivot_offset = Vector2(20, 14)
-size_flags_horizontal = 4
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Right Control" type="Node2D" parent="SpecialKeys" unique_id=515845436]
 position = Vector2(116.5, 34.5)
@@ -293,26 +110,6 @@ modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
 z_index = 1
 texture = ExtResource("11_y84nr")
 
-[node name="Label" type="Label" parent="SpecialKeys/Right Control" unique_id=209321418]
-theme_type_variation = &"KeyLabel"
-z_index = 2
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -22.0
-offset_top = -14.0
-offset_right = 18.0
-offset_bottom = 9.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.6, 0.6)
-pivot_offset = Vector2(20, 14)
-size_flags_horizontal = 4
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="Left Alt" type="Node2D" parent="SpecialKeys" unique_id=2015970540]
 position = Vector2(-88.5, 34.5)
 
@@ -320,26 +117,6 @@ position = Vector2(-88.5, 34.5)
 modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
 z_index = 1
 texture = ExtResource("11_y84nr")
-
-[node name="Label" type="Label" parent="SpecialKeys/Left Alt" unique_id=779860106]
-theme_type_variation = &"KeyLabel"
-z_index = 2
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -22.0
-offset_top = -14.0
-offset_right = 18.0
-offset_bottom = 9.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.6, 0.6)
-pivot_offset = Vector2(20, 14)
-size_flags_horizontal = 4
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Super" type="Node2D" parent="SpecialKeys" unique_id=1486373500]
 position = Vector2(-108.5, 34.5)
@@ -349,26 +126,6 @@ modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
 z_index = 1
 texture = ExtResource("11_y84nr")
 
-[node name="Label" type="Label" parent="SpecialKeys/Super" unique_id=1051091842]
-theme_type_variation = &"KeyLabel"
-z_index = 2
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -22.0
-offset_top = -14.0
-offset_right = 18.0
-offset_bottom = 9.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.6, 0.6)
-pivot_offset = Vector2(20, 14)
-size_flags_horizontal = 4
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="Left Control" type="Node2D" parent="SpecialKeys" unique_id=1038633509]
 position = Vector2(-128.5, 34.5)
 
@@ -377,54 +134,14 @@ modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
 z_index = 1
 texture = ExtResource("11_y84nr")
 
-[node name="Label" type="Label" parent="SpecialKeys/Left Control" unique_id=687697229]
-theme_type_variation = &"KeyLabel"
-z_index = 2
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -22.0
-offset_top = -14.0
-offset_right = 18.0
-offset_bottom = 9.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.6, 0.6)
-pivot_offset = Vector2(20, 14)
-size_flags_horizontal = 4
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="Tab" type="Node2D" parent="SpecialKeys" unique_id=690010287]
 position = Vector2(-126.5, -19.5)
 
-[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Tab" unique_id=1715374393]
-modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
+[node name="TabSprite" type="Sprite2D" parent="SpecialKeys/Tab" unique_id=1715374393]
+unique_name_in_owner = true
+modulate = Color(0.4, 0.4, 0.4, 1)
 z_index = 1
 texture = ExtResource("12_ro5s2")
-
-[node name="Label" type="Label" parent="SpecialKeys/Tab" unique_id=19337452]
-theme_type_variation = &"KeyLabel"
-visible = false
-z_index = 2
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -22.0
-offset_top = -14.0
-offset_right = 18.0
-offset_bottom = 9.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset = Vector2(20, 14)
-size_flags_horizontal = 4
-text = "Tab"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Capslock" type="Node2D" parent="SpecialKeys" unique_id=1029561820]
 position = Vector2(-122, -1.5)
@@ -434,25 +151,6 @@ modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
 z_index = 1
 texture = ExtResource("13_2vogj")
 
-[node name="Label" type="Label" parent="SpecialKeys/Capslock" unique_id=1005757501]
-theme_type_variation = &"KeyLabel"
-visible = false
-z_index = 2
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -12.0
-offset_top = -6.0
-offset_right = 5.0
-offset_bottom = 3.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.5, 0.5)
-size_flags_horizontal = 4
-text = "Caps"
-
 [node name="Left Shift" type="Node2D" parent="SpecialKeys" unique_id=940870187]
 position = Vector2(-118.5, 16.5)
 
@@ -461,22 +159,12 @@ modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
 z_index = 1
 texture = ExtResource("14_aqdcs")
 
-[node name="Label" type="Label" parent="SpecialKeys/Left Shift" unique_id=116712618]
-theme_type_variation = &"KeyLabel"
-visible = false
+[node name="ShufflePips" type="Control" parent="SpecialKeys/Tab"]
+unique_name_in_owner = true
 z_index = 2
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -15.0
-offset_top = -5.0
-offset_right = 2.0
-offset_bottom = 4.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 4
-text = "Shift"
-horizontal_alignment = 1
-vertical_alignment = 1
+offset_left = -10.0
+offset_top = -4.0
+offset_right = 9.0
+offset_bottom = 1.0
+script = ExtResource("15_pattern")
+color = Color(1, 0.72, 0.28, 1)

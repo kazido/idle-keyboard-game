@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b8eyttvfsmty1" path="res://keyboard/keycaps/keycap.gd" id="1_brbpy"]
 [ext_resource type="Texture2D" uid="uid://blibqpuljy7be" path="res://assets/sprites/keyboard/keycap.png" id="2_pejyj"]
 [ext_resource type="AudioStream" uid="uid://ch00lsgylgjqv" path="res://assets/sounds/sfx/type.wav" id="4_7e62j"]
+[ext_resource type="Script" path="res://ui/pattern_icon.gd" id="5_pattern"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_snxjy"]
 size = Vector2(15, 15)
@@ -13,12 +14,15 @@ colors = PackedColorArray(1, 1, 1, 0.84313726, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_fgoes"]
 gradient = SubResource("Gradient_bammy")
-width = 30
-height = 30
+width = 38
+height = 38
 use_hdr = true
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="Material_glow"]
+blend_mode = 1
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7e62j"]
 atlas = ExtResource("2_pejyj")
@@ -56,39 +60,64 @@ unique_name_in_owner = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HoverArea" unique_id=589759948]
 shape = SubResource("RectangleShape2D_snxjy")
 
-[node name="Backlight" type="PointLight2D" parent="." unique_id=723261866]
+[node name="Glow" type="Sprite2D" parent="."]
 unique_name_in_owner = true
-color = Color(0, 0, 0, 1)
-energy = 3.59
-range_z_max = 0
+modulate = Color(1, 1, 1, 0)
+z_index = 1
+material = SubResource("Material_glow")
 texture = SubResource("GradientTexture2D_fgoes")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=569916649]
+[node name="Body" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Body" unique_id=569916649]
 unique_name_in_owner = true
 z_index = 1
 sprite_frames = SubResource("SpriteFrames_pejyj")
 
-[node name="Label" type="Label" parent="." unique_id=862973187]
+[node name="Label" type="Label" parent="Body"]
 unique_name_in_owner = true
 z_index = 2
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.000002
-offset_top = -17.0
-offset_right = 4.999998
-offset_bottom = 28.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_left = -6.5
+offset_top = -9
+offset_right = 43.5
+offset_bottom = 31
 scale = Vector2(0.2, 0.2)
-pivot_offset = Vector2(20, 14)
-size_flags_horizontal = 4
 theme_type_variation = &"KeycapLegend"
 theme_override_font_sizes/font_size = 40
 text = "A"
-metadata/_edit_use_anchors_ = true
+horizontal_alignment = 0
+
+[node name="Value" type="Label" parent="Body"]
+unique_name_in_owner = true
+z_index = 2
+offset_left = -3.5
+offset_top = -8
+offset_right = 46.5
+offset_bottom = 32
+scale = Vector2(0.2, 0.2)
+theme_type_variation = &"KeycapLegend"
+theme_override_font_sizes/font_size = 30
+text = "A"
+horizontal_alignment = 2
+
+[node name="Pattern" type="Control" parent="Body"]
+unique_name_in_owner = true
+z_index = 2
+offset_left = -7.0
+offset_top = -2.0
+offset_right = 6.0
+offset_bottom = 3.0
+script = ExtResource("5_pattern")
+
+[node name="Ring" type="Line2D" parent="Body"]
+unique_name_in_owner = true
+visible = false
+z_index = 2
+points = PackedVector2Array(-8.5, -8.5, 8.5, -8.5, 8.5, 8.5, -8.5, 8.5)
+closed = true
+width = 1.0
+default_color = Color(2.2, 1.5, 0.45, 1)
 
 [node name="SFX" type="AudioStreamPlayer2D" parent="." unique_id=1341568583]
 unique_name_in_owner = true
