@@ -21,7 +21,7 @@ func _ready() -> void:
 
 # --- [ SETUP ] ---
 func _build() -> void:
-	best_word.text = "%s  %s" % [GameState.run.best_word, TextHelper.format_score(GameState.run.best_points)]
+	best_word.text = "best word: %s  %s" % [GameState.run.best_word, TextHelper.format_score(GameState.run.best_points)]
 	keep_going_button.pressed.connect(_leave.bind(false))
 	new_run_button.pressed.connect(_leave.bind(true))
 

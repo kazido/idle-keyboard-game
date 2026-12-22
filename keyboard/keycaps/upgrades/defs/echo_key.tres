@@ -6,7 +6,6 @@
 script = ExtResource("1")
 display_name = "Echo"
 pattern = "»"
-caption = "scores 3 times"
 description = "This key scores 3 times"
 color = Color(1, 0.55, 0.85, 1)
 rarity = 0

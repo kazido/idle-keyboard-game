@@ -5,7 +5,6 @@
 [resource]
 script = ExtResource("1")
 pattern = "+"
-caption = "to this key"
 amount = 8
 rarity = 2
 display_name = "Shine"

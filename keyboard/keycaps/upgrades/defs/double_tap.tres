@@ -5,7 +5,6 @@
 [resource]
 script = ExtResource("1")
 pattern = "-XX-"
-caption = "double letter"
 multiplier = 4.0
 rarity = 1
 display_name = "Double Tap"

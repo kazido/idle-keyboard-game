@@ -3,9 +3,8 @@ extends Trinket
 
 const ID := "domino"
 const NAME := "Domino"
-const PATTERN := "--X>X--"
 const AMOUNT := "x2"
-const CAPTION := "starts where last ended"
+const CAPTION := "if it starts where your last word ended"
 const ICON := preload("res://content/trinkets/icons/domino.png")
 const RARITY := Upgrade.Rarity.UNCOMMON
 

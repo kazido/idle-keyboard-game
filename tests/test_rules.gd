@@ -14,6 +14,7 @@ func _ready() -> void:
 	_test_upgrades()
 	_test_lights_and_jams()
 	_test_trinkets()
+	_test_placing()
 	_test_projection()
 	_test_bosses()
 	_test_run_flow()
@@ -82,13 +83,22 @@ func _test_trinkets() -> void:
 	GameState.run.lit.clear()
 	_check(_score("TEA") == 6, "Domino chains")
 	for trinket in Defs.trinkets:
-		for constant: String in ["NAME", "PATTERN", "AMOUNT", "CAPTION"]:
+		for constant: String in ["NAME", "AMOUNT", "CAPTION"]:
 			_check(trinket.info(constant) != "", "%s has no %s" % [trinket.get_id(), constant])
-		for glyph: String in trinket.info("PATTERN"):
-			_check(PatternIcon.GLYPHS.has(glyph), "%s uses the unknown glyph %s" % [trinket.get_id(), glyph])
 	for upgrade in Defs.upgrades:
 		for glyph in upgrade.pattern:
 			_check(PatternIcon.GLYPHS.has(glyph), "%s uses the unknown glyph %s" % [upgrade.display_name, glyph])
+
+func _test_placing() -> void:
+	_fresh({"E": "echo_key"})
+	var echo: Upgrade = load(UPGRADES % "echo_key")
+	var lantern: Upgrade = load(UPGRADES % "lantern")
+	var polish: Upgrade = load(UPGRADES % "polish")
+	var key := KeyboardModel.get_letter("E")
+	_check(not echo.can_apply(key), "the same upgrade can't go on a key twice")
+	_check(lantern.can_apply(key) and lantern.replaces(key), "a different upgrade replaces the old one")
+	_check(echo.can_apply(KeyboardModel.get_letter("A")) and not echo.replaces(KeyboardModel.get_letter("A")), "an empty key takes anything")
+	_check(polish.can_apply(key) and not polish.replaces(key), "value stacks and replaces nothing")
 
 func _test_projection() -> void:
 	_fresh({"E": "sprout"})

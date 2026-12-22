@@ -3,9 +3,8 @@ extends Trinket
 
 const ID := "cat"
 const NAME := "Office Cat"
-const PATTERN := "-X-"
 const AMOUNT := "+4"
-const CAPTION := "sits on a key"
+const CAPTION := "extra scores for the key it sits on"
 const ICON := preload("res://content/trinkets/icons/cat.png")
 const RARITY := Upgrade.Rarity.RARE
 

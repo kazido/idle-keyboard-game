@@ -7,7 +7,7 @@ const MUSIC := preload("res://assets/sounds/music/upgrade_selection_music.wav")
 func _ready() -> void:
 	super()
 	Music.play(MUSIC)
-	leave_button.text = "skip +$%d" % GameState.SKIP_PAY
+	leave_button.text = "skip for $%d" % GameState.SKIP_PAY
 	for upgrade in GameState.roll_upgrades(GameState.DAILY_KEYCAPS):
 		add_card().setup_upgrade(upgrade)
 	await reveal_cards()

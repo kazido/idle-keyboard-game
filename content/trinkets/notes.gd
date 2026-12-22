@@ -3,9 +3,8 @@ extends Trinket
 
 const ID := "notes"
 const NAME := "Post-it Pad"
-const PATTERN := "----"
 const AMOUNT := "x2"
-const CAPTION := "4 letters or fewer"
+const CAPTION := "for words of 4 letters or fewer"
 const ICON := preload("res://content/trinkets/icons/notes.png")
 const RARITY := Upgrade.Rarity.COMMON
 

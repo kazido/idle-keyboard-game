@@ -22,13 +22,16 @@ var _scoring := false # a word is being scored and its bar is filling: no submit
 var _day_over := false # no more typing today
 var _shown_score := 0.0 # what the score label says while it counts up
 
-@onready var day_label: RichTextLabel = %DayCounterLabel
+@onready var boss_note: TextureRect = %BossNote
+@onready var boss_rule: Label = %BossRule
 @onready var boss_label: Label = %BossLabel
 @onready var money_label: Label = %MoneyLabel
 @onready var word_cards: WordCards = %WordCards
 @onready var word_display: WordDisplay = %WordDisplay
 @onready var length_guide: PatternIcon = %LengthGuide
 @onready var total_label: Label = %Total
+@onready var projected_label: Label = %Projected
+@onready var key_help: Label = %KeyHelp
 @onready var hint_label: Label = %Hint
 @onready var score_label: RichTextLabel = %Score
 @onready var required_score_label: RichTextLabel = %RequiredScore
@@ -56,23 +59,28 @@ func _ready() -> void:
 # --- [ HUD ] ---
 func _build() -> void:
 	var run := GameState.run
-	day_label.text = "[wave]%s[/wave]" % GameState.day_to_string(run.day)
 	money_label.text = "$%d" % run.money
-	required_score_label.text = TextHelper.format_score(run.required_score)
-	score_label.text = "0"
+	required_score_label.text = "Need: " + TextHelper.format_score(run.required_score)
+	score_label.text = "Score: 0"
 	for progress: ProgressBar in [bar, ghost_bar]:
 		progress.max_value = run.required_score
 		progress.value = 0
 	word_cards.setup(run.words_remaining, run.words_used_today)
 	total_label.text = ""
-	boss_label.text = GameState.today_boss().info("NAME") if GameState.today_boss() else ""
+	var boss := GameState.today_boss()
+	boss_note.visible = boss != null
+	if boss:
+		boss_label.text = boss.info("NAME")
+		boss_rule.text = boss.info("RULE")
 	_refresh_board()
 	_show_typed()
 
 ## What changes before every word: the lights, the jams, and who sits where.
 func _refresh_board() -> void:
 	keyboard.show_run(GameState.run)
-	keyboard.show_shuffles(GameState.run.shuffles)
+	var shuffles := GameState.run.shuffles
+	keyboard.show_tab(shuffles > 0)
+	key_help.text = "Tab moves the lights (%d left)" % shuffles if shuffles > 0 else ""
 	shelf.show_run(GameState.run)
 
 ## The boss's name and rule slide in, wait, and leave. The name stays in the corner.
@@ -109,9 +117,8 @@ func _hint() -> String:
 	if run.week > 1 or not run.words_used_today.is_empty():
 		return ""
 	match run.day:
-		RunState.Day.MONDAY: return "type any word"
-		RunState.Day.TUESDAY: return "lit keys score twice"
-		RunState.Day.THURSDAY: return "Tab moves the lights"
+		RunState.Day.MONDAY: return "type a word, then press Enter"
+		RunState.Day.TUESDAY: return "glowing keys score twice"
 	return ""
 
 
@@ -147,9 +154,20 @@ func _show_typed() -> void:
 		var ctx := GameState.project(_typed)
 		points = ctx.points
 		word_display.show_marks(ctx)
+	projected_label.text = "scores " + TextHelper.format_score(points) if points > 0 else _why_not(check)
 	ghost_bar.value = minf(_shown_score + points, ghost_bar.max_value)
 	var wins := points > 0 and _shown_score + points >= GameState.run.required_score
 	required_score_label.modulate = Palette.SCORE_REACHED if wins else Color.WHITE
+
+## What's stopping the typed word. An unfinished word is only wrong once Enter is pressed.
+func _why_not(check: GameState.WordCheck, submitted := false) -> String:
+	if check == GameState.WordCheck.USED:
+		return "already used this week"
+	if not submitted:
+		return ""
+	if _typed.size() < GameState.min_length():
+		return "needs %d letters" % GameState.min_length()
+	return "not in the word list"
 
 ## Bosses that limit the length show the slots to fill.
 func _show_length_guide() -> void:
@@ -163,7 +181,10 @@ func _show_length_guide() -> void:
 # --- [ TURN ] ---
 func _submit() -> void:
 	var word := KeyData.spell(_typed)
-	if _day_over or _scoring or GameState.check_word(word) != GameState.WordCheck.VALID:
+	if _day_over or _scoring or word == "":
+		return
+	if GameState.check_word(word) != GameState.WordCheck.VALID:
+		projected_label.text = _why_not(GameState.check_word(word), true)
 		return
 	_scoring = true
 
@@ -247,7 +268,7 @@ func _fill_bar(points: float) -> void:
 
 func _count_score(value: float) -> void:
 	_shown_score = value
-	score_label.text = TextHelper.format_score(value)
+	score_label.text = "Score: " + TextHelper.format_score(value)
 	if value >= GameState.run.required_score:
 		score_label.modulate = Palette.SCORE_REACHED
 

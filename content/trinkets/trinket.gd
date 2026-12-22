@@ -11,9 +11,8 @@ class_name Trinket extends RefCounted
 # Each trinket script sets these constants (not declared here: a subclass can't redeclare a parent's constant).
 #   const ID := "mug"
 #   const NAME := "Coffee Mug"
-#   const PATTERN := "Iiiii"          # when it works, as a picture (see PatternIcon)
 #   const AMOUNT := "x2"              # what it does, as big as it gets
-#   const CAPTION := "first word"     # the same in four words or fewer
+#   const CAPTION := "for your first word of the day"  # finishes the sentence AMOUNT starts
 #   const ICON := preload("res://content/trinkets/icons/mug.png")
 #   const RARITY := Upgrade.Rarity.COMMON
 
@@ -50,9 +49,14 @@ func extra_lights() -> int:
 func seat(_run: RunState) -> String:
 	return ""
 
-## The big text on its card. Override if it changes during a run.
+## What it gives, the start of its sentence. Override if it changes during a run.
 func get_amount(_run: RunState) -> String:
 	return info("AMOUNT")
+
+
+## The whole effect in one short sentence, for its card and tooltip.
+func get_description(run: RunState) -> String:
+	return "[color=#%s][b]%s[/b][/color] %s" % [Palette.MULT.to_html(false), get_amount(run), info("CAPTION")]
 
 
 # --- [ STATE ] ---

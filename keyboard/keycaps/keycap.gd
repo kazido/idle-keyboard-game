@@ -1,5 +1,5 @@
 class_name Keycap extends Node2D
-## A drawn key: its legend, its value, its upgrade's picture, and whether it's lit or jammed.
+## A drawn key: a big letter and one small thing under it (its value, or its upgrade's picture), and whether it's lit or jammed.
 ## Keyboard sets `data` before adding it and calls press() when it's typed.
 
 signal hovered(keycap: Keycap)
@@ -9,7 +9,7 @@ const SOUND_DIR := "res://assets/sounds/sfx/keyboard_sounds/"
 # config.json names keys like the web does (KeyQ, Digit1, Comma); these are the symbol ones
 const CODE_NAMES := {",": "Comma", ".": "Period", "/": "Slash", ";": "Semicolon", "'": "Quote",
 	"[": "BracketLeft", "]": "BracketRight", "-": "Minus", "=": "Equal"}
-const PLAIN_TINT := Color(0.62, 0.62, 0.62) # keys that can't be typed sit back
+const VALUE_ALPHA := 0.7 # the letter leads, the points sit back
 const REST_VOLUME := 10.0
 
 static var _sound_defs: Dictionary = JSON.parse_string(
@@ -56,10 +56,10 @@ func _redraw() -> void:
 	sprite.material = data.material.shader_material if data.material and not _jammed else null
 	sprite.self_modulate = _body_color()
 	label.modulate = _legend_color()
-	value_label.visible = data.is_letter()
-	value_label.text = str(0 if _jammed else data.value)
-	value_label.modulate = _legend_color()
 	pattern.visible = data.upgrade != null and not _jammed
+	value_label.visible = not pattern.visible
+	value_label.text = str(0 if _jammed else data.value)
+	value_label.modulate = Color(_legend_color(), VALUE_ALPHA)
 	if data.upgrade:
 		pattern.pattern = data.upgrade.pattern
 	pattern.color = _legend_color()
@@ -68,12 +68,11 @@ func _redraw() -> void:
 
 func _body_color() -> Color:
 	if _jammed: return Palette.JAMMED
-	if not data.is_letter(): return PLAIN_TINT
-	return KeycapVisual.body_tint(data.upgrade)
+	return KeycapVisual.body_tint(data.upgrade, data.material)
 
 func _legend_color() -> Color:
-	if _jammed or not data.is_letter(): return Color(Palette.LEGEND, 0.35)
-	return KeycapVisual.legend_tint(data.upgrade, data.material)
+	if _jammed: return Color(Palette.LEGEND, 0.35)
+	return KeycapVisual.legend_tint(data.material)
 
 func _rest_glow() -> Color:
 	return Palette.LIT if _lit else Color(Palette.LIT, 0.0)

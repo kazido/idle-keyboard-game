@@ -5,7 +5,6 @@
 [resource]
 script = ExtResource("1")
 pattern = "Iiiii"
-caption = "first word"
 multiplier = 3.0
 rarity = 1
 display_name = "Opener"

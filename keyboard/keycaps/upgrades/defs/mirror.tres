@@ -5,7 +5,6 @@
 [resource]
 script = ExtResource("1")
 pattern = ">|<"
-caption = "palindrome"
 multiplier = 10.0
 rarity = 3
 display_name = "Mirror"

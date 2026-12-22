@@ -5,7 +5,6 @@
 [resource]
 script = ExtResource("1_5clnn")
 pattern = "iiiiI"
-caption = "last word"
 multiplier = 4.0
 rarity = 2
 display_name = "Final Stand"

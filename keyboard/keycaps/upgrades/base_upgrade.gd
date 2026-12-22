@@ -9,8 +9,7 @@ const RARITY_PRICES: Dictionary[Rarity, int] = {
 
 @export var display_name: String
 @export var pattern: String ## the picture of when it works, drawn on the keycap (see PatternIcon)
-@export var caption: String ## the same thing in four words or fewer, for cards
-@export_multiline var description: String ## the full sentence, only in tooltips. %s = the multiplier
+@export_multiline var description: String ## one short sentence for cards and tooltips. %s = the multiplier
 @export var color: Color = Color.WHITE
 @export var multiplier: float = 1.0
 @export var rarity: Rarity = Rarity.COMMON ## drives offer odds and the week it first shows up
@@ -54,6 +53,14 @@ func on_word_played(_key: KeyData, _ctx: RunContext) -> void:
 ## True if the key is lit for every word.
 func always_lit() -> bool:
 	return false
+
+## False if `key` already carries this same upgrade: putting it on again would waste it.
+func can_apply(key: KeyData) -> bool:
+	return key.upgrade == null or key.upgrade.def_path != resource_path
+
+## True if putting this on `key` throws away the upgrade that's there.
+func replaces(key: KeyData) -> bool:
+	return key.upgrade != null
 
 ## Put this on `key`, replacing whatever upgrade it carried.
 func apply(key: KeyData) -> void:

@@ -3,9 +3,8 @@ extends Trinket
 
 const ID := "ruler"
 const NAME := "Ruler"
-const PATTERN := "7+"
 const AMOUNT := "x1.5"
-const CAPTION := "7 letters or more"
+const CAPTION := "for words of 7 letters or more"
 const ICON := preload("res://content/trinkets/icons/ruler.png")
 const RARITY := Upgrade.Rarity.COMMON
 

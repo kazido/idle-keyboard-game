@@ -4,8 +4,13 @@ class_name TrinketView extends Node2D
 signal hovered(view: TrinketView)
 signal unhovered
 
+const HOME_SIZE := 2.0
+const SEAT_SIZE := 1.0 # small enough on a key to leave its letter readable
+
 var trinket: Trinket
 var home := Vector2.ZERO ## its spot on the desk
+
+var _size := HOME_SIZE
 
 @onready var sprite: Sprite2D = %Sprite
 @onready var hover_area: Area2D = %HoverArea
@@ -29,9 +34,9 @@ func fire(pitch: float) -> void:
 	sfx.pitch_scale = pitch
 	sfx.play()
 	var t := create_tween()
-	t.tween_property(sprite, "scale", Vector2(2.7, 3.0), 0.06)
+	t.tween_property(sprite, "scale", Vector2(1.35, 1.5) * _size, 0.06)
 	t.parallel().tween_property(sprite, "rotation", randf_range(-0.25, 0.25), 0.06)
-	t.tween_property(sprite, "scale", Vector2(2, 2), 0.3).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	t.tween_property(sprite, "scale", Vector2.ONE * _size, 0.3).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 	t.parallel().tween_property(sprite, "rotation", 0.0, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func drop_in() -> void:
@@ -40,9 +45,11 @@ func drop_in() -> void:
 
 ## Jump over to `at` (shelf space).
 func hop_to(at: Vector2) -> void:
+	_size = HOME_SIZE if at == home else SEAT_SIZE
 	if position.is_equal_approx(at):
 		return
 	var t := create_tween()
 	t.tween_property(self, "position", at, 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	t.parallel().tween_property(sprite, "position:y", -14.0, 0.12)
+	t.parallel().tween_property(sprite, "scale", Vector2.ONE * _size, 0.25)
 	t.tween_property(sprite, "position:y", 0.0, 0.1)

@@ -5,7 +5,6 @@
 [resource]
 script = ExtResource("1")
 pattern = "7+"
-caption = "7 letters or more"
 multiplier = 2.5
 rarity = 1
 display_name = "Long Haul"

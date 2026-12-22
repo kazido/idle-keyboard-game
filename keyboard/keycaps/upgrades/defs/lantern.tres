@@ -6,7 +6,6 @@
 script = ExtResource("1")
 display_name = "Lantern"
 pattern = "!"
-caption = "always lit"
 description = "This key is always lit"
 color = Color(1, 0.75, 0.35, 1)
 rarity = 0

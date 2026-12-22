@@ -5,7 +5,6 @@
 [resource]
 script = ExtResource("1_7omp6")
 pattern = "*"
-caption = "always"
 multiplier = 2.0
 rarity = 2
 display_name = "Times Two"

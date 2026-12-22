@@ -9,6 +9,9 @@
 [ext_resource type="Script" path="res://ui/pattern_icon.gd" id="8_pattern"]
 [ext_resource type="AudioStream" path="res://assets/sounds/sfx/word_slam.wav" id="9_slam"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/desk/coins.png" id="10_coins"]
+[ext_resource type="Texture2D" path="res://assets/sprites/desk/sticky_note.png" id="11_note"]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7hrjk"]
 shader = ExtResource("4_pylni")
 shader_parameter/color_a = Color(0.1, 0.85, 0.55, 1)
@@ -19,6 +22,15 @@ shader_parameter/shine_speed = 0.6
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nxvpl"]
 bg_color = Color(0.24705882, 0.24705882, 0.24705882, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.13, 0.1, 0.09, 1)
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dewlx"]
 bg_color = Color(0.23137255, 0.69803923, 0.46666667, 1)
@@ -31,59 +43,72 @@ bg_color = Color(0.45, 0.85, 0.6, 0.45)
 [node name="UI" type="CanvasLayer" unique_id=625124063]
 script = ExtResource("3_gameui")
 
-[node name="DayCounterLabel" type="RichTextLabel" parent="."]
-unique_name_in_owner = true
-offset_left = 12.0
-offset_top = 6.0
-offset_right = 130.0
-offset_bottom = 28.0
-mouse_filter = 2
-theme_type_variation = &"HudNumber"
-clip_contents = false
-bbcode_enabled = true
-fit_content = true
-scroll_active = false
-autowrap_mode = 0
-text = "Monday"
-
 [node name="WeekTracker" type="Control" parent="."]
 unique_name_in_owner = true
-offset_left = 14.0
-offset_top = 34.0
-offset_right = 86.0
-offset_bottom = 70.0
+offset_left = 10.0
+offset_top = 8.0
+offset_right = 112.0
+offset_bottom = 90.0
 mouse_filter = 2
 script = ExtResource("7_week")
 
+[node name="Coins" type="Sprite2D" parent="."]
+position = Vector2(136, 24)
+scale = Vector2(2, 2)
+texture = ExtResource("10_coins")
+
 [node name="MoneyLabel" type="Label" parent="."]
 unique_name_in_owner = true
-offset_left = 12.0
-offset_top = 74.0
-offset_right = 80.0
-offset_bottom = 98.0
+offset_left = 116.0
+offset_top = 38.0
+offset_right = 156.0
+offset_bottom = 62.0
 mouse_filter = 2
 theme_type_variation = &"PopNumber"
-theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_colors/font_color = Color(0.95, 0.8, 0.42, 1)
+theme_override_font_sizes/font_size = 20
 text = "$0"
+horizontal_alignment = 1
 
-[node name="BossLabel" type="Label" parent="."]
+[node name="BossNote" type="TextureRect" parent="."]
 unique_name_in_owner = true
-offset_left = 12.0
-offset_top = 100.0
-offset_right = 150.0
-offset_bottom = 120.0
+offset_left = 10.0
+offset_top = 96.0
+offset_right = 116.0
+offset_bottom = 150.0
 mouse_filter = 2
-theme_override_colors/font_color = Color(1, 0.35, 0.3, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
+texture = ExtResource("11_note")
+stretch_mode = 0
+
+[node name="BossLabel" type="Label" parent="BossNote"]
+unique_name_in_owner = true
+offset_left = 2.0
+offset_top = 7.0
+offset_right = 102.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_type_variation = &"PaperText"
+theme_override_colors/font_color = Color(0.6, 0.15, 0.12, 1)
 theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+
+[node name="BossRule" type="Label" parent="BossNote"]
+unique_name_in_owner = true
+offset_left = 2.0
+offset_top = 27.0
+offset_right = 102.0
+offset_bottom = 45.0
+mouse_filter = 2
+theme_type_variation = &"PaperText"
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
 
 [node name="WordCards" type="Control" parent="."]
 unique_name_in_owner = true
-offset_left = 516.0
-offset_top = 10.0
-offset_right = 628.0
-offset_bottom = 130.0
+offset_left = 506.0
+offset_top = 8.0
+offset_right = 632.0
+offset_bottom = 150.0
 mouse_filter = 2
 script = ExtResource("6_cards")
 
@@ -151,7 +176,7 @@ offset_right = 520.0
 offset_bottom = 78.0
 mouse_filter = 2
 theme_type_variation = &"PopNumber"
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 30
 text = "120"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -181,12 +206,37 @@ text = "type any word"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Projected" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 120.0
+offset_top = 124.0
+offset_right = 520.0
+offset_bottom = 148.0
+mouse_filter = 2
+theme_type_variation = &"PopNumber"
+theme_override_font_sizes/font_size = 17
+text = "scores 24"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KeyHelp" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 120.0
+offset_top = 316.0
+offset_right = 520.0
+offset_bottom = 342.0
+mouse_filter = 2
+theme_type_variation = &"PopNumber"
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="LengthGuide" type="Control" parent="."]
 unique_name_in_owner = true
 offset_left = 220.0
-offset_top = 128.0
+offset_top = 152.0
 offset_right = 420.0
-offset_bottom = 143.0
+offset_bottom = 167.0
 mouse_filter = 2
 script = ExtResource("8_pattern")
 pixel = 3.0

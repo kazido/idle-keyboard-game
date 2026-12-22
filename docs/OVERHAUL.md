@@ -16,7 +16,8 @@ Same desk, same hands, new loop. Inspired by Overtype, minus the reading.
 5 random keys light up before each word. Tab moves the lights, 3 times a day.
 
 ## Building the keyboard
-- Pick a keycap, then press the key it should go on. A new one replaces the old one.
+- Pick a keycap, then press the key it should go on. A key holds one upgrade: swapping it out takes a second press, and
+  the same upgrade can't go on a key twice (value like Polish stacks).
 - All 17 original upgrades are still here, with new numbers. New: Echo, Spark, Sprout, Lantern, Coin Slot.
 - Value added to a key shows as its finish: +3 shiny, +8 chromatic, +15 gold.
 - Spark scores the keys on both sides, so where things sit on the board matters.
@@ -28,7 +29,8 @@ Same desk, same hands, new loop. Inspired by Overtype, minus the reading.
 - On submit the keys replay the word one by one and throw off their numbers.
 - One new thing at a time: Monday words, Tuesday lights, Wednesday a boss and the first shop, Thursday Tab.
   Rarer keycaps join later.
-- Sentences only exist in tooltips.
+- Cards explain themselves in one short sentence. Everything on screen is a labelled desk object: calendar, notepad,
+  coins, and a sticky note with the boss's rule.
 
 ## How it differs from Balatro-likes
 One growing number instead of points x mult, no hands to level, no joker slots. The keyboard itself is the board:

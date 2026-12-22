@@ -5,7 +5,6 @@
 [resource]
 script = ExtResource("1_6bb0x")
 pattern = "1"
-caption = "only one"
 multiplier = 1.5
 rarity = 0
 display_name = "No I In Team"

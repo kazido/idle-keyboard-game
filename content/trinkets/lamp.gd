@@ -3,9 +3,8 @@ extends Trinket
 
 const ID := "lamp"
 const NAME := "Desk Lamp"
-const PATTERN := "!"
 const AMOUNT := "+2"
-const CAPTION := "more lit keys"
+const CAPTION := "lit keys for every word"
 const ICON := preload("res://content/trinkets/icons/lamp.png")
 const RARITY := Upgrade.Rarity.UNCOMMON
 

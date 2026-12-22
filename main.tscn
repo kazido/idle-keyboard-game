@@ -10,7 +10,7 @@
 [node name="Desk" parent="." instance=ExtResource("1_desk")]
 
 [node name="Keyboard" parent="." instance=ExtResource("2_keyboard")]
-position = Vector2(0, 84)
+position = Vector2(0, 72)
 scale = Vector2(2, 2)
 
 [node name="TrinketShelf" type="Node2D" parent="." node_paths=PackedStringArray("keyboard")]

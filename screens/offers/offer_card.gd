@@ -1,10 +1,11 @@
 class_name OfferCard extends Button
-## One thing on offer: a keycap upgrade or a trinket. A picture, a big number and a few words, no sentences.
+## One thing on offer, on a paper card: a keycap upgrade or a trinket, one short sentence, its rarity and price.
 ## Keycaps roll through random ones before landing on the real one.
 
 signal picked(card: OfferCard)
 
 const SOLD_ALPHA := 0.25
+const PICKED_LIFT := 8.0 # down, towards the keyboard it's going on
 
 var upgrade: Upgrade = null ## set if this card is a keycap
 var trinket: Trinket = null ## set if this card is a trinket
@@ -13,9 +14,8 @@ var price := 0 ## 0 = free
 @onready var title: Label = %Title
 @onready var keycap: KeycapVisual = %Keycap
 @onready var picture: Sprite2D = %Picture
-@onready var trinket_pattern: PatternIcon = %TrinketPattern
-@onready var amount: Label = %Amount
-@onready var caption: Label = %Caption
+@onready var description: RichTextLabel = %Description
+@onready var rarity_label: Label = %Rarity
 @onready var price_label: Label = %Price
 @onready var popup_sfx: AudioStreamPlayer = %PopupSFX
 @onready var legendary_popup_sfx: AudioStreamPlayer = %LegendaryPopupSFX
@@ -38,16 +38,19 @@ func setup_trinket(new_trinket: Trinket, new_price: int = 0) -> void:
 	trinket = new_trinket
 	keycap.hide()
 	picture.texture = trinket.info("ICON")
-	trinket_pattern.pattern = trinket.info("PATTERN")
 	title.text = trinket.info("NAME")
-	title.modulate = Palette.RARITY[_rarity()]
-	amount.text = trinket.get_amount(GameState.run)
-	caption.text = trinket.info("CAPTION")
+	description.text = trinket.get_description(GameState.run)
+	_show_rarity(_rarity())
 	_show_price(new_price)
 
 ## Gray out the price if the player can't pay it.
 func refresh_price() -> void:
-	price_label.modulate = Palette.MONEY if GameState.run.money >= price else Palette.WORD_USED
+	price_label.modulate = Color.WHITE if GameState.run.money >= price else Color(1, 1, 1, 0.4)
+
+## Lift the card that's being placed off the desk.
+func set_picked(is_picked: bool) -> void:
+	create_tween().tween_property(self, "position:y", PICKED_LIFT if is_picked else 0.0, 0.12) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func mark_sold() -> void:
 	disabled = true
@@ -58,10 +61,12 @@ func _show_upgrade(shown: Upgrade) -> void:
 	picture.hide()
 	keycap.setup("", null, shown)
 	title.text = shown.display_name
-	title.modulate = Palette.RARITY[shown.rarity]
-	amount.text = shown.get_amount()
-	amount.modulate = shown.color.lerp(Color.WHITE, 0.2)
-	caption.text = shown.caption
+	description.text = shown.get_description()
+	_show_rarity(shown.rarity)
+
+func _show_rarity(rarity: Upgrade.Rarity) -> void:
+	rarity_label.text = (Upgrade.Rarity.keys()[rarity] as String).to_lower()
+	rarity_label.add_theme_color_override("font_color", Palette.RARITY_INK[rarity])
 
 func _show_price(new_price: int) -> void:
 	price = new_price

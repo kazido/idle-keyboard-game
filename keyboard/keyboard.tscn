@@ -1,170 +1,63 @@
 [gd_scene format=3 uid="uid://chbee1giwisjq"]
 
-[ext_resource type="Texture2D" uid="uid://hg8s3ljqw0hp" path="res://assets/sprites/keyboard/keyboard.png" id="1_kl5wb"]
-[ext_resource type="Script" uid="uid://sio10fafrf5v" path="res://keyboard/keyboard.gd" id="2_5d8bc"]
-[ext_resource type="Texture2D" uid="uid://5xw8taro6auh" path="res://assets/sprites/keyboard/keycap1.png" id="5_2m0rp"]
-[ext_resource type="Texture2D" uid="uid://b1o7t35qso1yx" path="res://assets/sprites/keyboard/spacebar.png" id="6_ht2xl"]
-[ext_resource type="Texture2D" uid="uid://duodtexujthwm" path="res://assets/sprites/keyboard/backspace.png" id="7_fr4pr"]
-[ext_resource type="Texture2D" uid="uid://cs5x3mqmvuc00" path="res://assets/sprites/keyboard/backslash.png" id="8_se276"]
-[ext_resource type="Texture2D" uid="uid://bg3xghrnciv7x" path="res://assets/sprites/keyboard/enter.png" id="9_0s4c5"]
-[ext_resource type="Texture2D" uid="uid://tio02dtv7rj0" path="res://assets/sprites/keyboard/right_shift.png" id="10_g4ad4"]
-[ext_resource type="Texture2D" uid="uid://coj47y5wx826p" path="res://assets/sprites/keyboard/modifier.png" id="11_y84nr"]
-[ext_resource type="Texture2D" uid="uid://bh1uvgibip0pj" path="res://assets/sprites/keyboard/tab.png" id="12_ro5s2"]
-[ext_resource type="Texture2D" uid="uid://cnl7nx2qolmcd" path="res://assets/sprites/keyboard/capslock.png" id="13_2vogj"]
-[ext_resource type="Texture2D" uid="uid://b2ht52rabi5l3" path="res://assets/sprites/keyboard/left_shift.png" id="14_aqdcs"]
-[ext_resource type="Script" path="res://ui/pattern_icon.gd" id="15_pattern"]
+[ext_resource type="Script" uid="uid://sio10fafrf5v" path="res://keyboard/keyboard.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/keyboard/key_tab.png" id="2_tab"]
+[ext_resource type="Texture2D" path="res://assets/sprites/keyboard/key_back.png" id="3_back"]
+[ext_resource type="Texture2D" path="res://assets/sprites/keyboard/key_enter.png" id="4_enter"]
 
-[node name="Keyboard" type="Sprite2D" unique_id=168125092]
-texture = ExtResource("1_kl5wb")
-script = ExtResource("2_5d8bc")
+[node name="Keyboard" type="Node2D" unique_id=168125092]
+script = ExtResource("1_script")
 
 [node name="Keycaps" type="Node2D" parent="." unique_id=1815924809]
 unique_name_in_owner = true
 
-[node name="SpecialKeys" type="Node2D" parent="." unique_id=942000700]
-position = Vector2(7, 0)
-
-[node name="Escape" type="Node2D" parent="SpecialKeys" unique_id=234021412]
-position = Vector2(-129.5, -37.5)
-
-[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Escape" unique_id=253031616]
-modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
-z_index = 1
-texture = ExtResource("5_2m0rp")
-
-[node name="Spacebar" type="Node2D" parent="SpecialKeys" unique_id=36646076]
-position = Vector2(-16, 34.5)
-
-[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Spacebar" unique_id=539771568]
-modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
-z_index = 1
-texture = ExtResource("6_ht2xl")
-
-[node name="Backspace" type="Node2D" parent="SpecialKeys" unique_id=1953676985]
-position = Vector2(110.5, -37.5)
-
-[node name="BackspaceSprite" type="Sprite2D" parent="SpecialKeys/Backspace" unique_id=780820739]
+[node name="TabSprite" type="Sprite2D" parent="."]
 unique_name_in_owner = true
-modulate = Color(0.4, 0.4, 0.4, 1)
 z_index = 1
-position = Vector2(0.5, 0)
-texture = ExtResource("7_fr4pr")
+position = Vector2(-107, -18)
+texture = ExtResource("2_tab")
 
-[node name="Backslash" type="Node2D" parent="SpecialKeys" unique_id=263774815]
-position = Vector2(113.5, -19.5)
+[node name="Legend" type="Label" parent="TabSprite"]
+offset_left = -15.0
+offset_top = -8.0
+offset_right = 15.0
+offset_bottom = 3.0
+theme_type_variation = &"KeycapLegend"
+theme_override_font_sizes/font_size = 8
+text = "TAB"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Backslash" unique_id=426124217]
-modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
-z_index = 1
-position = Vector2(0.5, 0)
-texture = ExtResource("8_se276")
-
-[node name="Enter" type="Node2D" parent="SpecialKeys" unique_id=724488028]
-position = Vector2(109, -1.5)
-
-[node name="EnterSprite" type="Sprite2D" parent="SpecialKeys/Enter" unique_id=465498788]
+[node name="BackspaceSprite" type="Sprite2D" parent="."]
 unique_name_in_owner = true
-modulate = Color(0.4, 0.4, 0.4, 1)
 z_index = 1
-position = Vector2(0.5, 0)
-texture = ExtResource("9_0s4c5")
+position = Vector2(107, -18)
+texture = ExtResource("3_back")
 
-[node name="Right Shift" type="Node2D" parent="SpecialKeys" unique_id=653182228]
-position = Vector2(103.5, 16.5)
+[node name="Legend" type="Label" parent="BackspaceSprite"]
+offset_left = -15.0
+offset_top = -8.0
+offset_right = 15.0
+offset_bottom = 3.0
+theme_type_variation = &"KeycapLegend"
+theme_override_font_sizes/font_size = 8
+text = "BACK"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Right Shift" unique_id=118511820]
-modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
-z_index = 1
-position = Vector2(0.5, 0)
-texture = ExtResource("10_g4ad4")
-
-[node name="Right Alt" type="Node2D" parent="SpecialKeys" unique_id=1748210220]
-position = Vector2(56.5, 34.5)
-
-[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Right Alt" unique_id=1601146760]
-modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
-z_index = 1
-texture = ExtResource("11_y84nr")
-
-[node name="Fn" type="Node2D" parent="SpecialKeys" unique_id=1752711164]
-position = Vector2(76.5, 34.5)
-
-[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Fn" unique_id=1503165700]
-modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
-z_index = 1
-texture = ExtResource("11_y84nr")
-
-[node name="Menu" type="Node2D" parent="SpecialKeys" unique_id=750738111]
-position = Vector2(96.5, 34.5)
-
-[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Menu" unique_id=183223816]
-modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
-z_index = 1
-texture = ExtResource("11_y84nr")
-
-[node name="Right Control" type="Node2D" parent="SpecialKeys" unique_id=515845436]
-position = Vector2(116.5, 34.5)
-
-[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Right Control" unique_id=711493085]
-modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
-z_index = 1
-texture = ExtResource("11_y84nr")
-
-[node name="Left Alt" type="Node2D" parent="SpecialKeys" unique_id=2015970540]
-position = Vector2(-88.5, 34.5)
-
-[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Left Alt" unique_id=204985021]
-modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
-z_index = 1
-texture = ExtResource("11_y84nr")
-
-[node name="Super" type="Node2D" parent="SpecialKeys" unique_id=1486373500]
-position = Vector2(-108.5, 34.5)
-
-[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Super" unique_id=272160509]
-modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
-z_index = 1
-texture = ExtResource("11_y84nr")
-
-[node name="Left Control" type="Node2D" parent="SpecialKeys" unique_id=1038633509]
-position = Vector2(-128.5, 34.5)
-
-[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Left Control" unique_id=1091554956]
-modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
-z_index = 1
-texture = ExtResource("11_y84nr")
-
-[node name="Tab" type="Node2D" parent="SpecialKeys" unique_id=690010287]
-position = Vector2(-126.5, -19.5)
-
-[node name="TabSprite" type="Sprite2D" parent="SpecialKeys/Tab" unique_id=1715374393]
+[node name="EnterSprite" type="Sprite2D" parent="."]
 unique_name_in_owner = true
-modulate = Color(0.4, 0.4, 0.4, 1)
 z_index = 1
-texture = ExtResource("12_ro5s2")
+position = Vector2(100, 0)
+texture = ExtResource("4_enter")
 
-[node name="Capslock" type="Node2D" parent="SpecialKeys" unique_id=1029561820]
-position = Vector2(-122, -1.5)
-
-[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Capslock" unique_id=1178573291]
-modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
-z_index = 1
-texture = ExtResource("13_2vogj")
-
-[node name="Left Shift" type="Node2D" parent="SpecialKeys" unique_id=940870187]
-position = Vector2(-118.5, 16.5)
-
-[node name="Sprite" type="Sprite2D" parent="SpecialKeys/Left Shift" unique_id=1074060234]
-modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
-z_index = 1
-texture = ExtResource("14_aqdcs")
-
-[node name="ShufflePips" type="Control" parent="SpecialKeys/Tab"]
-unique_name_in_owner = true
-z_index = 2
-offset_left = -10.0
-offset_top = -4.0
-offset_right = 9.0
-offset_bottom = 1.0
-script = ExtResource("15_pattern")
-color = Color(1, 0.72, 0.28, 1)
+[node name="Legend" type="Label" parent="EnterSprite"]
+offset_left = -22.0
+offset_top = -8.0
+offset_right = 22.0
+offset_bottom = 3.0
+theme_type_variation = &"KeycapLegend"
+theme_override_font_sizes/font_size = 8
+text = "ENTER"
+horizontal_alignment = 1
+vertical_alignment = 1

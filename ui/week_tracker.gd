@@ -1,28 +1,30 @@
 class_name WeekTracker extends Control
-## The whole run on a wall calendar: a row per week, a square per day, boss days in red, today marked.
+## The desk calendar: week, day, and the week's six days with the boss days circled in red pen.
 
-const SQUARE := 9.0
-const PITCH := 12.0
-const DAYS := 6 # Sunday is the shop, so it has no square
+const PAGE := preload("res://assets/sprites/desk/calendar.png")
+const PIXEL := 2.0
+const DAY_LETTERS := "MTWTFS" # Sunday is the shop, so it isn't listed
+const FIRST_X := 11.0
+const PITCH := 15.0
+const LETTERS_Y := 71.0
 
 
 func _ready() -> void:
-	custom_minimum_size = Vector2(DAYS, GameState.WEEKS_TO_WIN) * PITCH
+	custom_minimum_size = PAGE.get_size() * PIXEL
 
 func _draw() -> void:
 	var run := GameState.run
-	var first_week := maxi(run.week - GameState.WEEKS_TO_WIN, 0) # endless mode shows the latest weeks
-	var today := (run.week - 1 - first_week) * DAYS + run.day
-	for i in GameState.WEEKS_TO_WIN * DAYS:
-		var day := i % DAYS
-		var square := Rect2(Vector2(day, floorf(i / float(DAYS))) * PITCH, Vector2.ONE * SQUARE)
+	var font := get_theme_font("normal_font", "RichTextLabel")
+	var bold := get_theme_font("font", "PaperText")
+	draw_texture_rect(PAGE, Rect2(Vector2.ZERO, PAGE.get_size() * PIXEL), false)
+	draw_string(bold, Vector2(0, 17), "Week %d" % run.week, HORIZONTAL_ALIGNMENT_CENTER, 100, 13, Palette.PAPER)
+	draw_string(bold, Vector2(0, 48), GameState.day_to_string(run.day), HORIZONTAL_ALIGNMENT_CENTER, 100, 20, Palette.INK)
+	for day in DAY_LETTERS.length():
+		var center := Vector2(FIRST_X + day * PITCH, LETTERS_Y - 4.0)
 		var is_boss := day == RunState.Day.WEDNESDAY or day == RunState.Day.SATURDAY
-		var color := Palette.BOSS if is_boss else Palette.PAPER
-		if i < today:
-			draw_rect(square, color.darkened(0.65))
-			draw_line(square.position + Vector2(2, 2), square.end - Vector2(2, 2), color, 1.0)
-		elif i == today:
-			draw_rect(square.grow(2), Color.WHITE)
-			draw_rect(square, color)
-		else:
-			draw_rect(square, color.darkened(0.25))
+		var color := Palette.INK if day == run.day else Palette.FADED_INK
+		draw_string(bold if day == run.day else font, center + Vector2(-8, 4), DAY_LETTERS[day], HORIZONTAL_ALIGNMENT_CENTER, 16, 13, color)
+		if is_boss:
+			draw_arc(center, 7.0, 0.3, TAU + 0.1, 20, Palette.PEN, 1.5, true)
+		if day < run.day:
+			draw_line(center + Vector2(-5, 4), center + Vector2(5, -4), Palette.INK, 1.0, true)

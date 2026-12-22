@@ -3,9 +3,8 @@ extends Trinket
 
 const ID := "disco"
 const NAME := "Disco Ball"
-const PATTERN := "-!-"
 const AMOUNT := "x1.2"
-const CAPTION := "per lit letter"
+const CAPTION := "for every lit letter in the word"
 const ICON := preload("res://content/trinkets/icons/disco.png")
 const RARITY := Upgrade.Rarity.RARE
 

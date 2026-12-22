@@ -27,7 +27,7 @@ func _on_taken(_card: OfferCard) -> void:
 
 # --- [ STOCK ] ---
 func _stock() -> void:
-	reroll_button.text = "reroll $%d" % _reroll_price
+	reroll_button.text = "new stock\n$%d" % _reroll_price
 	for trinket in GameState.roll_trinkets(GameState.SHOP_TRINKETS):
 		add_card().setup_trinket(trinket, trinket.get_price())
 	for upgrade in GameState.roll_upgrades(GameState.SHOP_KEYCAPS):

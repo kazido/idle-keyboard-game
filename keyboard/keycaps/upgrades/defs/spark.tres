@@ -6,7 +6,6 @@
 script = ExtResource("1")
 display_name = "Spark"
 pattern = "<X>"
-caption = "keys beside score too"
 description = "The keys on both sides score too"
 color = Color(1, 0.9, 0.3, 1)
 rarity = 1

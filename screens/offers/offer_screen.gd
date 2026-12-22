@@ -2,12 +2,15 @@
 ## Base for the screens that offer things at the desk: the keycap pick after a day and the shop.
 ## Handles the cards, and putting a keycap on by pressing the key it should go on.
 ## 1-4 pick a card, letters place a keycap, Backspace changes your mind.
+## Placing never throws an upgrade away by surprise: swapping one out takes a second press.
 
 const CARD_SCENE := preload("res://screens/offers/offer_card.tscn")
 const TOOLTIP_OFFSET := Vector2(24, -70)
 
 var cards: Array[OfferCard] = [] # left to right, used by 1-4
 var _placing: OfferCard = null # the keycap waiting for a key
+var _swap_key: KeyData = null # pressed once already: its upgrade goes if it's pressed again
+var _shaking := false
 var _done := false # leaving: no more picking
 
 @onready var keyboard: Keyboard = %Keyboard
@@ -103,19 +106,31 @@ func _take(card: OfferCard) -> void:
 # --- [ PLACING A KEYCAP ] ---
 func _start_placing(card: OfferCard) -> void:
 	_placing = card
-	card.modulate = Color(1.5, 1.5, 1.5)
-	hint_label.text = "press the key it goes on"
+	card.set_picked(true)
+	keyboard.show_targets(card.upgrade)
+	_say("press the key to put %s on" % card.upgrade.display_name)
 
 func _stop_placing() -> void:
 	if _placing:
-		_placing.modulate = Color.WHITE
+		_placing.set_picked(false)
 	_placing = null
+	_swap_key = null
+	keyboard.show_targets(null)
 	hint_label.text = ""
 
 func _on_letter_typed(key: KeyData) -> void:
 	if _placing == null or _done:
 		return
 	var card := _placing
+	if not card.upgrade.can_apply(key):
+		_swap_key = null
+		_say("%s already has %s" % [key.get_key(), card.upgrade.display_name], Palette.WORD_USED)
+		_shake(hint_label)
+		return
+	if card.upgrade.replaces(key) and key != _swap_key:
+		_swap_key = key
+		_say("%s loses %s! press %s again to swap" % [key.get_key(), key.upgrade.display_name, key.get_key()], Palette.MONEY)
+		return
 	_stop_placing()
 	GameState.spend(card.price)
 	card.upgrade.apply(key)
@@ -124,6 +139,11 @@ func _on_letter_typed(key: KeyData) -> void:
 	if amount:
 		FloatText.pop(hint_label.get_parent(), amount, _on_screen(keyboard.get_keycap(key.get_key())), card.upgrade.color, 32, 0.4)
 	_take(card)
+
+
+func _say(text: String, color: Color = Color.WHITE) -> void:
+	hint_label.text = text
+	hint_label.modulate = color
 
 
 # --- [ LEAVING ] ---
@@ -146,7 +166,10 @@ func _on_screen(node: Node2D) -> Vector2:
 	return node.get_global_transform_with_canvas().origin
 
 func _shake(control: Control) -> void:
+	if _shaking: return # a second shake would start from a shifted spot
+	_shaking = true
 	var rest := control.position.x
 	var t := create_tween()
 	for offset: float in [6.0, -6.0, 4.0, -4.0, 0.0]:
 		t.tween_property(control, "position:x", rest + offset, 0.04)
+	t.tween_callback(func() -> void: _shaking = false)

@@ -1,5 +1,5 @@
 class_name KeyTooltip extends PanelContainer
-## The one tooltip for every keycap and trinket. The only place effects are spelled out in a sentence. Lives on the UI layer so it draws above the keyboard.
+## The one tooltip for every keycap and trinket. Lives on the UI layer so it draws above the keyboard.
 
 var _fade: Tween
 var _move: Tween
@@ -17,12 +17,12 @@ func _ready() -> void:
 
 func show_key(key: KeyData, at: Vector2) -> void:
 	if key.upgrade:
-		_show("%s  +%d" % [key.get_key(), key.value], key.upgrade.display_name, key.upgrade.color, key.upgrade.get_description(), at)
+		_show("%s scores %d" % [key.get_key(), key.value], key.upgrade.display_name, key.upgrade.color, key.upgrade.get_description(), at)
 	else:
-		_show("%s  +%d" % [key.get_key(), key.value], "", Color.WHITE, "", at)
+		_show("%s scores %d" % [key.get_key(), key.value], "", Color.WHITE, "", at)
 
 func show_trinket(trinket: Trinket, at: Vector2) -> void:
-	_show(trinket.info("NAME"), trinket.get_amount(GameState.run), Palette.RARITY[trinket.info("RARITY")], trinket.info("CAPTION"), at)
+	_show(trinket.info("NAME"), "", Color.WHITE, trinket.get_description(GameState.run), at)
 
 func _show(title: String, subtitle: String, color: Color, body: String, at: Vector2) -> void:
 	hide_timer.stop()

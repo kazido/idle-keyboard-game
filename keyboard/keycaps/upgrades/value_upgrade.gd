@@ -4,6 +4,13 @@ class_name ValueUpgrade extends Upgrade
 @export var amount: int = 1
 
 
+## Value stacks, so it can go anywhere any number of times.
+func can_apply(_key: KeyData) -> bool:
+	return true
+
+func replaces(_key: KeyData) -> bool:
+	return false
+
 func apply(key: KeyData) -> void:
 	key.value += amount
 

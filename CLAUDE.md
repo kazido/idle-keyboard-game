@@ -31,8 +31,11 @@
 - Each full screen is its own scene. Overlays are only for things shown over what's playing (pause menu, settings).
 - `GameState` has no signals and doesn't change scenes: scenes ask it questions and drive the flow.
 - Run data lives in `GameState.run` (a `RunState`: every `@export` field is saved automatically); `GameState` holds only the rules.
-- Effects are shown, not described: a card or keycap gets a `PatternIcon` picture, a number and a caption of four
-  words or fewer. Full sentences only appear in tooltips. A new effect that can't be drawn is probably too complicated.
+- The look is a wooden desk: objects are pixel art drawn at 2x (`assets/sprites/desk/`), writing is BrysonHand, ink on
+  paper or white with a dark outline on wood. Only keycaps use the pixel font. Buttons are `HandwrittenButton`.
+- A keycap shows one big letter and one small thing: its value, or its upgrade's `PatternIcon` picture. Cards add one
+  short sentence (three lines at most). An effect that needs more is probably too complicated.
+- Nothing is thrown away by surprise: check `Upgrade.can_apply()` and `replaces()` before putting a keycap on a key.
 - `Scoring.score_word(ctx)` is pure: it changes only the `RunContext`, never the run, so it scores and projects alike.
   It records a `ScoreEvent` for everything that happens; `game_ui.gd` replays those events on the keys and never
   works out points itself. Trinket `on_score` hooks follow the same rule; money and counters go in `on_word_played`.

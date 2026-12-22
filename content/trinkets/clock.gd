@@ -3,9 +3,8 @@ extends Trinket
 
 const ID := "clock"
 const NAME := "Alarm Clock"
-const PATTERN := "iiiiI"
 const AMOUNT := "x3"
-const CAPTION := "last word"
+const CAPTION := "for your last word of the day"
 const ICON := preload("res://content/trinkets/icons/clock.png")
 const RARITY := Upgrade.Rarity.UNCOMMON
 

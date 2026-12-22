@@ -5,7 +5,6 @@
 [resource]
 script = ExtResource("1_pdxwh")
 pattern = "2"
-caption = "two of them"
 multiplier = 3.0
 rarity = 0
 display_name = "Double Down"

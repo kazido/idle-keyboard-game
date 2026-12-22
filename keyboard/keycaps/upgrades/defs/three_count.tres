@@ -5,7 +5,6 @@
 [resource]
 script = ExtResource("1_isbq8")
 pattern = "3"
-caption = "three of them"
 multiplier = 8.0
 rarity = 2
 display_name = "Three Count"

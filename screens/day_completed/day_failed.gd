@@ -22,7 +22,7 @@ func _ready() -> void:
 # --- [ SETUP ] ---
 func _build() -> void:
 	if GameState.run.best_word:
-		best_word.text = "%s  %s" % [GameState.run.best_word, TextHelper.format_score(GameState.run.best_points)]
+		best_word.text = "best word: %s  %s" % [GameState.run.best_word, TextHelper.format_score(GameState.run.best_points)]
 	button_label.text = BUTTON_TEXT
 	button.pressed.connect(_on_button_pressed)
 	button.mouse_entered.connect(func(): button_label.text = "[shake rate=20 level=10]%s[/shake]" % BUTTON_TEXT)

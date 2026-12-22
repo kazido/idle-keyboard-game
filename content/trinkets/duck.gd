@@ -3,9 +3,8 @@ extends Trinket
 
 const ID := "duck"
 const NAME := "Rubber Duck"
-const PATTERN := "-XX-"
 const AMOUNT := "x2"
-const CAPTION := "any double letter"
+const CAPTION := "if the word has a double letter"
 const ICON := preload("res://content/trinkets/icons/duck.png")
 const RARITY := Upgrade.Rarity.COMMON
 

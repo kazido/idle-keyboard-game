@@ -5,7 +5,6 @@
 [resource]
 script = ExtResource("1")
 pattern = "---"
-caption = "3 letters"
 multiplier = 4.0
 rarity = 1
 display_name = "Short Stack"

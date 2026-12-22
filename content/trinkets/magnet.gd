@@ -3,9 +3,8 @@ extends Trinket
 
 const ID := "magnet"
 const NAME := "Magnet"
-const PATTERN := "»"
 const AMOUNT := "+3"
-const CAPTION := "rare letters repeat"
+const CAPTION := "extra scores for J K Q V W X Z"
 const ICON := preload("res://content/trinkets/icons/magnet.png")
 const RARITY := Upgrade.Rarity.UNCOMMON
 

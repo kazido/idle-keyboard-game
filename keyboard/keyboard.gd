@@ -12,10 +12,12 @@ signal keycap_unhovered
 
 const KEYCAP := preload("res://keyboard/keycaps/keycap.tscn")
 const PITCH := 18.0 # distance between key centers
-## Center of the first key in each KeyboardModel.ROWS row
-const ROW_ORIGINS: Array[Vector2] = [Vector2(-104.5, -37.5), Vector2(-98.5, -19.5), Vector2(-89.5, -1.5), Vector2(-82.5, 16.5)]
+## Center of the first key in each KeyData.LETTER_ROWS row
+const ROW_ORIGINS: Array[Vector2] = [Vector2(-81, -18), Vector2(-76.5, 0), Vector2(-67.5, 18)]
 const READY_TINT := Color(1.0, 1.0, 1.0)
-const IDLE_TINT := Color(0.3, 0.3, 0.3)
+const ENTER_TINT := Color(0.85, 1.5, 0.8) # the sprite is mid grey, so this reads as a soft green
+const BLOCKED_TINT := Color(1.0, 1.0, 1.0, 0.3)
+const IDLE_TINT := Color(0.62, 0.62, 0.62)
 
 var _keycaps: Dictionary[Key, Keycap] = {}
 
@@ -23,12 +25,11 @@ var _keycaps: Dictionary[Key, Keycap] = {}
 @onready var enter_sprite: Sprite2D = %EnterSprite
 @onready var backspace_sprite: Sprite2D = %BackspaceSprite
 @onready var tab_sprite: Sprite2D = %TabSprite
-@onready var shuffle_pips: PatternIcon = %ShufflePips
 
 
 func _ready() -> void:
-	for r in KeyboardModel.ROWS.size():
-		var row := KeyboardModel.ROWS[r]
+	for r in KeyData.LETTER_ROWS.size():
+		var row := KeyData.LETTER_ROWS[r]
 		for i in row.length():
 			var keycap: Keycap = KEYCAP.instantiate()
 			keycap.data = KeyboardModel.get_key(row.unicode_at(i) as Key)
@@ -37,7 +38,7 @@ func _ready() -> void:
 			keycap.hovered.connect(keycap_hovered.emit)
 			keycap.unhovered.connect(keycap_unhovered.emit)
 			_keycaps[keycap.data.keycode] = keycap
-	show_shuffles(0)
+	show_tab(false)
 	show_can_submit(false)
 
 ## Tab comes through here because focus navigation would swallow it before _unhandled_input.
@@ -54,15 +55,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("submit"):
 		_nudge(enter_sprite)
 		submit_pressed.emit()
+	elif event is InputEventKey and event.pressed and not event.echo and event.keycode >= KEY_0 and event.keycode <= KEY_9:
+		digit_typed.emit(event.keycode - KEY_0)
 	elif event is InputEventKey and event.pressed and not event.echo and _keycaps.has(event.keycode):
 		var keycap: Keycap = _keycaps[event.keycode]
 		if keycap.data.get_key() == GameState.run.missing:
 			return # there's no key there to press
 		keycap.press()
-		if keycap.data.is_letter():
-			letter_typed.emit(keycap.data)
-		elif keycap.data.get_label().is_valid_int():
-			digit_typed.emit(int(keycap.data.get_label()))
+		letter_typed.emit(keycap.data)
 	else:
 		return
 	get_viewport().set_input_as_handled()
@@ -78,14 +78,18 @@ func show_run(run: RunState) -> void:
 		var letter := keycap.data.get_key()
 		keycap.set_state(letter in run.lit, letter in run.jammed, letter == run.missing)
 
-## One dot on the Tab key per shuffle left. The key is dark when it can't help.
-func show_shuffles(count: int) -> void:
-	shuffle_pips.pattern = "1".repeat(count)
-	tab_sprite.self_modulate = READY_TINT if count > 0 else IDLE_TINT
+## The Tab key is only there when it does something.
+func show_tab(can_use: bool) -> void:
+	tab_sprite.visible = can_use
+
+## While a keycap is being placed: fade the keys it can't go on. Null shows them all again.
+func show_targets(upgrade: Upgrade) -> void:
+	for keycap: Keycap in _keycaps.values():
+		keycap.modulate = Color.WHITE if upgrade == null or upgrade.can_apply(keycap.data) else BLOCKED_TINT
 
 ## The Enter key lights up when the typed word can be played.
 func show_can_submit(can: bool) -> void:
-	enter_sprite.self_modulate = Palette.WORD_VALID * 1.6 if can else IDLE_TINT
+	enter_sprite.self_modulate = ENTER_TINT if can else IDLE_TINT
 
 
 # --- [ ANIMATION ] ---

@@ -5,7 +5,6 @@
 [resource]
 script = ExtResource("1_uivi5")
 pattern = "X--"
-caption = "first letter"
 multiplier = 2.0
 rarity = 0
 display_name = "Begins With"

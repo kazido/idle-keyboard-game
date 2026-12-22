@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" path="res://keyboard/keyboard.tscn" id="3_keyboard"]
 [ext_resource type="Script" path="res://desk/trinket_shelf.gd" id="4_shelf"]
 [ext_resource type="PackedScene" path="res://keyboard/keycaps/keycap_tooltip.tscn" id="5_tooltip"]
+[ext_resource type="Texture2D" path="res://assets/sprites/desk/coins.png" id="6_coins"]
+[ext_resource type="FontFile" uid="uid://5wivnnpdpn62" path="res://assets/fonts/bryson_hand/BrysonHand-Bold.ttf" id="7_bold"]
 
 [node name="UpgradeSelection" type="Node2D"]
 script = ExtResource("1_script")
@@ -13,7 +15,7 @@ script = ExtResource("1_script")
 
 [node name="Keyboard" parent="." instance=ExtResource("3_keyboard")]
 unique_name_in_owner = true
-position = Vector2(0, 84)
+position = Vector2(0, 72)
 scale = Vector2(2, 2)
 
 [node name="TrinketShelf" type="Node2D" parent="." node_paths=PackedStringArray("keyboard")]
@@ -23,23 +25,29 @@ keyboard = NodePath("../Keyboard")
 
 [node name="UI" type="CanvasLayer" parent="."]
 
+[node name="Coins" type="Sprite2D" parent="UI"]
+position = Vector2(42, 34)
+scale = Vector2(2, 2)
+texture = ExtResource("6_coins")
+
 [node name="Money" type="Label" parent="UI"]
 unique_name_in_owner = true
-offset_left = 12.0
-offset_top = 8.0
-offset_right = 80.0
-offset_bottom = 36.0
+offset_left = 8.0
+offset_top = 48.0
+offset_right = 72.0
+offset_bottom = 76.0
+horizontal_alignment = 1
 theme_type_variation = &"PopNumber"
-theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
-theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.95, 0.8, 0.42, 1)
+theme_override_font_sizes/font_size = 24
 text = "$0"
 
 [node name="Cards" type="HBoxContainer" parent="UI"]
 unique_name_in_owner = true
-offset_left = 80.0
-offset_top = 6.0
-offset_right = 540.0
-offset_bottom = 148.0
+offset_left = 74.0
+offset_top = 8.0
+offset_right = 550.0
+offset_bottom = 180.0
 theme_override_constants/separation = 6
 alignment = 1
 
@@ -49,17 +57,19 @@ offset_left = 548.0
 offset_top = 104.0
 offset_right = 632.0
 offset_bottom = 136.0
-theme_override_font_sizes/font_size = 16
-theme_type_variation = &"KeycapButton"
+theme_override_fonts/font = ExtResource("7_bold")
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 19
+theme_type_variation = &"HandwrittenButton"
 text = "next day"
 
 [node name="Hint" type="Label" parent="UI"]
 unique_name_in_owner = true
 z_index = 10
-offset_left = 120.0
-offset_top = 150.0
-offset_right = 520.0
-offset_bottom = 180.0
+offset_left = 100.0
+offset_top = 314.0
+offset_right = 540.0
+offset_bottom = 344.0
 theme_override_colors/font_outline_color = Color(0.07, 0.07, 0.07, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 22

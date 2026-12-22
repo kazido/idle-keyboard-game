@@ -5,7 +5,6 @@
 [resource]
 script = ExtResource("1_cq1e2")
 pattern = "+"
-caption = "to this key"
 amount = 15
 rarity = 3
 display_name = "Overhaul"

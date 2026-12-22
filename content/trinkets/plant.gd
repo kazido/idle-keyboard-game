@@ -3,9 +3,8 @@ extends Trinket
 
 const ID := "plant"
 const NAME := "Desk Plant"
-const PATTERN := "^"
 const AMOUNT := "x1.1"
-const CAPTION := "grows every day"
+const CAPTION := "for every word, and it grows daily"
 const ICON := preload("res://content/trinkets/icons/plant.png")
 const RARITY := Upgrade.Rarity.UNCOMMON
 

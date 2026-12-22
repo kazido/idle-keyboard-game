@@ -10,7 +10,7 @@ const RIGHT_X := 298.0
 const TOP_Y := -8.0
 const ROW_HEIGHT := 33.0
 const ROWS := 6
-const SEAT_OFFSET := Vector2(0, -16) # above the key's center, so its letter still shows
+const SEAT_OFFSET := Vector2(9, 2) # the key's lower right corner, so its letter still shows
 
 @export var keyboard: Keyboard
 

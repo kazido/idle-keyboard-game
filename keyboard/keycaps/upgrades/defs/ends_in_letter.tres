@@ -5,7 +5,6 @@
 [resource]
 script = ExtResource("1_vvb5v")
 pattern = "--X"
-caption = "last letter"
 multiplier = 2.0
 rarity = 0
 display_name = "Ends With"

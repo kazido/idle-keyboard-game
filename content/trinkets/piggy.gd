@@ -3,9 +3,8 @@ extends Trinket
 
 const ID := "piggy"
 const NAME := "Piggy Bank"
-const PATTERN := "$"
 const AMOUNT := "+$2"
-const CAPTION := "every day"
+const CAPTION := "every payday"
 const ICON := preload("res://content/trinkets/icons/piggy.png")
 const RARITY := Upgrade.Rarity.COMMON
 

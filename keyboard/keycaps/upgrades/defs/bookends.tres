@@ -5,7 +5,6 @@
 [resource]
 script = ExtResource("1_ua5vq")
 pattern = "X--X"
-caption = "first and last"
 multiplier = 5.0
 rarity = 2
 display_name = "Bookends"

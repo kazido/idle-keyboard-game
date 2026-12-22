@@ -142,6 +142,7 @@ func _place_best(offers: Array[Upgrade]) -> void:
 	for upgrade in offers:
 		for letter in LETTERS_TO_TRY:
 			var key := KeyboardModel.get_letter(letter)
+			if not upgrade.can_apply(key): continue # like the player, who can't waste a keycap
 			var old_value := key.value
 			var old_upgrade := key.upgrade
 			upgrade.apply(key)
